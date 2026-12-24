@@ -4,7 +4,7 @@
 
 # MovieVault
 
-> 🚀 **Full-Stack Movie Review Platform** - Browse, rate and review movies with a complete admin analytics suite
+> **Full-Stack Movie Review Platform** - Browse, rate and review movies with a complete admin analytics suite
 
 **MovieVault** is a full-stack movie review platform inspired by IMDb and Filmweb. Users can browse a catalogue of movies, write and rate reviews, curate a personal watchlist, and explore detailed platform statistics. Critic reviews are weighted differently from regular user reviews, giving the rating system an editorial dimension.
 
@@ -18,27 +18,23 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Video](https://youtu.be/ooIoa_PGRzk)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Video](https://youtu.be/ooIoa_PGRzk)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
----
+## Features
 
-## 🎯 Key Features
+- **Movie Catalogue**: Browse and search 50+ movies with real TMDB posters, paginated and filterable
+- **Filtering & Sorting**: Filter by genre, sort by rating, release date or title
+- **JWT Authentication**: User registration and login secured with Spring Security and JSON Web Tokens
+- **Reviews & Ratings**: Write reviews and rate movies on a 1-10 scale
+- **Review Likes**: Like and unlike reviews written by other users
+- **Critic Reviews**: Reviews from critic accounts are weighted differently from regular user reviews
+- **Personal Watchlist**: Add and remove movies from a private watchlist
+- **User Profiles**: Editable profile with avatar upload
+- **Dark / Light Theme**: Theme toggle persisted across sessions
+- **Admin Analytics**: Dashboard with ApexCharts-powered charts and platform statistics
+- **Admin User Management**: Change user roles and delete accounts
 
-- 🎬 **Movie Catalogue** — Browse and search 50+ movies with real TMDB posters, paginated and filterable
-- 🔍 **Filtering & Sorting** — Filter by genre, sort by rating, release date or title
-- 🔐 **JWT Authentication** — User registration and login secured with Spring Security and JSON Web Tokens
-- ⭐ **Reviews & Ratings** — Write reviews and rate movies on a 1-10 scale
-- 👍 **Review Likes** — Like and unlike reviews written by other users
-- 🏅 **Critic Reviews** — Reviews from critic accounts are weighted differently from regular user reviews
-- 📌 **Personal Watchlist** — Add and remove movies from a private watchlist
-- 👤 **User Profiles** — Editable profile with avatar upload
-- 🌗 **Dark / Light Theme** — Theme toggle persisted across sessions
-- 📊 **Admin Analytics** — Dashboard with ApexCharts-powered charts and platform statistics
-- 🛡️ **Admin User Management** — Change user roles and delete accounts
-
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 | Home — featured & top rated | Movie catalog |
 |---|---|
@@ -50,9 +46,7 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 
 > Captured from the running Docker stack with the bundled seed data (52 movies, 8 users, 243 reviews).
 
----
-
-## 🏗️ Architecture
+## Architecture
 
 ### Application Layer
 
@@ -62,9 +56,7 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 
 ![Application Architecture](docs/diagrams/architecture.svg)
 
----
-
-## 🧩 Modules / Services
+## Modules / Services
 
 | Service | Description | Stack |
 |---|---|---|
@@ -72,25 +64,21 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 | `movievault-backend` | REST API, authentication, business logic and database seeding | Java 21, Spring Boot 3.4, Spring Security, JPA |
 | `movievault-db` | Relational data store with a health-checked startup gate | MariaDB 11 |
 
----
-
-## 🎬 Demo
+## Demo
 
 [![Watch the demo on YouTube](https://img.youtube.com/vi/ooIoa_PGRzk/hqdefault.jpg)](https://youtu.be/ooIoa_PGRzk)
 
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend
 
 - **React 18** with **TypeScript** — component-based SPA
-- **Vite 5** — dev server and production bundler
+- **Vite 5**: dev server and production bundler
 - **Tabler UI** (`@tabler/core`) and **React Bootstrap** — UI component layer
 - **ApexCharts** (`react-apexcharts`) — admin analytics charts
-- **React Router 7** — client-side routing
-- **Axios** — HTTP client for the REST API
-- **Day.js** — date formatting
+- **React Router 7**: client-side routing
+- **Axios**: HTTP client for the REST API
+- **Day.js**: date formatting
 - **Jest** + **React Testing Library** — component tests
 
 ### Backend
@@ -98,21 +86,19 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 - **Java 21** with **Spring Boot 3.4**
 - **Spring Security** + **JJWT** — stateless JWT authentication
 - **Spring Data JPA** / **Hibernate** — persistence layer
-- **Spring Boot Actuator** — health and runtime endpoints
-- **Spring Boot Mail** — outgoing mail support
-- **Lombok** — boilerplate reduction
-- **MySQL Connector/J** — MariaDB driver
+- **Spring Boot Actuator**: health and runtime endpoints
+- **Spring Boot Mail**: outgoing mail support
+- **Lombok**: boilerplate reduction
+- **MySQL Connector/J**: MariaDB driver
 
 ### Infrastructure
 
-- **MariaDB 11** — relational database with a Docker healthcheck
+- **MariaDB 11**: relational database with a Docker healthcheck
 - **Docker** & **Docker Compose** — multi-service orchestration
-- **Nginx** — static file serving and API reverse proxy
-- **Multi-stage Docker builds** — slim runtime images for both services
+- **Nginx**: static file serving and API reverse proxy
+- **Multi-stage Docker builds**: slim runtime images for both services
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -176,9 +162,7 @@ The backend seeds demo data on first startup (`APP_DB_SEED=true`):
 | User | jan@movievault.com | user123 |
 | User | anna@movievault.com | user123 |
 
----
-
-## 🔌 API Endpoints
+## API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
@@ -194,9 +178,7 @@ The backend seeds demo data on first startup (`APP_DB_SEED=true`):
 | GET | `/api/admin/analytics/*` | Admin analytics |
 | GET | `/api/admin/users` | Admin user list |
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 MovieVault-Project-SpringBoot-React/
@@ -228,24 +210,18 @@ MovieVault-Project-SpringBoot-React/
 └── 📖 README.md                      # Project documentation
 ```
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
----
+## License
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE). The MIT licence covers the project's code only. Posters and actor photos belong to their owners, see [CREDITS.md](CREDITS.md).
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). The MIT licence covers the project's code only. Posters and actor photos belong to their owners, see [CREDITS.md](CREDITS.md).
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
----
+## Author
 
-## 👨‍💻 Author
+**Dawid Olko**, Fullstack / AI Developer
 
-**Dawid Olko** · Fullstack / AI Developer
-
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
