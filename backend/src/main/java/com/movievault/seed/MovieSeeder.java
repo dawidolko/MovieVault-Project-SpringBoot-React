@@ -1,6 +1,5 @@
 package com.movievault.seed;
 
-import com.movievault.demo.DemoMode;
 import com.movievault.model.*;
 import com.movievault.repository.*;
 import org.springframework.stereotype.Component;
@@ -16,11 +15,10 @@ public class MovieSeeder {
     private final PersonRepository personRepository;
     private final MovieCastRepository movieCastRepository;
     private final MovieDirectorRepository movieDirectorRepository;
-    private final DemoMode demo;
 
     /*
      * The addresses of posters and photos lead to TMDB, and the pictures belong to their owners. They are for a run on
-     * your own computer. The public demo stores none of them and draws plain covers instead.
+     * your own computer. The public demo has a collection of its own (DemoFilmSeeder) and never runs this seeder.
      */
     private static final Map<String, String> PERSON_PHOTO_URLS = new HashMap<>();
 
@@ -111,13 +109,12 @@ public class MovieSeeder {
 
     public MovieSeeder(MovieRepository movieRepository, GenreRepository genreRepository,
                        PersonRepository personRepository, MovieCastRepository movieCastRepository,
-                       MovieDirectorRepository movieDirectorRepository, DemoMode demo) {
+                       MovieDirectorRepository movieDirectorRepository) {
         this.movieRepository = movieRepository;
         this.genreRepository = genreRepository;
         this.personRepository = personRepository;
         this.movieCastRepository = movieCastRepository;
         this.movieDirectorRepository = movieDirectorRepository;
-        this.demo = demo;
     }
 
     public void seed() {
@@ -450,7 +447,7 @@ public class MovieSeeder {
         movie.setCountry(country);
         movie.setLanguage(language);
         movie.setDescription(description);
-        movie.setPosterUrl(demo.isEnabled() ? null : posterUrl);
+        movie.setPosterUrl(posterUrl);
 
         Set<Genre> genres = new HashSet<>();
         for (GenreName gn : genreNames) {
@@ -497,7 +494,7 @@ public class MovieSeeder {
             }
         }
 
-        String photoUrl = demo.isEnabled() ? null : PERSON_PHOTO_URLS.get(fullName);
+        String photoUrl = PERSON_PHOTO_URLS.get(fullName);
 
         Person p = new Person();
         p.setFirstName(firstName);

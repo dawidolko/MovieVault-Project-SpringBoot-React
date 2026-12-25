@@ -5,7 +5,6 @@ import com.movievault.dto.MovieDTO;
 import com.movievault.dto.PersonDTO;
 import com.movievault.model.*;
 import com.movievault.repository.*;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -26,17 +25,6 @@ public class MovieService {
         this.movieCastRepository = movieCastRepository;
         this.movieDirectorRepository = movieDirectorRepository;
         this.reviewRepository = reviewRepository;
-    }
-
-    public Page<Movie> findAll(String search, Long genreId, Pageable pageable) {
-        if (search != null && !search.isEmpty() && genreId != null) {
-            return movieRepository.findByTitleContainingIgnoreCaseAndGenreId(search, genreId, pageable);
-        } else if (search != null && !search.isEmpty()) {
-            return movieRepository.findByTitleContainingIgnoreCase(search, pageable);
-        } else if (genreId != null) {
-            return movieRepository.findByGenreId(genreId, pageable);
-        }
-        return movieRepository.findAll(pageable);
     }
 
     public Movie findById(Long id) {
@@ -117,7 +105,7 @@ public class MovieService {
         return new MovieDTO(
                 movie.getId(), movie.getTitle(), movie.getOriginalTitle(),
                 movie.getDescription(), movie.getReleaseDate(), movie.getDuration(),
-                movie.getPosterUrl(), movie.getTrailerUrl(), movie.getCountry(),
+                movie.getPosterUrl(), movie.getTrailerUrl(), movie.getStillUrl(), movie.getSourceUrl(), movie.getCountry(),
                 movie.getLanguage(), movie.getBudget(), movie.getBoxOffice(),
                 movie.getAverageUserRating(), movie.getAverageCriticRating(),
                 genres, cast, directors, reviewCount

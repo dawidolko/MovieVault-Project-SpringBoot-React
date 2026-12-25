@@ -2,6 +2,7 @@ package com.movievault.controller;
 
 import com.movievault.dto.MovieDTO;
 import com.movievault.model.Person;
+import com.movievault.model.MovieCast;
 import com.movievault.repository.MovieCastRepository;
 import com.movievault.repository.MovieDirectorRepository;
 import com.movievault.service.MovieService;
@@ -39,6 +40,8 @@ public class PersonController {
                     .map(mc -> movieService.toDTO(mc.getMovie()))
                     .collect(Collectors.toList());
             response.put("actedIn", actedIn);
+            response.put("characters", movieCastRepository.findByPersonId(id).stream()
+                    .collect(Collectors.toMap(credit -> credit.getMovie().getId(), MovieCast::getCharacterName, (one, other) -> one + " / " + other)));
 
             List<MovieDTO> directed = movieDirectorRepository.findByPersonId(id).stream()
                     .map(md -> movieService.toDTO(md.getMovie()))

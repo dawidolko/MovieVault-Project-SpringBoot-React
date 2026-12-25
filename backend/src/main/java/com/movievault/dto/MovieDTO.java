@@ -20,6 +20,8 @@ public class MovieDTO {
     private Integer duration;
     private String posterUrl;
     private String trailerUrl;
+    private String stillUrl;
+    private String sourceUrl;
     private String country;
     private String language;
     private BigDecimal budget;

@@ -27,6 +27,10 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
     @Query("SELECT AVG(r.rating) FROM Review r WHERE r.movie.id = :movieId AND r.isCriticReview = true AND r.user.email NOT LIKE '%@demo.invalid'")
     Double getAverageCriticRatingByMovieId(@Param("movieId") Long movieId);
 
+    /** Rows of: from a critic, the score, how many gave it. */
+    @Query("SELECT r.isCriticReview, r.rating, COUNT(r) FROM Review r WHERE r.movie.id = :movieId AND r.user.email NOT LIKE '%@demo.invalid' GROUP BY r.isCriticReview, r.rating")
+    List<Object[]> countScores(@Param("movieId") Long movieId);
+
     long countByCreatedAtBetween(LocalDateTime start, LocalDateTime end);
 
     @Query("SELECT AVG(r.rating) FROM Review r WHERE r.isCriticReview = true")

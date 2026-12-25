@@ -8,6 +8,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
@@ -78,11 +80,26 @@ class DemoTest extends ApiTest {
     }
 
     @Test
-    void thereIsNoAdministratorNoPasswordAndNoPictureOfSomebodyElse() {
+    void thereIsNoAdministratorAndNoPassword() {
         long admin = roles.findByName(RoleName.ADMIN).orElseThrow().getId();
         assertEquals(0, users.countByRoleId(admin));
         assertTrue(users.findAll().stream().allMatch(user -> user.getPassword().equals("!")));
-        assertTrue(movies.findAll().stream().allMatch(movie -> movie.getPosterUrl() == null));
         assertTrue(persons.findAll().stream().allMatch(person -> person.getPhotoUrl() == null));
+    }
+
+    @Test
+    void everyPictureIsAFileOfThisRepositoryWithACredit() throws Exception {
+        Path pages = Path.of("..", "frontend", "public");
+        String credits = Files.readString(Path.of("..", "CREDITS.md"));
+        assertEquals(34, movies.count());
+        for (var movie : movies.findAll()) {
+            for (String picture : List.of(movie.getPosterUrl(), movie.getStillUrl())) {
+                assertTrue(picture.startsWith("/films/"), picture);
+                assertTrue(Files.exists(pages.resolve(picture.substring(1))), picture);
+                assertTrue(Files.exists(pages.resolve(picture.substring(1).replace(".webp", "-small.webp"))), picture);
+            }
+            assertTrue(credits.contains("| " + movie.getTitle() + " |"), movie.getTitle());
+            assertTrue(movie.getSourceUrl().startsWith("https://en.wikipedia.org/wiki/"), movie.getTitle());
+        }
     }
 }

@@ -17,6 +17,7 @@ public class ReviewDTO {
     private String userAvatarUrl;
     private Long movieId;
     private String movieTitle;
+    private String moviePosterUrl;
     private Integer rating;
     private String title;
     private String content;

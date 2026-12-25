@@ -16,4 +16,5 @@ public class WatchlistDTO {
     private String posterUrl;
     private Double averageUserRating;
     private LocalDateTime addedAt;
+    private MovieDTO movie;
 }

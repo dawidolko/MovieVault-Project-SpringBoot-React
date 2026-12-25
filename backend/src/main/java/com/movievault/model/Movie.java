@@ -36,6 +36,12 @@ public class Movie {
 
     private String trailerUrl;
 
+    /** A wide picture from the film. Only the films of the public demo have one. */
+    private String stillUrl;
+
+    /** The page the facts about the film come from. */
+    private String sourceUrl;
+
     private String country;
 
     private String language;

@@ -3,6 +3,7 @@ package com.movievault.controller;
 import com.movievault.dto.MovieDTO;
 import com.movievault.model.*;
 import com.movievault.repository.*;
+import com.movievault.service.CatalogueService;
 import com.movievault.service.MovieService;
 import com.movievault.service.RemovalService;
 import org.springframework.data.domain.Page;
@@ -20,9 +21,10 @@ import java.util.stream.Collectors;
 public class MovieController {
 
     /** Any other name of a field in the address would be a way to order the catalogue by columns we do not show. */
-    private static final Set<String> SORTS = Set.of("createdAt", "title", "releaseDate", "averageUserRating", "averageCriticRating");
+    private static final Set<String> SORTS = Set.of("createdAt", "title", "releaseDate", "duration", "averageUserRating", "averageCriticRating");
 
     private final MovieService movieService;
+    private final CatalogueService catalogue;
     private final MovieRepository movieRepository;
     private final GenreRepository genreRepository;
     private final PersonRepository personRepository;
@@ -30,11 +32,12 @@ public class MovieController {
     private final MovieDirectorRepository movieDirectorRepository;
     private final RemovalService removals;
 
-    public MovieController(MovieService movieService, MovieRepository movieRepository,
+    public MovieController(MovieService movieService, CatalogueService catalogue, MovieRepository movieRepository,
                            GenreRepository genreRepository, PersonRepository personRepository,
                            MovieCastRepository movieCastRepository, MovieDirectorRepository movieDirectorRepository,
                            RemovalService removals) {
         this.movieService = movieService;
+        this.catalogue = catalogue;
         this.movieRepository = movieRepository;
         this.genreRepository = genreRepository;
         this.personRepository = personRepository;
@@ -47,6 +50,9 @@ public class MovieController {
     public ResponseEntity<?> getMovies(
             @RequestParam(required = false) String search,
             @RequestParam(required = false) Long genreId,
+            @RequestParam(required = false) String genre,
+            @RequestParam(required = false) Integer decade,
+            @RequestParam(required = false) String length,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "12") int size,
             @RequestParam(defaultValue = "createdAt,desc") String sort) {
@@ -54,10 +60,12 @@ public class MovieController {
         String[] sortParts = sort.split(",", -1);
         String field = SORTS.contains(sortParts[0]) ? sortParts[0] : "createdAt";
         Sort.Direction direction = sortParts.length > 1 && sortParts[1].equals("asc") ? Sort.Direction.ASC : Sort.Direction.DESC;
-        Pageable pageable = PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 48), Sort.by(direction, field).and(Sort.by("id")));
+        boolean widestGap = sortParts[0].equals("gap");
+        Sort order = widestGap ? Sort.unsorted() : Sort.by(direction, field).and(Sort.by("id"));
+        Pageable pageable = PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 48), order);
 
-        Page<Movie> movies = movieService.findAll(search, genreId, pageable);
-        Page<MovieDTO> dtoPage = movies.map(movieService::toDTO);
+        var filter = new CatalogueService.Filter(search, genreId, genre, decade, length, widestGap);
+        Page<MovieDTO> dtoPage = catalogue.find(filter, pageable).map(movieService::toDTO);
 
         return ResponseEntity.ok(dtoPage);
     }
@@ -70,6 +78,21 @@ public class MovieController {
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
         }
+    }
+
+    @GetMapping("/filters")
+    public ResponseEntity<?> getFilters() {
+        return ResponseEntity.ok(catalogue.filters());
+    }
+
+    @GetMapping("/{id:\\d+}/scores")
+    public ResponseEntity<?> getScores(@PathVariable Long id) {
+        return ResponseEntity.ok(catalogue.scores(id));
+    }
+
+    @GetMapping("/{id:\\d+}/similar")
+    public ResponseEntity<?> getSimilar(@PathVariable Long id) {
+        return ResponseEntity.ok(catalogue.similar(id, 6).stream().map(movieService::toDTO).toList());
     }
 
     @GetMapping("/featured")

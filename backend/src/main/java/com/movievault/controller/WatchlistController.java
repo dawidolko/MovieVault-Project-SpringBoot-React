@@ -4,6 +4,7 @@ import com.movievault.dto.WatchlistDTO;
 import com.movievault.model.User;
 import com.movievault.model.Watchlist;
 import com.movievault.repository.UserRepository;
+import com.movievault.service.MovieService;
 import com.movievault.service.WatchlistService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -19,9 +20,11 @@ public class WatchlistController {
 
     private final WatchlistService watchlistService;
     private final UserRepository userRepository;
+    private final MovieService movieService;
 
-    public WatchlistController(WatchlistService watchlistService, UserRepository userRepository) {
+    public WatchlistController(WatchlistService watchlistService, UserRepository userRepository, MovieService movieService) {
         this.watchlistService = watchlistService;
+        this.movieService = movieService;
         this.userRepository = userRepository;
     }
 
@@ -80,7 +83,7 @@ public class WatchlistController {
         return new WatchlistDTO(
                 w.getId(), w.getMovie().getId(), w.getMovie().getTitle(),
                 w.getMovie().getPosterUrl(), w.getMovie().getAverageUserRating(),
-                w.getAddedAt()
+                w.getAddedAt(), movieService.toDTO(w.getMovie())
         );
     }
 }

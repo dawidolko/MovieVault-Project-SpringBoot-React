@@ -1,0 +1,2277 @@
+{
+  "films": [
+    {
+      "slug": "a-trip-to-the-moon",
+      "title": "A Trip to the Moon",
+      "originalTitle": "Le Voyage dans la Lune",
+      "released": "1902-09-01",
+      "minutes": 14,
+      "country": "France",
+      "language": "Silent",
+      "genres": [
+        "SCI_FI",
+        "ADVENTURE",
+        "FANTASY"
+      ],
+      "directors": [
+        {
+          "first": "Georges",
+          "last": "Méliès"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Georges",
+          "last": "Méliès",
+          "character": "Professor Barbenfouillis"
+        },
+        {
+          "first": "Bleuette",
+          "last": "Bernon",
+          "character": "Phoebe"
+        },
+        {
+          "first": "François",
+          "last": "Lallement",
+          "character": "Officer of the marines"
+        },
+        {
+          "first": "Henri",
+          "last": "Delannoy",
+          "character": "Captain of the rocket"
+        }
+      ],
+      "summary": "A society of astronomers has itself shot at the Moon in a capsule, meets the Selenites who live under its surface and has to run for the way home. Méliès directed it, played the professor and had the sets painted by hand.",
+      "article": "A Trip to the Moon",
+      "critics": 8.9,
+      "viewers": 6.6,
+      "reviews": [
+        {
+          "by": "clara",
+          "score": 10,
+          "title": "Every trick is still visible, and still works",
+          "text": "The scenery slides, the smoke is real smoke and people vanish on a cut. Knowing how it is done takes nothing away. Fourteen minutes, and cinema has found out that it can go anywhere."
+        },
+        {
+          "by": "jan",
+          "score": 7,
+          "title": "Shorter than an episode of anything",
+          "text": "I came for the rocket in the eye and stayed for the umbrella that turns into a mushroom. The start with all the professors is slow."
+        }
+      ]
+    },
+    {
+      "slug": "the-great-train-robbery",
+      "title": "The Great Train Robbery",
+      "originalTitle": null,
+      "released": "1903-12-01",
+      "minutes": 12,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "WESTERN",
+        "CRIME",
+        "ACTION"
+      ],
+      "directors": [
+        {
+          "first": "Edwin S.",
+          "last": "Porter"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Justus D.",
+          "last": "Barnes",
+          "character": "Leader of the outlaws"
+        },
+        {
+          "first": "G. M.",
+          "last": "Anderson",
+          "character": "Several roles"
+        }
+      ],
+      "summary": "Outlaws tie up a telegraph operator, stop a train and rob it, and a posse rides after them. A separate shot, shown at the start or at the end, has their leader fire straight into the camera.",
+      "article": "The Great Train Robbery (1903 film)",
+      "critics": 7.8,
+      "viewers": 6.2,
+      "reviews": [
+        {
+          "by": "oliver",
+          "score": 8,
+          "title": "The grammar of the chase",
+          "text": "It moves from the office to the roof of the train to the woods and trusts you to follow. The gun pointed at the audience belongs to no scene at all, which may be why everybody remembers it."
+        },
+        {
+          "by": "ruth",
+          "score": 6,
+          "title": "Good to have seen once",
+          "text": "Twelve minutes well spent, although nobody gets a face until the last shot."
+        }
+      ]
+    },
+    {
+      "slug": "linferno",
+      "title": "L'Inferno",
+      "originalTitle": null,
+      "released": "1911-03-10",
+      "minutes": 65,
+      "country": "Italy",
+      "language": "Silent",
+      "genres": [
+        "FANTASY",
+        "DRAMA",
+        "HORROR"
+      ],
+      "directors": [
+        {
+          "first": "Francesco",
+          "last": "Bertolini"
+        },
+        {
+          "first": "Adolfo",
+          "last": "Padovan"
+        },
+        {
+          "first": "Giuseppe",
+          "last": "de Liguoro"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Salvatore",
+          "last": "Papa",
+          "character": "Dante Alighieri"
+        },
+        {
+          "first": "Arturo",
+          "last": "Pirovano",
+          "character": "Virgil"
+        },
+        {
+          "first": "Giuseppe",
+          "last": "de Liguoro",
+          "character": "Count Ugolino"
+        },
+        {
+          "first": "Augusto",
+          "last": "Milla",
+          "character": "Lucifer"
+        }
+      ],
+      "summary": "Dante walks with Virgil down through the circles of Hell and meets the damned one group after another, as in the first part of the Divine Comedy.",
+      "article": "L'Inferno",
+      "critics": 7.7,
+      "viewers": 6.1,
+      "reviews": [
+        {
+          "by": "ines",
+          "score": 8,
+          "title": "A picture book of Hell",
+          "text": "There is hardly any story, only the next circle and the next punishment. As a row of pictures it is relentless, and the double exposures still unsettle."
+        },
+        {
+          "by": "sam",
+          "score": 5,
+          "title": "Beautiful and long",
+          "text": "Every image could hang on a wall. After forty minutes I wished one of them would move on."
+        }
+      ]
+    },
+    {
+      "slug": "the-cabinet-of-dr-caligari",
+      "title": "The Cabinet of Dr. Caligari",
+      "originalTitle": "Das Cabinet des Dr. Caligari",
+      "released": "1920-02-26",
+      "minutes": 74,
+      "country": "Germany",
+      "language": "Silent, German intertitles",
+      "genres": [
+        "HORROR",
+        "MYSTERY",
+        "THRILLER"
+      ],
+      "directors": [
+        {
+          "first": "Robert",
+          "last": "Wiene"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Werner",
+          "last": "Krauss",
+          "character": "Dr. Caligari"
+        },
+        {
+          "first": "Conrad",
+          "last": "Veidt",
+          "character": "Cesare"
+        },
+        {
+          "first": "Friedrich",
+          "last": "Feher",
+          "character": "Franzis"
+        },
+        {
+          "first": "Lil",
+          "last": "Dagover",
+          "character": "Jane Olsen"
+        },
+        {
+          "first": "Hans Heinrich",
+          "last": "von Twardowski",
+          "character": "Alan"
+        },
+        {
+          "first": "Rudolf",
+          "last": "Lettinger",
+          "character": "Dr. Olsen"
+        }
+      ],
+      "summary": "A showman arrives at a fair in Holstenwall with a sleepwalker who foretells the future, and people in the town begin to die. The streets, windows and shadows are painted, and none of them stands straight.",
+      "article": "The Cabinet of Dr. Caligari",
+      "critics": 9.1,
+      "viewers": 7.6,
+      "reviews": [
+        {
+          "by": "clara",
+          "score": 9,
+          "title": "Sets that think",
+          "text": "The shadows are paint, so the light can never change. Nobody in this town could ever step out of the story, and by the end you know why."
+        },
+        {
+          "by": "anna",
+          "score": 8,
+          "title": "Conrad Veidt opens his eyes",
+          "text": "That one close-up is worth the film. The ending made me go back to the beginning."
+        }
+      ]
+    },
+    {
+      "slug": "the-mark-of-zorro",
+      "title": "The Mark of Zorro",
+      "originalTitle": null,
+      "released": "1920-11-27",
+      "minutes": 101,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "ADVENTURE",
+        "ACTION",
+        "ROMANCE"
+      ],
+      "directors": [
+        {
+          "first": "Fred",
+          "last": "Niblo"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Douglas",
+          "last": "Fairbanks",
+          "character": "Don Diego Vega / Zorro"
+        },
+        {
+          "first": "Marguerite",
+          "last": "De La Motte",
+          "character": "Lolita Pulido"
+        },
+        {
+          "first": "Noah",
+          "last": "Beery",
+          "character": "Sergeant Pedro Gonzales"
+        },
+        {
+          "first": "Robert",
+          "last": "McKim",
+          "character": "Captain Juan Ramon"
+        }
+      ],
+      "summary": "In Spanish California a masked rider defends the people against a corrupt governor. By day he is Don Diego Vega, who yawns through every conversation and shows off tricks with a handkerchief.",
+      "article": "The Mark of Zorro (1920 film)",
+      "critics": 7.2,
+      "viewers": 8.1,
+      "reviews": [
+        {
+          "by": "hugo",
+          "score": 7,
+          "title": "Two performances for one ticket",
+          "text": "Fairbanks is funnier as the bore than he is dashing as the hero. The final chase over walls and roofs is what everybody came for, and it delivers."
+        },
+        {
+          "by": "piotr",
+          "score": 9,
+          "title": "The jumping!",
+          "text": "No wires that I could see, just a man who enjoys himself. You can tell that every masked hero since has watched this."
+        }
+      ]
+    },
+    {
+      "slug": "the-kid",
+      "title": "The Kid",
+      "originalTitle": null,
+      "released": "1921-01-21",
+      "minutes": 68,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "COMEDY",
+        "DRAMA",
+        "FAMILY"
+      ],
+      "directors": [
+        {
+          "first": "Charlie",
+          "last": "Chaplin"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Charlie",
+          "last": "Chaplin",
+          "character": "The Tramp"
+        },
+        {
+          "first": "Jackie",
+          "last": "Coogan",
+          "character": "The Kid"
+        },
+        {
+          "first": "Edna",
+          "last": "Purviance",
+          "character": "The Woman"
+        },
+        {
+          "first": "Carl",
+          "last": "Miller",
+          "character": "The Man"
+        }
+      ],
+      "summary": "The Tramp finds an abandoned baby and, after some attempts to hand it on, brings the boy up in an attic. Five years later they run a small business together: the boy breaks windows, the Tramp repairs them.",
+      "article": "The Kid (1921 film)",
+      "critics": 8.7,
+      "viewers": 9.0,
+      "reviews": [
+        {
+          "by": "oliver",
+          "score": 9,
+          "title": "The orphanage van",
+          "text": "For most of its length this is a comedy about breaking windows. Then they come to take the boy away, and Coogan's face does what no title card could."
+        },
+        {
+          "by": "maria",
+          "score": 10,
+          "title": "Watched it with my daughter",
+          "text": "She laughed at the pancakes and held my hand on the roof. The dream with the angels lost both of us a little."
+        }
+      ]
+    },
+    {
+      "slug": "nosferatu",
+      "title": "Nosferatu",
+      "originalTitle": "Nosferatu: Eine Symphonie des Grauens",
+      "released": "1922-03-04",
+      "minutes": 94,
+      "country": "Germany",
+      "language": "Silent, German intertitles",
+      "genres": [
+        "HORROR",
+        "FANTASY"
+      ],
+      "directors": [
+        {
+          "first": "F. W.",
+          "last": "Murnau"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Max",
+          "last": "Schreck",
+          "character": "Count Orlok"
+        },
+        {
+          "first": "Gustav",
+          "last": "von Wangenheim",
+          "character": "Thomas Hutter"
+        },
+        {
+          "first": "Greta",
+          "last": "Schröder",
+          "character": "Ellen"
+        },
+        {
+          "first": "Georg H.",
+          "last": "Schnell",
+          "character": "Harding"
+        },
+        {
+          "first": "Alexander",
+          "last": "Granach",
+          "character": "Knock"
+        },
+        {
+          "first": "Gustav",
+          "last": "Botz",
+          "character": "Professor Sievers"
+        }
+      ],
+      "summary": "A young estate agent travels to the Carpathians to sell a house to Count Orlok. The Count sails after him to Wisborg, and the ship brings rats and plague into the harbour.",
+      "article": "Nosferatu",
+      "critics": 9.2,
+      "viewers": 7.7,
+      "reviews": [
+        {
+          "by": "clara",
+          "score": 9,
+          "title": "Horror by daylight",
+          "text": "Murnau took his vampire outside, to real hills, a real harbour and a real beach with crosses in the sand. That is why it feels less like a tale than like news from far away."
+        },
+        {
+          "by": "ines",
+          "score": 9,
+          "title": "The ship",
+          "text": "The best part has no monster in it: an empty deck, an open hatch and a sail that keeps going."
+        },
+        {
+          "by": "tomasz",
+          "score": 7,
+          "title": "Creepy, not scary",
+          "text": "Orlok on the staircase is perfect. The carriage in fast motion made our whole room laugh."
+        }
+      ]
+    },
+    {
+      "slug": "haxan",
+      "title": "Häxan",
+      "originalTitle": null,
+      "released": "1922-09-18",
+      "minutes": 105,
+      "country": "Sweden",
+      "language": "Silent, Swedish intertitles",
+      "genres": [
+        "HORROR",
+        "DOCUMENTARY",
+        "HISTORY"
+      ],
+      "directors": [
+        {
+          "first": "Benjamin",
+          "last": "Christensen"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Benjamin",
+          "last": "Christensen",
+          "character": "The Devil"
+        },
+        {
+          "first": "Maren",
+          "last": "Pedersen",
+          "character": "Maria the Weaver"
+        },
+        {
+          "first": "Astrid",
+          "last": "Holm",
+          "character": "Anna"
+        },
+        {
+          "first": "Clara",
+          "last": "Pontoppidan",
+          "character": "Sister Cecilia"
+        },
+        {
+          "first": "Oscar",
+          "last": "Stribolt",
+          "character": "Fat monk"
+        },
+        {
+          "first": "Tora",
+          "last": "Teje",
+          "character": "The hysterical woman"
+        }
+      ],
+      "summary": "Part lecture and part nightmare: a history of witchcraft that begins with woodcuts and models, goes on to acted scenes of witch trials and sabbaths, and ends by asking what became of such women in the 1920s.",
+      "article": "Häxan",
+      "critics": 8.8,
+      "viewers": 7.0,
+      "reviews": [
+        {
+          "by": "hugo",
+          "score": 9,
+          "title": "A lecture that loses its temper",
+          "text": "It opens with a pointer and a diagram. An hour later the director himself is on screen with horns and his tongue out. Nothing else looks like it."
+        },
+        {
+          "by": "lena",
+          "score": 7,
+          "title": "Skip nothing, not even the slides",
+          "text": "The part with the old weaver before her judges is hard to watch, and it is meant to be."
+        }
+      ]
+    },
+    {
+      "slug": "nanook-of-the-north",
+      "title": "Nanook of the North",
+      "originalTitle": null,
+      "released": "1922-06-11",
+      "minutes": 79,
+      "country": "United States, France",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "DOCUMENTARY",
+        "ADVENTURE"
+      ],
+      "directors": [
+        {
+          "first": "Robert J.",
+          "last": "Flaherty"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Allakariallak",
+          "last": "",
+          "character": "Nanook"
+        }
+      ],
+      "summary": "A year with an Inuk hunter and his family on the Ungava Peninsula: trade, travel, the hunt and the building of a snow house. Flaherty staged some of it, and the film is still argued over as a documentary.",
+      "article": "Nanook of the North",
+      "critics": 7.6,
+      "viewers": 6.9,
+      "reviews": [
+        {
+          "by": "oliver",
+          "score": 8,
+          "title": "See it, then read about it",
+          "text": "The snow house with its window of ice is as clear a piece of filming as I know. That much was arranged for the camera is part of its history now, and should be told with it."
+        },
+        {
+          "by": "ewa",
+          "score": 7,
+          "title": "The window made of ice",
+          "text": "I could have watched him build for an hour. The rest I took with a grain of salt."
+        }
+      ]
+    },
+    {
+      "slug": "safety-last",
+      "title": "Safety Last!",
+      "originalTitle": null,
+      "released": "1923-04-01",
+      "minutes": 73,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "COMEDY",
+        "ROMANCE"
+      ],
+      "directors": [
+        {
+          "first": "Fred C.",
+          "last": "Newmeyer"
+        },
+        {
+          "first": "Sam",
+          "last": "Taylor"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Harold",
+          "last": "Lloyd",
+          "character": "The Boy"
+        },
+        {
+          "first": "Mildred",
+          "last": "Davis",
+          "character": "The Girl"
+        },
+        {
+          "first": "Bill",
+          "last": "Strother",
+          "character": "Limpy Bill"
+        },
+        {
+          "first": "Noah",
+          "last": "Young",
+          "character": "The Law"
+        },
+        {
+          "first": "Westcott",
+          "last": "Clarke",
+          "character": "Mr. Stubbs"
+        }
+      ],
+      "summary": "A shop assistant lets his girl believe that he runs the department store. To earn a thousand dollars he promises a crowd that a man will climb the front of the building, and then has to do it himself.",
+      "article": "Safety Last!",
+      "critics": 8.4,
+      "viewers": 9.0,
+      "reviews": [
+        {
+          "by": "ines",
+          "score": 8,
+          "title": "Twelve floors, one joke each",
+          "text": "The climb is built like a staircase: pigeons, a net, a rope, the clock. Each floor asks the same question, and each answer is worse for him."
+        },
+        {
+          "by": "noah",
+          "score": 10,
+          "title": "My palms were wet",
+          "text": "I know he survives. I still could not look at the bit with the clock."
+        }
+      ]
+    },
+    {
+      "slug": "the-hunchback-of-notre-dame",
+      "title": "The Hunchback of Notre Dame",
+      "originalTitle": null,
+      "released": "1923-09-02",
+      "minutes": 102,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "DRAMA",
+        "ROMANCE",
+        "HISTORY"
+      ],
+      "directors": [
+        {
+          "first": "Wallace",
+          "last": "Worsley"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Lon",
+          "last": "Chaney",
+          "character": "Quasimodo"
+        },
+        {
+          "first": "Patsy Ruth",
+          "last": "Miller",
+          "character": "Esmeralda"
+        },
+        {
+          "first": "Norman",
+          "last": "Kerry",
+          "character": "Phoebus de Chateaupers"
+        },
+        {
+          "first": "Brandon",
+          "last": "Hurst",
+          "character": "Jehan"
+        },
+        {
+          "first": "Ernest",
+          "last": "Torrence",
+          "character": "Clopin"
+        },
+        {
+          "first": "Nigel",
+          "last": "de Brulier",
+          "character": "Dom Claude"
+        }
+      ],
+      "summary": "Paris in the fifteenth century. The bell ringer of the cathedral, mocked by the whole town, takes in the dancer Esmeralda when she is condemned for a murder she did not commit.",
+      "article": "The Hunchback of Notre Dame (1923 film)",
+      "critics": 7.3,
+      "viewers": 7.4,
+      "reviews": [
+        {
+          "by": "hugo",
+          "score": 7,
+          "title": "Chaney against the crowd",
+          "text": "The film is happiest with a thousand people in the square. Chaney, under all that plaster, is the only one who seems to be alone there."
+        },
+        {
+          "by": "ida",
+          "score": 8,
+          "title": "That cathedral",
+          "text": "I read afterwards that the front was built for the film. The bells scene is the one I will remember."
+        }
+      ]
+    },
+    {
+      "slug": "sherlock-jr",
+      "title": "Sherlock Jr.",
+      "originalTitle": null,
+      "released": "1924-04-21",
+      "minutes": 45,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "COMEDY",
+        "FANTASY",
+        "MYSTERY"
+      ],
+      "directors": [
+        {
+          "first": "Buster",
+          "last": "Keaton"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Buster",
+          "last": "Keaton",
+          "character": "Projectionist / Sherlock Jr."
+        },
+        {
+          "first": "Kathryn",
+          "last": "McGuire",
+          "character": "The Girl"
+        },
+        {
+          "first": "Joe",
+          "last": "Keaton",
+          "character": "The Girl's father"
+        },
+        {
+          "first": "Erwin",
+          "last": "Connelly",
+          "character": "The hired man"
+        },
+        {
+          "first": "Ward",
+          "last": "Crane",
+          "character": "The local sheik"
+        }
+      ],
+      "summary": "A cinema projectionist who is studying to be a detective is accused of stealing a watch. He falls asleep beside his projector and walks into the film on the screen, where he is the greatest detective in the world.",
+      "article": "Sherlock Jr.",
+      "critics": 9.3,
+      "viewers": 8.8,
+      "reviews": [
+        {
+          "by": "clara",
+          "score": 10,
+          "title": "The best forty-five minutes here",
+          "text": "He steps into the screen and the film cuts around him: a garden, a street, a lion, the sea. It explains editing better than any book."
+        },
+        {
+          "by": "karol",
+          "score": 9,
+          "title": "How did they do the motorbike",
+          "text": "He rides on the handlebars and does not know that nobody is driving. I rewound it twice."
+        }
+      ]
+    },
+    {
+      "slug": "the-thief-of-bagdad",
+      "title": "The Thief of Bagdad",
+      "originalTitle": null,
+      "released": "1924-03-18",
+      "minutes": 140,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "FANTASY",
+        "ADVENTURE",
+        "ROMANCE"
+      ],
+      "directors": [
+        {
+          "first": "Raoul",
+          "last": "Walsh"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Douglas",
+          "last": "Fairbanks",
+          "character": "Ahmed, the Thief of Bagdad"
+        },
+        {
+          "first": "Julanne",
+          "last": "Johnston",
+          "character": "The Princess"
+        },
+        {
+          "first": "Anna May",
+          "last": "Wong",
+          "character": "The Mongol slave"
+        },
+        {
+          "first": "Sojin",
+          "last": "Kamiyama",
+          "character": "Prince of the Mongols"
+        },
+        {
+          "first": "Snitz",
+          "last": "Edwards",
+          "character": "His evil associate"
+        },
+        {
+          "first": "Brandon",
+          "last": "Hurst",
+          "character": "The Caliph"
+        }
+      ],
+      "summary": "A thief falls in love with the Caliph's daughter and sets out after the rarest treasure in the world, past a valley of fire, a cave of trees and the bottom of the sea, while three princes try to win her first.",
+      "article": "The Thief of Bagdad (1924 film)",
+      "critics": 8.0,
+      "viewers": 7.9,
+      "reviews": [
+        {
+          "by": "ines",
+          "score": 8,
+          "title": "Built to be walked through",
+          "text": "The sets are so tall that people look like chess pieces. The plot takes its time, and with a city like that I would too."
+        },
+        {
+          "by": "greta",
+          "score": 8,
+          "title": "The carpet!",
+          "text": "It really flies over a really big crowd. Two hours and twenty minutes is a lot of film, so I took a break in the middle."
+        }
+      ]
+    },
+    {
+      "slug": "the-gold-rush",
+      "title": "The Gold Rush",
+      "originalTitle": null,
+      "released": "1925-06-26",
+      "minutes": 95,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "COMEDY",
+        "ADVENTURE",
+        "ROMANCE"
+      ],
+      "directors": [
+        {
+          "first": "Charlie",
+          "last": "Chaplin"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Charlie",
+          "last": "Chaplin",
+          "character": "The Lone Prospector"
+        },
+        {
+          "first": "Mack",
+          "last": "Swain",
+          "character": "Big Jim McKay"
+        },
+        {
+          "first": "Tom",
+          "last": "Murray",
+          "character": "Black Larsen"
+        },
+        {
+          "first": "Georgia",
+          "last": "Hale",
+          "character": "Georgia"
+        },
+        {
+          "first": "Malcolm",
+          "last": "Waite",
+          "character": "Jack Cameron"
+        },
+        {
+          "first": "Henry",
+          "last": "Bergman",
+          "character": "Hank Curtis"
+        }
+      ],
+      "summary": "A lone prospector looks for gold in the Klondike, shares a cabin with a hungry giant, cooks his own shoe for dinner and falls for a girl in a dance hall who hardly sees him.",
+      "article": "The Gold Rush",
+      "critics": 9.0,
+      "viewers": 8.7,
+      "reviews": [
+        {
+          "by": "oliver",
+          "score": 9,
+          "title": "Hunger as slapstick",
+          "text": "A boiled shoe, carved like a roast and eaten with manners. Chaplin takes the most desperate thing in the film and makes it the politest."
+        },
+        {
+          "by": "anna",
+          "score": 9,
+          "title": "The rolls",
+          "text": "Everybody knows the dance of the rolls. Nobody tells you how sad the minute after it is."
+        }
+      ]
+    },
+    {
+      "slug": "the-phantom-of-the-opera",
+      "title": "The Phantom of the Opera",
+      "originalTitle": null,
+      "released": "1925-09-06",
+      "minutes": 107,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "HORROR",
+        "ROMANCE",
+        "MYSTERY"
+      ],
+      "directors": [
+        {
+          "first": "Rupert",
+          "last": "Julian"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Lon",
+          "last": "Chaney",
+          "character": "The Phantom"
+        },
+        {
+          "first": "Mary",
+          "last": "Philbin",
+          "character": "Christine Daaé"
+        },
+        {
+          "first": "Norman",
+          "last": "Kerry",
+          "character": "Raoul de Chagny"
+        },
+        {
+          "first": "Arthur Edmund",
+          "last": "Carewe",
+          "character": "Ledoux"
+        },
+        {
+          "first": "Gibson",
+          "last": "Gowland",
+          "character": "Simon Buquet"
+        },
+        {
+          "first": "Snitz",
+          "last": "Edwards",
+          "character": "Florine Papillon"
+        }
+      ],
+      "summary": "A masked man who lives under the Paris Opera wants the young singer Christine to have the leading part, and lets nobody stand in the way, neither the managers nor the chandelier.",
+      "article": "The Phantom of the Opera (1925 film)",
+      "critics": 7.4,
+      "viewers": 8.5,
+      "reviews": [
+        {
+          "by": "hugo",
+          "score": 7,
+          "title": "One reveal, one staircase",
+          "text": "The direction is stiff and the lovers are dull. Then she reaches for the mask, and for an hour nothing else matters."
+        },
+        {
+          "by": "marek",
+          "score": 9,
+          "title": "Red Death on the stairs",
+          "text": "The ball is in colour and it hits you after all that black and white. Chaney did his own make-up and it is still the best."
+        }
+      ]
+    },
+    {
+      "slug": "battleship-potemkin",
+      "title": "Battleship Potemkin",
+      "originalTitle": "Bronenosets Potyomkin",
+      "released": "1925-12-21",
+      "minutes": 74,
+      "country": "Soviet Union",
+      "language": "Silent, Russian intertitles",
+      "genres": [
+        "DRAMA",
+        "HISTORY",
+        "WAR"
+      ],
+      "directors": [
+        {
+          "first": "Sergei",
+          "last": "Eisenstein"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Aleksandr",
+          "last": "Antonov",
+          "character": "Grigory Vakulinchuk"
+        },
+        {
+          "first": "Vladimir",
+          "last": "Barsky",
+          "character": "Commander Golikov"
+        },
+        {
+          "first": "Grigori",
+          "last": "Aleksandrov",
+          "character": "Chief Officer Giliarovsky"
+        },
+        {
+          "first": "Mikhail",
+          "last": "Gomorov",
+          "character": "Militant sailor"
+        },
+        {
+          "first": "Beatrice",
+          "last": "Vitoldi",
+          "character": "Woman with the baby carriage"
+        }
+      ],
+      "summary": "In 1905 the crew of a Russian battleship refuses to eat rotten meat and takes over the ship. The people of Odessa come out to greet them, and soldiers come down the steps.",
+      "article": "Battleship Potemkin",
+      "critics": 9.4,
+      "viewers": 7.3,
+      "reviews": [
+        {
+          "by": "clara",
+          "score": 10,
+          "title": "The steps, again",
+          "text": "It has been quoted so often that it should feel worn out. It does not. The boots keep the beat, everything else falls out of it."
+        },
+        {
+          "by": "sam",
+          "score": 7,
+          "title": "Great film, clear message",
+          "text": "Nobody in it is a person, they are all sides. The middle is as good as they say."
+        }
+      ]
+    },
+    {
+      "slug": "the-general",
+      "title": "The General",
+      "originalTitle": null,
+      "released": "1926-12-31",
+      "minutes": 79,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "COMEDY",
+        "ACTION",
+        "WAR"
+      ],
+      "directors": [
+        {
+          "first": "Buster",
+          "last": "Keaton"
+        },
+        {
+          "first": "Clyde",
+          "last": "Bruckman"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Buster",
+          "last": "Keaton",
+          "character": "Johnnie Gray"
+        },
+        {
+          "first": "Marion",
+          "last": "Mack",
+          "character": "Annabelle Lee"
+        },
+        {
+          "first": "Glen",
+          "last": "Cavender",
+          "character": "Captain Anderson"
+        },
+        {
+          "first": "Jim",
+          "last": "Farley",
+          "character": "General Thatcher"
+        },
+        {
+          "first": "Joe",
+          "last": "Keaton",
+          "character": "A Union general"
+        }
+      ],
+      "summary": "Johnnie Gray has two loves, his engine and Annabelle Lee. When Union spies steal the one with the other on board, he goes after them alone, on foot, by handcar and by locomotive.",
+      "article": "The General (1926 film)",
+      "critics": 9.3,
+      "viewers": 8.4,
+      "reviews": [
+        {
+          "by": "oliver",
+          "score": 10,
+          "title": "One line there, one line back",
+          "text": "The whole film is a railway line travelled twice, and every gag of the way out returns on the way home, reversed. It is as well made as a watch."
+        },
+        {
+          "by": "tomasz",
+          "score": 8,
+          "title": "No tricks, only trains",
+          "text": "The bridge is a real bridge and that is a real locomotive. I am less at ease with whose side the hero is on."
+        }
+      ]
+    },
+    {
+      "slug": "metropolis",
+      "title": "Metropolis",
+      "originalTitle": null,
+      "released": "1927-01-10",
+      "minutes": 153,
+      "country": "Germany",
+      "language": "Silent, German intertitles",
+      "genres": [
+        "SCI_FI",
+        "DRAMA"
+      ],
+      "directors": [
+        {
+          "first": "Fritz",
+          "last": "Lang"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Brigitte",
+          "last": "Helm",
+          "character": "Maria / The Machine Human"
+        },
+        {
+          "first": "Gustav",
+          "last": "Fröhlich",
+          "character": "Freder"
+        },
+        {
+          "first": "Alfred",
+          "last": "Abel",
+          "character": "Joh Fredersen"
+        },
+        {
+          "first": "Rudolf",
+          "last": "Klein-Rogge",
+          "character": "Rotwang"
+        },
+        {
+          "first": "Fritz",
+          "last": "Rasp",
+          "character": "The Thin Man"
+        },
+        {
+          "first": "Theodor",
+          "last": "Loos",
+          "character": "Josaphat"
+        }
+      ],
+      "summary": "The rich live in towers and the workers live below the machines that keep the city running. The son of its master follows a young woman underground, and an inventor gives her face to a machine.",
+      "article": "Metropolis (1927 film)",
+      "critics": 8.9,
+      "viewers": 8.6,
+      "reviews": [
+        {
+          "by": "clara",
+          "score": 9,
+          "title": "The city wins",
+          "text": "I never believe the ending, where a handshake settles everything. I believe every shaft, lift and gear before it."
+        },
+        {
+          "by": "hugo",
+          "score": 9,
+          "title": "Helm times two",
+          "text": "One actress plays the saint and the machine, and you can tell them apart by an eyelid."
+        },
+        {
+          "by": "piotr",
+          "score": 9,
+          "title": "Everything comes from here",
+          "text": "Half of the science fiction I grew up with is a copy of these towers. Watch the long version with subtitles, not a cut one."
+        }
+      ]
+    },
+    {
+      "slug": "wings",
+      "title": "Wings",
+      "originalTitle": null,
+      "released": "1927-08-12",
+      "minutes": 111,
+      "country": "United States",
+      "language": "Synchronized sound, English intertitles",
+      "genres": [
+        "WAR",
+        "DRAMA",
+        "ROMANCE"
+      ],
+      "directors": [
+        {
+          "first": "William A.",
+          "last": "Wellman"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Clara",
+          "last": "Bow",
+          "character": "Mary Preston"
+        },
+        {
+          "first": "Charles",
+          "last": "Rogers",
+          "character": "Jack Powell"
+        },
+        {
+          "first": "Richard",
+          "last": "Arlen",
+          "character": "David Armstrong"
+        },
+        {
+          "first": "Jobyna",
+          "last": "Ralston",
+          "character": "Sylvia Lewis"
+        },
+        {
+          "first": "El",
+          "last": "Brendel",
+          "character": "Herman Schwimpf"
+        },
+        {
+          "first": "Gary",
+          "last": "Cooper",
+          "character": "Cadet White"
+        }
+      ],
+      "summary": "Two young men from the same town love the same woman and learn to fly in the First World War, while the girl next door drives an ambulance in France. It won the first Academy Award for the best picture.",
+      "article": "Wings (1927 film)",
+      "critics": 7.7,
+      "viewers": 8.2,
+      "reviews": [
+        {
+          "by": "oliver",
+          "score": 8,
+          "title": "The actors are in the planes",
+          "text": "The cameras were fixed to real aircraft, and the faces show it. On the ground it is an ordinary love story, so watch the sky."
+        },
+        {
+          "by": "karol",
+          "score": 8,
+          "title": "Clara Bow deserved more",
+          "text": "She lights up every scene and the film keeps sending her away. The dogfights are unbelievable."
+        }
+      ]
+    },
+    {
+      "slug": "sunrise",
+      "title": "Sunrise: A Song of Two Humans",
+      "originalTitle": null,
+      "released": "1927-11-04",
+      "minutes": 94,
+      "country": "United States",
+      "language": "Synchronized sound, English intertitles",
+      "genres": [
+        "DRAMA",
+        "ROMANCE"
+      ],
+      "directors": [
+        {
+          "first": "F. W.",
+          "last": "Murnau"
+        }
+      ],
+      "cast": [
+        {
+          "first": "George",
+          "last": "O'Brien",
+          "character": "The Man"
+        },
+        {
+          "first": "Janet",
+          "last": "Gaynor",
+          "character": "The Wife"
+        },
+        {
+          "first": "Margaret",
+          "last": "Livingston",
+          "character": "The Woman from the City"
+        },
+        {
+          "first": "Bodil",
+          "last": "Rosing",
+          "character": "The Maid"
+        },
+        {
+          "first": "J. Farrell",
+          "last": "MacDonald",
+          "character": "The Photographer"
+        }
+      ],
+      "summary": "A farmer lets a woman from the city talk him into drowning his wife. He cannot do it, she runs from him, and they spend a day in the city finding out whether they can still be married.",
+      "article": "Sunrise: A Song of Two Humans",
+      "critics": 9.4,
+      "viewers": 7.8,
+      "reviews": [
+        {
+          "by": "ines",
+          "score": 10,
+          "title": "The tram",
+          "text": "They get on a tram in a forest and get off in the middle of traffic, without a word. In that one ride he has to become a man she can sit next to."
+        },
+        {
+          "by": "lena",
+          "score": 8,
+          "title": "Hard to forgive him",
+          "text": "The film forgives him sooner than I did. The day in the city is lovely anyway."
+        }
+      ]
+    },
+    {
+      "slug": "the-passion-of-joan-of-arc",
+      "title": "The Passion of Joan of Arc",
+      "originalTitle": "La Passion de Jeanne d'Arc",
+      "released": "1928-04-21",
+      "minutes": 110,
+      "country": "France",
+      "language": "Silent, French intertitles",
+      "genres": [
+        "DRAMA",
+        "HISTORY",
+        "BIOGRAPHY"
+      ],
+      "directors": [
+        {
+          "first": "Carl Theodor",
+          "last": "Dreyer"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Renée Jeanne",
+          "last": "Falconetti",
+          "character": "Joan of Arc"
+        },
+        {
+          "first": "Eugène",
+          "last": "Silvain",
+          "character": "Bishop Pierre Cauchon"
+        },
+        {
+          "first": "André",
+          "last": "Berley",
+          "character": "Jean d'Estivet"
+        },
+        {
+          "first": "Maurice",
+          "last": "Schutz",
+          "character": "Nicolas Loyseleur"
+        },
+        {
+          "first": "Antonin",
+          "last": "Artaud",
+          "character": "Jean Massieu"
+        }
+      ],
+      "summary": "The trial and death of Joan of Arc, after the records of the trial, told almost entirely in faces.",
+      "article": "The Passion of Joan of Arc",
+      "critics": 9.7,
+      "viewers": 7.6,
+      "reviews": [
+        {
+          "by": "clara",
+          "score": 10,
+          "title": "Faces, and nothing to hide behind",
+          "text": "Dreyer had a whole castle built and hardly shows it. What he shows is Falconetti thinking, and it is enough for a film and for a century."
+        },
+        {
+          "by": "ruth",
+          "score": 8,
+          "title": "Not for a tired evening",
+          "text": "It asks a lot. I needed a walk afterwards, and I mean that as praise."
+        }
+      ]
+    },
+    {
+      "slug": "steamboat-bill-jr",
+      "title": "Steamboat Bill, Jr.",
+      "originalTitle": null,
+      "released": "1928-05-12",
+      "minutes": 70,
+      "country": "United States",
+      "language": "Silent, English intertitles",
+      "genres": [
+        "COMEDY",
+        "ACTION",
+        "ROMANCE"
+      ],
+      "directors": [
+        {
+          "first": "Charles",
+          "last": "Reisner"
+        },
+        {
+          "first": "Buster",
+          "last": "Keaton"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Buster",
+          "last": "Keaton",
+          "character": "William Canfield Jr."
+        },
+        {
+          "first": "Ernest",
+          "last": "Torrence",
+          "character": "Steamboat Bill"
+        },
+        {
+          "first": "Marion",
+          "last": "Byron",
+          "character": "Kitty King"
+        },
+        {
+          "first": "Tom",
+          "last": "McGuire",
+          "character": "John James King"
+        },
+        {
+          "first": "Tom",
+          "last": "Lewis",
+          "character": "Tom Carter"
+        }
+      ],
+      "summary": "The captain of an old paddle steamer waits for the son he has not seen for years and gets a student with a ukulele. Then his rival has him locked up, and a cyclone hits the town.",
+      "article": "Steamboat Bill, Jr.",
+      "critics": 8.5,
+      "viewers": 8.6,
+      "reviews": [
+        {
+          "by": "hugo",
+          "score": 9,
+          "title": "The front of a house",
+          "text": "It falls on him and he stands where the window is. It was a real wall and he had a hand's breadth on each side. The film knows not to repeat it."
+        },
+        {
+          "by": "noah",
+          "score": 8,
+          "title": "The hats",
+          "text": "Everyone talks about the storm. My favourite minute is the one where his father makes him try on hats."
+        }
+      ]
+    },
+    {
+      "slug": "pandoras-box",
+      "title": "Pandora's Box",
+      "originalTitle": "Die Büchse der Pandora",
+      "released": "1929-01-30",
+      "minutes": 133,
+      "country": "Germany",
+      "language": "Silent, German intertitles",
+      "genres": [
+        "DRAMA",
+        "CRIME",
+        "ROMANCE"
+      ],
+      "directors": [
+        {
+          "first": "G. W.",
+          "last": "Pabst"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Louise",
+          "last": "Brooks",
+          "character": "Lulu"
+        },
+        {
+          "first": "Fritz",
+          "last": "Kortner",
+          "character": "Dr. Ludwig Schön"
+        },
+        {
+          "first": "Francis",
+          "last": "Lederer",
+          "character": "Alwa Schön"
+        },
+        {
+          "first": "Carl",
+          "last": "Goetz",
+          "character": "Schigolch"
+        },
+        {
+          "first": "Alice",
+          "last": "Roberts",
+          "character": "Countess Geschwitz"
+        },
+        {
+          "first": "Gustav",
+          "last": "Diessl",
+          "character": "Jack the Ripper"
+        }
+      ],
+      "summary": "Lulu charms everybody she meets and means no harm by it. One after another they are ruined over her, and she moves from a rich flat in Berlin to a ship and at last to London in the fog.",
+      "article": "Pandora's Box (1929 film)",
+      "critics": 8.8,
+      "viewers": 7.5,
+      "reviews": [
+        {
+          "by": "ines",
+          "score": 9,
+          "title": "She does nothing, that is the trick",
+          "text": "Everybody around Brooks is acting. She just looks up, and the scene rearranges itself."
+        },
+        {
+          "by": "greta",
+          "score": 7,
+          "title": "The hair, the smile, the fog",
+          "text": "It is long, and most of the men deserve what they get."
+        }
+      ]
+    },
+    {
+      "slug": "my-man-godfrey",
+      "title": "My Man Godfrey",
+      "originalTitle": null,
+      "released": "1936-09-06",
+      "minutes": 94,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "COMEDY",
+        "ROMANCE"
+      ],
+      "directors": [
+        {
+          "first": "Gregory",
+          "last": "La Cava"
+        }
+      ],
+      "cast": [
+        {
+          "first": "William",
+          "last": "Powell",
+          "character": "Godfrey"
+        },
+        {
+          "first": "Carole",
+          "last": "Lombard",
+          "character": "Irene Bullock"
+        },
+        {
+          "first": "Alice",
+          "last": "Brady",
+          "character": "Angelica Bullock"
+        },
+        {
+          "first": "Gail",
+          "last": "Patrick",
+          "character": "Cornelia Bullock"
+        },
+        {
+          "first": "Eugene",
+          "last": "Pallette",
+          "character": "Alexander Bullock"
+        },
+        {
+          "first": "Mischa",
+          "last": "Auer",
+          "character": "Carlo"
+        }
+      ],
+      "summary": "On a scavenger hunt a rich young woman has to find a forgotten man and brings Godfrey from the city dump. She hires him as the family's butler, and he turns out to be the only sensible person in the house.",
+      "article": "My Man Godfrey",
+      "critics": 8.3,
+      "viewers": 8.6,
+      "reviews": [
+        {
+          "by": "oliver",
+          "score": 8,
+          "title": "Powell's eyebrows against six lunatics",
+          "text": "The jokes about the rich have not aged a day. The answer the film finds for the poor has."
+        },
+        {
+          "by": "ewa",
+          "score": 9,
+          "title": "Fast and very funny",
+          "text": "The mother alone is worth it. I had to go back twice because I was laughing over the next line."
+        }
+      ]
+    },
+    {
+      "slug": "a-star-is-born",
+      "title": "A Star Is Born",
+      "originalTitle": null,
+      "released": "1937-04-20",
+      "minutes": 111,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "DRAMA",
+        "ROMANCE"
+      ],
+      "directors": [
+        {
+          "first": "William A.",
+          "last": "Wellman"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Janet",
+          "last": "Gaynor",
+          "character": "Esther Blodgett / Vicki Lester"
+        },
+        {
+          "first": "Fredric",
+          "last": "March",
+          "character": "Norman Maine"
+        },
+        {
+          "first": "Adolphe",
+          "last": "Menjou",
+          "character": "Oliver Niles"
+        },
+        {
+          "first": "May",
+          "last": "Robson",
+          "character": "Grandmother Lettie"
+        },
+        {
+          "first": "Andy",
+          "last": "Devine",
+          "character": "Danny McGuire"
+        },
+        {
+          "first": "Lionel",
+          "last": "Stander",
+          "character": "Matt Libby"
+        }
+      ],
+      "summary": "Esther leaves a farm for Hollywood and meets Norman Maine, a star who drinks. As her name goes up in lights, his comes down.",
+      "article": "A Star Is Born (1937 film)",
+      "critics": 7.6,
+      "viewers": 7.7,
+      "reviews": [
+        {
+          "by": "hugo",
+          "score": 8,
+          "title": "Hollywood tells on itself",
+          "text": "It shows the machine that makes a star, make-up chair and new name included, and is only half ashamed of it. March is painfully good."
+        },
+        {
+          "by": "maria",
+          "score": 8,
+          "title": "I had only seen the remakes",
+          "text": "The first one is the shortest and does not need a single song. The colours are strange and lovely."
+        }
+      ]
+    },
+    {
+      "slug": "gullivers-travels",
+      "title": "Gulliver's Travels",
+      "originalTitle": null,
+      "released": "1939-12-20",
+      "minutes": 76,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "ANIMATION",
+        "FANTASY",
+        "FAMILY"
+      ],
+      "directors": [
+        {
+          "first": "Dave",
+          "last": "Fleischer"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Sam",
+          "last": "Parker",
+          "character": "Gulliver (voice)"
+        },
+        {
+          "first": "Pinto",
+          "last": "Colvig",
+          "character": "Gabby (voice)"
+        },
+        {
+          "first": "Jack",
+          "last": "Mercer",
+          "character": "Prince David and King Little (voice)"
+        },
+        {
+          "first": "Tedd",
+          "last": "Pierce",
+          "character": "King Bombo (voice)"
+        },
+        {
+          "first": "Lovey",
+          "last": "Warren",
+          "character": "Princess Glory (voice)"
+        }
+      ],
+      "summary": "Gulliver is washed ashore in Lilliput just as its king and the king of Blefuscu go to war over which song shall be played at the wedding of their children.",
+      "article": "Gulliver's Travels (1939 film)",
+      "critics": 6.4,
+      "viewers": 7.2,
+      "reviews": [
+        {
+          "by": "clara",
+          "score": 6,
+          "title": "Two films that do not match",
+          "text": "Gulliver was drawn over a filmed actor and moves like a man. The Lilliputians move like rubber. The night in which they tie him up makes use of that, the rest does not."
+        },
+        {
+          "by": "ida",
+          "score": 8,
+          "title": "The children loved Gabby",
+          "text": "I did not. The scene with the ropes and carts is a wonder, though."
+        }
+      ]
+    },
+    {
+      "slug": "his-girl-friday",
+      "title": "His Girl Friday",
+      "originalTitle": null,
+      "released": "1940-01-18",
+      "minutes": 92,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "COMEDY",
+        "ROMANCE",
+        "CRIME"
+      ],
+      "directors": [
+        {
+          "first": "Howard",
+          "last": "Hawks"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Cary",
+          "last": "Grant",
+          "character": "Walter Burns"
+        },
+        {
+          "first": "Rosalind",
+          "last": "Russell",
+          "character": "Hildy Johnson"
+        },
+        {
+          "first": "Ralph",
+          "last": "Bellamy",
+          "character": "Bruce Baldwin"
+        },
+        {
+          "first": "Gene",
+          "last": "Lockhart",
+          "character": "Sheriff Hartwell"
+        },
+        {
+          "first": "John",
+          "last": "Qualen",
+          "character": "Earl Williams"
+        },
+        {
+          "first": "Helen",
+          "last": "Mack",
+          "character": "Mollie Malloy"
+        }
+      ],
+      "summary": "A newspaper editor learns that his best reporter, who is also his former wife, is about to remarry and leave the trade. He has one day, one execution and no scruples to keep her.",
+      "article": "His Girl Friday",
+      "critics": 9.1,
+      "viewers": 8.2,
+      "reviews": [
+        {
+          "by": "ines",
+          "score": 9,
+          "title": "Nobody waits for the full stop",
+          "text": "They talk over each other for ninety minutes and you miss nothing. Hildy types, smokes, argues and puts on a hat in one sentence."
+        },
+        {
+          "by": "marek",
+          "score": 8,
+          "title": "Bring your full attention",
+          "text": "The fastest talking I have ever heard. Poor Bruce."
+        }
+      ]
+    },
+    {
+      "slug": "detour",
+      "title": "Detour",
+      "originalTitle": null,
+      "released": "1945-11-15",
+      "minutes": 68,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "CRIME",
+        "THRILLER",
+        "DRAMA"
+      ],
+      "directors": [
+        {
+          "first": "Edgar G.",
+          "last": "Ulmer"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Tom",
+          "last": "Neal",
+          "character": "Al Roberts"
+        },
+        {
+          "first": "Ann",
+          "last": "Savage",
+          "character": "Vera"
+        },
+        {
+          "first": "Claudia",
+          "last": "Drake",
+          "character": "Sue Harvey"
+        },
+        {
+          "first": "Edmund",
+          "last": "MacDonald",
+          "character": "Charles Haskell Jr."
+        },
+        {
+          "first": "Tim",
+          "last": "Ryan",
+          "character": "Diner proprietor"
+        }
+      ],
+      "summary": "A piano player hitchhikes from New York to his girl in Los Angeles. The driver who picks him up dies on the way, he takes the car and the name, and then he gives a lift to a woman who knew the dead man.",
+      "article": "Detour (1945 film)",
+      "critics": 8.4,
+      "viewers": 7.0,
+      "reviews": [
+        {
+          "by": "oliver",
+          "score": 9,
+          "title": "Cheap, and better for it",
+          "text": "Fog instead of a street, one car, one motel room. The poverty of the film is the poverty of the man, and I do not believe a word he tells us."
+        },
+        {
+          "by": "sam",
+          "score": 7,
+          "title": "Vera",
+          "text": "It becomes a different film when Ann Savage wakes up in that car. Sixty-eight minutes, no fat."
+        }
+      ]
+    },
+    {
+      "slug": "the-stranger",
+      "title": "The Stranger",
+      "originalTitle": null,
+      "released": "1946-07-02",
+      "minutes": 95,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "CRIME",
+        "THRILLER",
+        "MYSTERY"
+      ],
+      "directors": [
+        {
+          "first": "Orson",
+          "last": "Welles"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Orson",
+          "last": "Welles",
+          "character": "Franz Kindler / Charles Rankin"
+        },
+        {
+          "first": "Edward G.",
+          "last": "Robinson",
+          "character": "Mr. Wilson"
+        },
+        {
+          "first": "Loretta",
+          "last": "Young",
+          "character": "Mary Longstreet Rankin"
+        },
+        {
+          "first": "Philip",
+          "last": "Merivale",
+          "character": "Judge Longstreet"
+        },
+        {
+          "first": "Richard",
+          "last": "Long",
+          "character": "Noah Longstreet"
+        },
+        {
+          "first": "Billy",
+          "last": "House",
+          "character": "Mr. Potter"
+        }
+      ],
+      "summary": "An investigator follows a trail to a small town in Connecticut, where a man who hid his past is teaching at a school and about to marry the judge's daughter. His hobby is the clock on the church tower.",
+      "article": "The Stranger (1946 film)",
+      "critics": 7.5,
+      "viewers": 7.9,
+      "reviews": [
+        {
+          "by": "hugo",
+          "score": 8,
+          "title": "A monster at the dinner table",
+          "text": "Welles behaves himself for once and makes a tidy thriller. The talk over dinner, in which he gives himself away by one sentence, is the best of it."
+        },
+        {
+          "by": "jan",
+          "score": 8,
+          "title": "The man in the drugstore",
+          "text": "Everybody mentions Welles. I would watch a whole film about the shopkeeper who plays draughts for money."
+        }
+      ]
+    },
+    {
+      "slug": "doa",
+      "title": "D.O.A.",
+      "originalTitle": null,
+      "released": "1949-12-23",
+      "minutes": 84,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "CRIME",
+        "THRILLER",
+        "MYSTERY"
+      ],
+      "directors": [
+        {
+          "first": "Rudolph",
+          "last": "Maté"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Edmond",
+          "last": "O'Brien",
+          "character": "Frank Bigelow"
+        },
+        {
+          "first": "Pamela",
+          "last": "Britton",
+          "character": "Paula Gibson"
+        },
+        {
+          "first": "Luther",
+          "last": "Adler",
+          "character": "Majak"
+        },
+        {
+          "first": "Beverly",
+          "last": "Garland",
+          "character": "Miss Foster"
+        },
+        {
+          "first": "Neville",
+          "last": "Brand",
+          "character": "Chester"
+        },
+        {
+          "first": "Lynne",
+          "last": "Baggett",
+          "character": "Mrs. Phillips"
+        }
+      ],
+      "summary": "A man walks into a police station to report a murder: his own. He has been given a slow poison, there is no cure, and he has a few days to find out who did it and why.",
+      "article": "D.O.A. (1949 film)",
+      "critics": 7.6,
+      "viewers": 8.0,
+      "reviews": [
+        {
+          "by": "clara",
+          "score": 8,
+          "title": "One of the great first scenes",
+          "text": "A long corridor, a man's back, and one question at the end of it. The plot after that is a knot, and O'Brien simply runs through it."
+        },
+        {
+          "by": "tomasz",
+          "score": 8,
+          "title": "What a start",
+          "text": "I did not follow every name. I also did not look at my phone once."
+        }
+      ]
+    },
+    {
+      "slug": "the-little-shop-of-horrors",
+      "title": "The Little Shop of Horrors",
+      "originalTitle": null,
+      "released": "1960-09-14",
+      "minutes": 72,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "COMEDY",
+        "HORROR"
+      ],
+      "directors": [
+        {
+          "first": "Roger",
+          "last": "Corman"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Jonathan",
+          "last": "Haze",
+          "character": "Seymour Krelboined"
+        },
+        {
+          "first": "Jackie",
+          "last": "Joseph",
+          "character": "Audrey Fulquard"
+        },
+        {
+          "first": "Mel",
+          "last": "Welles",
+          "character": "Gravis Mushnick"
+        },
+        {
+          "first": "Dick",
+          "last": "Miller",
+          "character": "Burson Fouch"
+        },
+        {
+          "first": "Myrtle",
+          "last": "Vail",
+          "character": "Winifred Krelboined"
+        },
+        {
+          "first": "Jack",
+          "last": "Nicholson",
+          "character": "Wilbur Force"
+        }
+      ],
+      "summary": "Seymour works for a florist on Skid Row and breeds a strange little plant to keep his job. It makes the shop famous. It also talks, and it wants to be fed.",
+      "article": "The Little Shop of Horrors",
+      "critics": 6.3,
+      "viewers": 7.9,
+      "reviews": [
+        {
+          "by": "ines",
+          "score": 6,
+          "title": "A joke told in a hurry",
+          "text": "It looks as if it had been filmed over a weekend, and close to that is true. Half of the lines land, and the plant has the best ones."
+        },
+        {
+          "by": "piotr",
+          "score": 9,
+          "title": "Feed me!",
+          "text": "A very young Jack Nicholson enjoys the dentist far too much. Silly from start to finish and I loved it."
+        }
+      ]
+    },
+    {
+      "slug": "carnival-of-souls",
+      "title": "Carnival of Souls",
+      "originalTitle": null,
+      "released": "1962-09-26",
+      "minutes": 80,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "HORROR",
+        "MYSTERY"
+      ],
+      "directors": [
+        {
+          "first": "Herk",
+          "last": "Harvey"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Candace",
+          "last": "Hilligoss",
+          "character": "Mary Henry"
+        },
+        {
+          "first": "Herk",
+          "last": "Harvey",
+          "character": "The Man"
+        },
+        {
+          "first": "Frances",
+          "last": "Feist",
+          "character": "Mrs. Thomas"
+        },
+        {
+          "first": "Sidney",
+          "last": "Berger",
+          "character": "John Linden"
+        },
+        {
+          "first": "Art",
+          "last": "Ellison",
+          "character": "Minister"
+        },
+        {
+          "first": "Stan",
+          "last": "Levitt",
+          "character": "Dr. Samuels"
+        }
+      ],
+      "summary": "Mary walks out of a river after a car accident that killed her friends, and takes a job as a church organist in another town. A pale man keeps looking at her, and an empty pavilion by the lake keeps calling.",
+      "article": "Carnival of Souls",
+      "critics": 8.2,
+      "viewers": 6.6,
+      "reviews": [
+        {
+          "by": "oliver",
+          "score": 8,
+          "title": "A pavilion in the salt",
+          "text": "Harvey found an abandoned dance hall and built a film around it. The acting is wooden, and somehow that suits a woman whom nobody quite sees."
+        },
+        {
+          "by": "lena",
+          "score": 6,
+          "title": "The organ gets on your nerves",
+          "text": "That is the idea, I suppose. Great ending, slow middle."
+        }
+      ]
+    },
+    {
+      "slug": "charade",
+      "title": "Charade",
+      "originalTitle": null,
+      "released": "1963-12-05",
+      "minutes": 113,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "MYSTERY",
+        "COMEDY",
+        "ROMANCE",
+        "THRILLER"
+      ],
+      "directors": [
+        {
+          "first": "Stanley",
+          "last": "Donen"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Cary",
+          "last": "Grant",
+          "character": "Brian Cruikshank"
+        },
+        {
+          "first": "Audrey",
+          "last": "Hepburn",
+          "character": "Regina Lampert"
+        },
+        {
+          "first": "Walter",
+          "last": "Matthau",
+          "character": "Carson Dyle"
+        },
+        {
+          "first": "James",
+          "last": "Coburn",
+          "character": "Tex Panthollow"
+        },
+        {
+          "first": "George",
+          "last": "Kennedy",
+          "character": "Herman Scobie"
+        },
+        {
+          "first": "Ned",
+          "last": "Glass",
+          "character": "Leopold W. Gideon"
+        }
+      ],
+      "summary": "Regina comes home to Paris to find her flat empty and her husband dead. Three men want money that she has never heard of, and a fourth, who keeps changing his name, offers to help.",
+      "article": "Charade (1963 film)",
+      "critics": 7.9,
+      "viewers": 9.1,
+      "reviews": [
+        {
+          "by": "hugo",
+          "score": 8,
+          "title": "The lightest film about murder",
+          "text": "The bodies pile up and nobody spoils the mood. It is a con trick with two people you would gladly be conned by."
+        },
+        {
+          "by": "ewa",
+          "score": 10,
+          "title": "Paris, Hepburn, a good twist",
+          "text": "I changed my mind about him four times, just as she does. My favourite in the whole collection."
+        }
+      ]
+    },
+    {
+      "slug": "night-of-the-living-dead",
+      "title": "Night of the Living Dead",
+      "originalTitle": null,
+      "released": "1968-10-01",
+      "minutes": 96,
+      "country": "United States",
+      "language": "English",
+      "genres": [
+        "HORROR",
+        "THRILLER"
+      ],
+      "directors": [
+        {
+          "first": "George A.",
+          "last": "Romero"
+        }
+      ],
+      "cast": [
+        {
+          "first": "Duane",
+          "last": "Jones",
+          "character": "Ben"
+        },
+        {
+          "first": "Judith",
+          "last": "O'Dea",
+          "character": "Barbra"
+        },
+        {
+          "first": "Karl",
+          "last": "Hardman",
+          "character": "Harry Cooper"
+        },
+        {
+          "first": "Marilyn",
+          "last": "Eastman",
+          "character": "Helen Cooper"
+        },
+        {
+          "first": "Keith",
+          "last": "Wayne",
+          "character": "Tom"
+        },
+        {
+          "first": "Judith",
+          "last": "Ridley",
+          "character": "Judy"
+        }
+      ],
+      "summary": "Seven people board up a farmhouse in Pennsylvania against the dead, who have begun to walk. The radio is no help, and neither are they to each other.",
+      "article": "Night of the Living Dead",
+      "critics": 9.0,
+      "viewers": 8.4,
+      "reviews": [
+        {
+          "by": "clara",
+          "score": 9,
+          "title": "The danger is in the cellar",
+          "text": "The dead are slow. What kills these people is an argument about a door. And then comes the morning, which I will not give away."
+        },
+        {
+          "by": "marek",
+          "score": 9,
+          "title": "Still works",
+          "text": "Black and white, no money, and I checked the lock. The news broadcasts make it feel far too real."
+        }
+      ]
+    }
+  ]
+}
