@@ -1,9 +1,5 @@
 <p align="center">
-  <a href="https://movievault.dawidolko.pl/"><img src="docs/readme/share-banner.jpg" alt="MovieVault: movies with drawn covers and their scores, above a band with the name and movievault.dawidolko.pl" width="100%"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/dawidolko/MovieVault-Project-SpringBoot-React"><img src="docs/readme/banner.webp" alt="MovieVault: fullstack platform. Full-Stack Movie Review Platform - Browse, rate and review movies with a complete admin analytics suite" width="100%"></a>
+  <a href="https://movievault.dawidolko.pl/"><img src="docs/readme/share-banner.jpg" alt="MovieVault: A Trip to the Moon with one score from the critics and one from the viewers, above a band with the name and movievault.dawidolko.pl" width="100%"></a>
 </p>
 
 # MovieVault
