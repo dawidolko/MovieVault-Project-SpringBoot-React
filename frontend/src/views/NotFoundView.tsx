@@ -1,29 +1,24 @@
-import { useNavigate } from "react-router";
+/* NotFoundView: an address that leads nowhere. */
+import { Link } from "react-router";
+import Message from "../components/Message";
+import { usePage } from "../hooks/usePage";
 
 const NotFoundView = () => {
-  const navigate = useNavigate();
-
-  const handleGoBack = () => {
-    navigate(-1);
-  };
-
+  usePage("Page not found");
   return (
-    <main className="page page-center d-flex justify-content-center align-items-center min-vh-100">
-      <div className="container-tight py-4">
-        <div className="empty">
-          <h1 className="empty-title">Page not found</h1>
-          <p className="empty-subtitle text-secondary">
-            Sorry, the page you are looking for does not exist.
-          </p>
-          <div className="empty-action">
-            <button className="btn btn-primary btn-4" onClick={handleGoBack}>
-              <i className="ti ti-arrow-left fs-3 me-2"></i>
-              Go back
-            </button>
-          </div>
+    <div className="wrap page">
+      <Message title="There is no page here" heading="h1">
+        <p>The address may be old or mistyped.</p>
+        <div className="actions">
+          <Link to="/movies" className="button">
+            Browse the movies
+          </Link>
+          <Link to="/" className="button button-quiet">
+            Go to the first page
+          </Link>
         </div>
-      </div>
-    </main>
+      </Message>
+    </div>
   );
 };
 

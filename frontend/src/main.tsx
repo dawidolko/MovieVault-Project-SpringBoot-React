@@ -1,19 +1,20 @@
-import "@tabler/core/dist/css/tabler.min.css";
-import "@tabler/icons-webfont/dist/tabler-icons.min.css";
-import "@tabler/core/dist/js/tabler.min.js";
-import "typeface-inter";
+/* main.tsx: starts the application: the styles, then what every page shares, from the theme inwards to the watchlist. */
+import "@fontsource-variable/sofia-sans/wght.css";
+import "@fontsource-variable/sofia-sans-extra-condensed/wght.css";
+import "./styles/base.css";
+import "./styles/parts.css";
+import "./styles/pages.css";
 
 import React from "react";
 import ReactDOM from "react-dom/client";
-import App from "./App.tsx";
-import { AuthProvider } from "./contexts/auth.tsx";
-import { UserProvider } from "./contexts/user.tsx";
-import { AuthInterceptor } from "./components/AuthInterceptor.tsx";
-import { NotificationProvider } from "./contexts/notification";
 import { BrowserRouter } from "react-router";
-import "./assets/notifications.css";
-import "./assets/site.css";
+import App from "./App.tsx";
+import { AuthInterceptor } from "./components/AuthInterceptor.tsx";
+import { AuthProvider } from "./contexts/auth.tsx";
+import { NotificationProvider } from "./contexts/notification";
 import { ThemeProvider } from "./contexts/theme.tsx";
+import { UserProvider } from "./contexts/user.tsx";
+import { WatchlistProvider } from "./contexts/watchlist.tsx";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -23,7 +24,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <AuthProvider>
             <AuthInterceptor />
             <UserProvider>
-              <App />
+              <WatchlistProvider>
+                <App />
+              </WatchlistProvider>
             </UserProvider>
           </AuthProvider>
         </NotificationProvider>

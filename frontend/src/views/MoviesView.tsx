@@ -1,221 +1,256 @@
-import { useEffect, useState } from "react";
-import { api } from "../services/api";
-import { Link, useSearchParams } from "react-router";
-import Poster from "../components/Poster";
+/*
+ * MoviesView: the catalogue. Search, genre, decade, length, order and page all live in the address, so a view can be
+ * sent to somebody, and the back button undoes one filter at a time. Only filters that hold a movie are offered.
+ */
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router";
+import FilmCard, { FilmCardsLoading } from "../components/FilmCard";
+import Icon from "../components/Icon";
+import Message, { Failed } from "../components/Message";
+import { Key } from "../components/Scores";
+import { useLoad } from "../hooks/useLoad";
+import { usePage } from "../hooks/usePage";
+import type { Filters, Movie, Page } from "../types";
+import { count, LENGTHS } from "../utils/film";
 import { genreLabel } from "../utils/genreUtils";
 
-interface Movie {
-  id: number;
-  title: string;
-  posterUrl: string;
-  releaseDate: string;
-  averageUserRating: number;
-  genres: string[];
-  duration: number;
-  reviewCount: number;
-}
-
-interface Genre {
-  id: number;
-  name: string;
-}
-
-interface PageResponse {
-  content: Movie[];
-  totalPages: number;
-  totalElements: number;
-  number: number;
-}
+const SIZE = 24;
+const ORDERS: Record<string, string> = {
+  "averageUserRating,desc": "Viewers' favourites",
+  "averageCriticRating,desc": "Critics' favourites",
+  "gap,desc": "Furthest apart",
+  "releaseDate,asc": "Oldest first",
+  "releaseDate,desc": "Newest first",
+  "duration,asc": "Shortest first",
+  "title,asc": "Title, A to Z",
+};
+const FIRST_ORDER = "averageUserRating,desc";
+const FILTERS = ["search", "genre", "decade", "length"] as const;
 
 const MoviesView = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [movies, setMovies] = useState<Movie[]>([]);
-  const [genres, setGenres] = useState<Genre[]>([]);
-  const [totalPages, setTotalPages] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [params, setParams] = useSearchParams();
+  const value = (name: string) => params.get(name) ?? "";
+  const order = value("sort") in ORDERS ? value("sort") : FIRST_ORDER;
+  const page = Math.max(1, Number.parseInt(value("page"), 10) || 1);
+  const top = useRef<HTMLDivElement>(null);
 
-  const page = parseInt(searchParams.get("page") || "0");
-  const search = searchParams.get("search") || "";
-  const genreId = searchParams.get("genreId") || "";
-  const sort = searchParams.get("sort") || "createdAt,desc";
+  const query: Record<string, string | number> = { sort: order, size: SIZE, page: page - 1 };
+  for (const name of FILTERS) if (value(name)) query[name] = value(name);
 
+  const { data, failure, loading, reload } = useLoad<Page<Movie>>("/movies", query);
+  const { data: filters } = useLoad<Filters>("/movies/filters");
+
+  usePage(
+    value("decade")
+      ? `Movies of the ${value("decade")}s`
+      : value("genre")
+        ? `${genreLabel(value("genre").toUpperCase())} movies`
+        : "All movies",
+    "Search the movies by title, director or actor, filter them by genre, decade and length, and sort them by the scores of critics or viewers.",
+  );
+
+  const change = useCallback(
+    (name: string, next: string, replace = false) => {
+      setParams(
+        (now) => {
+          const changed = new URLSearchParams(now);
+          if (next) changed.set(name, next);
+          else changed.delete(name);
+          if (name !== "page") changed.delete("page");
+          return changed;
+        },
+        { replace },
+      );
+    },
+    [setParams],
+  );
+
+  /* The field answers at once, the address and the API follow when the typing stops. */
+  const inAddress = value("search");
+  const [words, setWords] = useState(inAddress);
+  useEffect(() => setWords(inAddress), [inAddress]);
   useEffect(() => {
-    api.get("/genres").then((res) => setGenres(res.data));
-  }, []);
+    if (words.trim() === inAddress) return;
+    const timer = setTimeout(() => change("search", words.trim(), true), 300);
+    return () => clearTimeout(timer);
+  }, [words, inAddress, change]);
 
-  useEffect(() => {
-    let current = true;
-    setLoading(true);
-    const params: any = { page, size: 12, sort };
-    if (search) params.search = search;
-    if (genreId) params.genreId = genreId;
-
-    api
-      .get("/movies", params)
-      .then((res) => {
-        if (!current) return;
-        const data: PageResponse = res.data;
-        setMovies(data.content);
-        setTotalPages(data.totalPages);
-      })
-      .finally(() => current && setLoading(false));
-
-    /* An answer for letters typed earlier must not replace the newer one. */
-    return () => {
-      current = false;
-    };
-  }, [page, search, genreId, sort]);
-
-  const updateParam = (key: string, value: string) => {
-    const p = new URLSearchParams(searchParams);
-    if (value) {
-      p.set(key, value);
-    } else {
-      p.delete(key);
-    }
-    if (key !== "page") p.set("page", "0");
-    setSearchParams(p);
+  const turn = (to: number) => {
+    change("page", to > 1 ? String(to) : "");
+    top.current?.scrollIntoView({ block: "start" });
   };
 
+  const labels: Record<string, string> = {
+    search: `"${inAddress}"`,
+    genre: genreLabel(value("genre").toUpperCase()),
+    decade: `${value("decade")}s`,
+    length: LENGTHS[value("length").toUpperCase()] ?? value("length"),
+  };
+  const active = FILTERS.filter((name) => value(name));
+
   return (
-    <div className="container-xl py-4">
-      <div className="page-header mb-4">
-        <div className="row align-items-center">
-          <div className="col-auto">
-            <h1 className="page-title">
-              <i className="ti ti-movie me-2" />
-              Movies
-            </h1>
+    <div className="wrap page">
+      <div className="page-head">
+        <h1>Movies</h1>
+        <Key />
+      </div>
+
+      <div className="filters" role="search" aria-label="Movies" ref={top}>
+        <div className="filter-search">
+          <label htmlFor="search">Search</label>
+          <div>
+            <Icon name="search" size={18} />
+            <input
+              id="search"
+              type="search"
+              placeholder="Title, director or actor"
+              value={words}
+              onChange={(event) => setWords(event.target.value)}
+            />
           </div>
+        </div>
+        <div className="field">
+          <label htmlFor="genre">Genre</label>
+          <select
+            id="genre"
+            value={value("genre")}
+            onChange={(event) => change("genre", event.target.value)}
+          >
+            <option value="">Any genre</option>
+            {Object.entries(filters?.genres ?? {}).map(([genre, number]) => (
+              <option key={genre} value={genre.toLowerCase()}>
+                {genreLabel(genre)} ({number})
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="decade">Decade</label>
+          <select
+            id="decade"
+            value={value("decade")}
+            onChange={(event) => change("decade", event.target.value)}
+          >
+            <option value="">Any decade</option>
+            {Object.entries(filters?.decades ?? {}).map(([decade, number]) => (
+              <option key={decade} value={decade}>
+                {decade}s ({number})
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="length">Length</label>
+          <select
+            id="length"
+            value={value("length")}
+            onChange={(event) => change("length", event.target.value)}
+          >
+            <option value="">Any length</option>
+            {Object.entries(filters?.lengths ?? {})
+              .filter(([, number]) => number > 0)
+              .map(([length, number]) => (
+                <option key={length} value={length.toLowerCase()}>
+                  {LENGTHS[length]} ({number})
+                </option>
+              ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="sort">Order</label>
+          <select
+            id="sort"
+            value={order}
+            onChange={(event) =>
+              change("sort", event.target.value === FIRST_ORDER ? "" : event.target.value)
+            }
+          >
+            {Object.entries(ORDERS).map(([name, label]) => (
+              <option key={name} value={name}>
+                {label}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="card mb-4">
-        <div className="card-body">
-          <div className="row g-3">
-            <div className="col-md-5">
-              <div className="input-icon">
-                <span className="input-icon-addon"><i className="ti ti-search" /></span>
-                <input
-                  type="text"
-                  className="form-control"
-                  placeholder="Search movies..."
-                  aria-label="Search movies"
-                  value={search}
-                  onChange={(e) => updateParam("search", e.target.value)}
-                />
-              </div>
-            </div>
-            <div className="col-md-3">
-              <select className="form-select" aria-label="Genre" value={genreId} onChange={(e) => updateParam("genreId", e.target.value)}>
-                <option value="">All Genres</option>
-                {genres.map((g) => (
-                  <option key={g.id} value={g.id}>
-                    {genreLabel(g.name)}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="col-md-4">
-              <select className="form-select" aria-label="Order" value={sort} onChange={(e) => updateParam("sort", e.target.value)}>
-                <option value="createdAt,desc">Newest First</option>
-                <option value="averageUserRating,desc">Highest Rated</option>
-                <option value="title,asc">Title A-Z</option>
-                <option value="title,desc">Title Z-A</option>
-                <option value="releaseDate,desc">Release Date (Newest)</option>
-                <option value="releaseDate,asc">Release Date (Oldest)</option>
-              </select>
-            </div>
-          </div>
-        </div>
+      <div className="found">
+        <p role="status">
+          {data
+            ? `${count(data.totalElements, "movie")} found`
+            : loading
+              ? "Looking for movies"
+              : ""}
+        </p>
+        {active.length > 0 && (
+          <ul>
+            {active.map((name) => (
+              <li key={name}>
+                <button
+                  type="button"
+                  className="chip"
+                  onClick={() => change(name, "")}
+                  aria-label={`Remove the filter ${labels[name]}`}
+                >
+                  {labels[name]} <Icon name="x" size={16} />
+                </button>
+              </li>
+            ))}
+            {active.length > 1 && (
+              <li>
+                <button type="button" className="link-button" onClick={() => setParams({})}>
+                  Remove all
+                </button>
+              </li>
+            )}
+          </ul>
+        )}
       </div>
 
-      {loading ? (
-        <div className="text-center py-5">
-          <div className="spinner-border text-primary" />
-        </div>
-      ) : movies.length === 0 ? (
-        <div className="empty">
-          <div className="empty-icon"><i className="ti ti-movie-off" style={{ fontSize: 48 }} /></div>
-          <p className="empty-title">No movies found</p>
-          <p className="empty-subtitle text-secondary">Try adjusting your search or filters.</p>
-        </div>
+      {failure ? (
+        <Failed what="The movies" retry={reload} />
+      ) : !data ? (
+        <FilmCardsLoading number={12} />
+      ) : data.content.length === 0 ? (
+        <Message title="No movie fits">
+          <p>
+            {active.length > 1
+              ? "Try it with one filter less."
+              : "Check the spelling, or look for a director or an actor."}
+          </p>
+          <button type="button" className="button" onClick={() => setParams({})}>
+            Show all movies
+          </button>
+        </Message>
       ) : (
         <>
-          <div className="row g-3">
-            {movies.map((movie) => (
-              <div key={movie.id} className="col-6 col-md-4 col-lg-3 col-xl-2">
-                <div className="card card-sm h-100">
-                  <Link to={`/movies/${movie.id}`} className="d-block text-decoration-none" tabIndex={-1} aria-hidden="true">
-                    <Poster
-                      title={movie.title}
-                      posterUrl={movie.posterUrl}
-                      year={movie.releaseDate ? new Date(movie.releaseDate).getFullYear() : ""}
-                      className="card-img-top"
-                    />
-                  </Link>
-                  <div className="card-body d-flex flex-column">
-                    <h2 className="card-title mb-1" style={{ fontSize: "0.9rem" }}>
-                      <Link to={`/movies/${movie.id}`} className="text-reset">{movie.title}</Link>
-                    </h2>
-                    <div className="text-secondary small mb-1">
-                      {movie.releaseDate ? new Date(movie.releaseDate).getFullYear() : "N/A"}
-                      {movie.duration ? ` · ${movie.duration} min` : ""}
-                    </div>
-                    <div className="d-flex flex-wrap gap-1 mb-2">
-                      {movie.genres?.slice(0, 2).map((g) => (
-                        <span key={g} className="badge bg-blue-lt" style={{ fontSize: "0.7rem" }}>{genreLabel(g)}</span>
-                      ))}
-                    </div>
-                    <div className="mt-auto d-flex align-items-center gap-1">
-                      <i className="ti ti-star-filled text-warning" />
-                      <strong>{movie.averageUserRating > 0 ? movie.averageUserRating.toFixed(1) : "N/A"}</strong>
-                      <span className="text-secondary small ms-auto">
-                        <i className="ti ti-message-circle me-1" />{movie.reviewCount}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <ul className="film-grid" aria-busy={loading}>
+            {data.content.map((movie, index) => (
+              <FilmCard key={movie.id} movie={movie} eager={index < 6} />
             ))}
-          </div>
-
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="d-flex justify-content-center mt-4">
-              <ul className="pagination">
-                <li className={`page-item ${page === 0 ? "disabled" : ""}`}>
-                  <button className="page-link" aria-label="Previous page" disabled={page === 0} onClick={() => updateParam("page", String(page - 1))}>
-                    <i className="ti ti-chevron-left" />
-                  </button>
-                </li>
-                {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
-                  let pageNum = i;
-                  if (totalPages > 7) {
-                    const start = Math.max(0, Math.min(page - 3, totalPages - 7));
-                    pageNum = start + i;
-                  }
-                  return (
-                    <li key={pageNum} className={`page-item ${pageNum === page ? "active" : ""}`}>
-                      <button
-                        className="page-link"
-                        aria-label={`Page ${pageNum + 1}`}
-                        aria-current={pageNum === page ? "page" : undefined}
-                        onClick={() => updateParam("page", String(pageNum))}
-                      >
-                        {pageNum + 1}
-                      </button>
-                    </li>
-                  );
-                })}
-                <li className={`page-item ${page >= totalPages - 1 ? "disabled" : ""}`}>
-                  <button className="page-link" aria-label="Next page" disabled={page >= totalPages - 1} onClick={() => updateParam("page", String(page + 1))}>
-                    <i className="ti ti-chevron-right" />
-                  </button>
-                </li>
-              </ul>
-            </div>
+          </ul>
+          {data.totalPages > 1 && (
+            <nav className="pages" aria-label="Pages of the catalogue">
+              <button
+                type="button"
+                className="button button-quiet"
+                disabled={page <= 1}
+                onClick={() => turn(page - 1)}
+              >
+                <Icon name="chevron-left" /> Back
+              </button>
+              <span>
+                Page {page} of {data.totalPages}
+              </span>
+              <button
+                type="button"
+                className="button button-quiet"
+                disabled={page >= data.totalPages}
+                onClick={() => turn(page + 1)}
+              >
+                Next <Icon name="chevron-right" />
+              </button>
+            </nav>
           )}
         </>
       )}

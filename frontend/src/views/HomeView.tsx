@@ -1,186 +1,247 @@
-import { useEffect, useState } from "react";
-import { api } from "../services/api";
+/*
+ * HomeView: the first page. It opens with the movies on which critics and viewers are furthest apart, with a picture
+ * from the movie, and leads on by decade, by the time somebody has and by the favourites of either side.
+ */
+import { useState } from "react";
 import { Link } from "react-router";
-import Poster from "../components/Poster";
-import { genreLabel } from "../utils/genreUtils";
+import FilmCard, { FilmCardsLoading } from "../components/FilmCard";
+import Message, { Failed } from "../components/Message";
+import { Still } from "../components/Picture";
+import { inWords, Key, Mark, Ruler, TwoScores } from "../components/Scores";
+import { DEMO } from "../demo";
+import { useLoad } from "../hooks/useLoad";
+import { usePage } from "../hooks/usePage";
+import type { Filters, Movie, Page } from "../types";
+import { count, directorsOf, LENGTHS, score, yearOf } from "../utils/film";
 
-interface Movie {
-  id: number;
-  title: string;
-  posterUrl: string;
-  releaseDate: string;
-  averageUserRating: number;
-  averageCriticRating: number;
-  genres: string[];
-  duration: number;
-  reviewCount: number;
-}
+const APART = { sort: "gap,desc", size: 5 };
+const VIEWERS = { sort: "averageUserRating,desc", size: 6 };
+const CRITICS = { sort: "averageCriticRating,desc", size: 6 };
 
-const yearOf = (date: string) => (date ? new Date(date).getFullYear() : "");
+const Hero = ({ movies, total }: { movies: Movie[]; total: number | undefined }) => {
+  const [chosen, setChosen] = useState(0);
+  const movie = movies[chosen] ?? movies[0];
 
-const StarRating = ({ rating }: { rating: number }) => {
   return (
-    <span className="d-inline-flex align-items-center gap-1">
-      <i className="ti ti-star-filled text-warning" />
-      <strong>{rating > 0 ? rating.toFixed(1) : "N/A"}</strong>
-      {rating > 0 && <span className="text-secondary small">/ 10</span>}
-    </span>
+    <section className="hero">
+      <div className="wrap hero-grid">
+        <div className="hero-text">
+          <h1>Every movie gets two scores</h1>
+          <p className="lead">
+            One from the critics, one from the viewers. Look through{" "}
+            {total ? count(total, "movie") : "the movies"}
+            {DEMO
+              ? " that are out of copyright, from a rocket in the eye of the Moon to the first modern zombies"
+              : ""}
+            , see where the two sides part, and add your own.
+          </p>
+          <div className="actions">
+            <Link to="/movies" className="button">
+              Browse the movies
+            </Link>
+            <Link to="/movies?sort=gap,desc" className="button button-quiet">
+              Where they disagree most
+            </Link>
+          </div>
+        </div>
+
+        {movie ? (
+          <div className="hero-show">
+            <Link to={`/movies/${movie.id}`} className="hero-picture">
+              <Still key={movie.id} movie={movie} eager sizes="(max-width: 960px) 100vw, 800px" />
+            </Link>
+            <div className="hero-caption">
+              <div>
+                <h2>
+                  <Link to={`/movies/${movie.id}`}>{movie.title}</Link>
+                </h2>
+                <p>
+                  {directorsOf(movie)}, {yearOf(movie)}
+                </p>
+              </div>
+              <dl>
+                <div>
+                  <dt>
+                    <Mark of="critics" /> Critics
+                  </dt>
+                  <dd>{score(movie.averageCriticRating)}</dd>
+                </div>
+                <div>
+                  <dt>
+                    <Mark of="viewers" /> Viewers
+                  </dt>
+                  <dd>{score(movie.averageUserRating)}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        ) : (
+          <div className="hero-show" aria-hidden="true">
+            <div className="skeleton hero-picture" />
+          </div>
+        )}
+
+        {movies.length > 1 && (
+          <div
+            className="hero-more"
+            role="group"
+            aria-label="Movies on which the two sides are far apart"
+          >
+            {movies.map((other, index) => (
+              <button
+                key={other.id}
+                type="button"
+                aria-pressed={other.id === movie.id}
+                onClick={() => setChosen(index)}
+              >
+                <Still movie={other} silent sizes="160px" />
+                <span>{other.title}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 
-const MovieCard = ({ movie }: { movie: Movie }) => (
-  <div className="col-6 col-md-4 col-lg-3 col-xl-2">
-    <div className="card card-sm h-100">
-      <Link to={`/movies/${movie.id}`} className="d-block text-decoration-none" tabIndex={-1} aria-hidden="true">
-        <Poster title={movie.title} posterUrl={movie.posterUrl} year={yearOf(movie.releaseDate)} className="card-img-top" />
+/* Each decade shows a picture from one of its movies, the one most people on both sides liked. */
+const Decade = ({ decade, number }: { decade: string; number: number }) => {
+  const { data } = useLoad<Page<Movie>>("/movies", {
+    decade,
+    sort: "averageCriticRating,desc",
+    size: 1,
+  });
+  const movie = data?.content[0];
+  return (
+    <li>
+      <Link to={`/movies?decade=${decade}`}>
+        {movie ? (
+          <Still movie={movie} silent sizes="(max-width: 600px) 92vw, 420px" />
+        ) : (
+          <span className="skeleton still" />
+        )}
+        <span className="decade-name">
+          {decade}s <span className="decade-count">{count(number, "movie")}</span>
+        </span>
       </Link>
-      <div className="card-body d-flex flex-column">
-        <h3 className="card-title mb-1" style={{ fontSize: "0.9rem" }}>
-          <Link to={`/movies/${movie.id}`} className="text-reset">
-            {movie.title}
-          </Link>
-        </h3>
-        <div className="text-secondary small mb-1">
-          {movie.releaseDate ? new Date(movie.releaseDate).getFullYear() : "N/A"}
-          {movie.duration ? ` · ${movie.duration} min` : ""}
-        </div>
-        <div className="d-flex flex-wrap gap-1 mb-2">
-          {movie.genres?.slice(0, 2).map((g) => (
-            <span key={g} className="badge bg-blue-lt" style={{ fontSize: "0.7rem" }}>
-              {genreLabel(g)}
-            </span>
-          ))}
-        </div>
-        <div className="mt-auto">
-          <StarRating rating={movie.averageUserRating} />
-        </div>
-      </div>
-    </div>
-  </div>
-);
+    </li>
+  );
+};
 
 const HomeView = () => {
-  const [featured, setFeatured] = useState<Movie[]>([]);
-  const [latest, setLatest] = useState<Movie[]>([]);
-  const [loading, setLoading] = useState(true);
+  usePage(
+    "Movies scored by critics and by viewers",
+    "Every movie has a critics' score beside a viewers' score. Search by title, decade, genre and length, keep a watchlist and write a review.",
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "MovieVault",
+      url: "https://movievault.dawidolko.pl/",
+    },
+  );
+  const apart = useLoad<Page<Movie>>("/movies", APART);
+  const viewers = useLoad<Page<Movie>>("/movies", VIEWERS);
+  const critics = useLoad<Page<Movie>>("/movies", CRITICS);
+  const filters = useLoad<Filters>("/movies/filters");
 
-  useEffect(() => {
-    Promise.all([api.get("/movies/featured"), api.get("/movies/latest")])
-      .then(([featuredRes, latestRes]) => {
-        setFeatured(featuredRes.data);
-        setLatest(latestRes.data);
-      })
-      .finally(() => setLoading(false));
-  }, []);
-
-  if (loading) {
+  if (apart.failure) {
     return (
-      <div className="container-xl py-4">
-        <div className="text-center py-5">
-          <div className="spinner-border text-primary" />
-          <div className="mt-2 text-secondary">Loading movies...</div>
-        </div>
+      <div className="wrap page">
+        <Failed
+          what="The movies"
+          retry={() => {
+            apart.reload();
+            viewers.reload();
+            critics.reload();
+            filters.reload();
+          }}
+        />
       </div>
     );
   }
 
-  const hero = featured[0];
+  if (apart.data?.totalElements === 0) {
+    return (
+      <div className="wrap page">
+        <Message title="There are no movies yet" heading="h1">
+          <p>Start the API with APP_DB_SEED=true to fill the catalogue with sample movies.</p>
+        </Message>
+      </div>
+    );
+  }
+
+  const decades = Object.entries(filters.data?.decades ?? {});
+  const lengths = Object.entries(filters.data?.lengths ?? {}).filter(([, number]) => number > 0);
 
   return (
-    <div className="container-xl py-4">
-      {/* Hero */}
-      {hero && (
-        <div className="card mb-4 bg-primary-lt border-0">
-          <div className="row g-0">
-            <div className="col-md-4">
-              <Poster title={hero.title} posterUrl={hero.posterUrl} year={yearOf(hero.releaseDate)} className="poster-fill" />
-            </div>
-            <div className="col-md-8">
-              <div className="card-body d-flex flex-column justify-content-center h-100 p-4">
-                <div className="mb-2">
-                  <span className="badge bg-yellow text-dark">Top Rated</span>
-                </div>
-                <h1 className="mb-2">{hero.title}</h1>
-                <div className="d-flex gap-3 mb-3 text-secondary">
-                  <span>
-                    <i className="ti ti-calendar me-1" />
-                    {hero.releaseDate ? new Date(hero.releaseDate).getFullYear() : "N/A"}
-                  </span>
-                  <span>
-                    <i className="ti ti-clock me-1" />
-                    {hero.duration} min
-                  </span>
-                  <span>
-                    <i className="ti ti-message-circle me-1" />
-                    {hero.reviewCount} reviews
-                  </span>
-                </div>
-                <div className="mb-3">
-                  <div className="d-flex gap-3">
-                    <div>
-                      <div className="text-secondary small">User Score</div>
-                      <StarRating rating={hero.averageUserRating} />
-                    </div>
-                    <div>
-                      <div className="text-secondary small">Critic Score</div>
-                      <StarRating rating={hero.averageCriticRating} />
-                    </div>
-                  </div>
-                </div>
-                <div className="d-flex flex-wrap gap-2 mb-3">
-                  {hero.genres?.map((g) => (
-                    <span key={g} className="badge bg-blue-lt">
-                      {genreLabel(g)}
-                    </span>
-                  ))}
-                </div>
-                <div>
-                  <Link to={`/movies/${hero.id}`} className="btn btn-primary">
-                    <i className="ti ti-eye me-1" /> View Details
-                  </Link>
-                </div>
-              </div>
-            </div>
+    <>
+      <Hero movies={apart.data?.content ?? []} total={filters.data?.total} />
+
+      <section className="wrap section">
+        <div className="section-head">
+          <h2>Pick a decade</h2>
+          <p>
+            <Link to="/movies?sort=releaseDate,asc">All movies, the oldest first</Link>
+          </p>
+        </div>
+        <ul className={`decades decades-${Math.min(decades.length, 9)}`}>
+          {decades.map(([decade, number]) => (
+            <Decade key={decade} decade={decade} number={number} />
+          ))}
+        </ul>
+      </section>
+
+      <section className="wrap section">
+        <div className="section-head">
+          <h2>What viewers like best</h2>
+          <Key />
+        </div>
+        {viewers.data ? (
+          <ul className="film-grid film-row">
+            {viewers.data.content.map((movie) => (
+              <FilmCard key={movie.id} movie={movie} heading="h3" />
+            ))}
+          </ul>
+        ) : (
+          <FilmCardsLoading number={6} />
+        )}
+      </section>
+
+      <section className="wrap section home-split">
+        <div>
+          <div className="section-head">
+            <h2>What critics like best</h2>
           </div>
+          <ol className="ranking">
+            {critics.data?.content.map((movie) => (
+              <li key={movie.id}>
+                <Link to={`/movies/${movie.id}`}>{movie.title}</Link>
+                <span className="ranking-year">{yearOf(movie)}</span>
+                <Ruler movie={movie} />
+                <TwoScores movie={movie} />
+                <span className="ranking-gap">{inWords(movie)}</span>
+              </li>
+            ))}
+          </ol>
         </div>
-      )}
-
-      {/* Top Rated */}
-      <div className="mb-4">
-        <div className="d-flex justify-content-between align-items-center mb-3">
-          <h2 className="mb-0">
-            <i className="ti ti-trophy text-yellow me-2" />
-            Top Rated
-          </h2>
-          <Link to="/movies?sort=averageUserRating,desc" className="btn btn-ghost-primary btn-sm">
-            View All <i className="ti ti-arrow-right ms-1" />
-          </Link>
+        <div>
+          <div className="section-head">
+            <h2>How much time is there?</h2>
+          </div>
+          <ul className="lengths">
+            {lengths.map(([name, number]) => (
+              <li key={name}>
+                <Link to={`/movies?length=${name.toLowerCase()}&sort=duration,asc`}>
+                  <span>{LENGTHS[name]}</span>
+                  <span>{count(number, "movie")}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="row g-3">
-          {featured.slice(0, 6).map((m) => (
-            <MovieCard key={m.id} movie={m} />
-          ))}
-        </div>
-      </div>
-
-      {/* Latest */}
-      <div className="mb-4">
-        <div className="d-flex justify-content-between align-items-center mb-3">
-          <h2 className="mb-0">
-            <i className="ti ti-clock text-blue me-2" />
-            Latest Added
-          </h2>
-          <Link to="/movies?sort=createdAt,desc" className="btn btn-ghost-primary btn-sm">
-            View All <i className="ti ti-arrow-right ms-1" />
-          </Link>
-        </div>
-        <div className="row g-3">
-          {latest.slice(0, 6).map((m) => (
-            <MovieCard key={m.id} movie={m} />
-          ))}
-        </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 };
 

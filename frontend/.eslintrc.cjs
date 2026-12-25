@@ -12,4 +12,11 @@ module.exports = {
   rules: {
     "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
   },
+  /* A context comes with its hook, and the scores with the words for them. */
+  overrides: [
+    {
+      files: ["src/contexts/*.tsx", "src/components/Scores.tsx"],
+      rules: { "react-refresh/only-export-components": "off" },
+    },
+  ],
 };

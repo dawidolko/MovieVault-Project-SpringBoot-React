@@ -1,3 +1,4 @@
+/* auth.tsx: who is signed in on this device. The token stays in the browser until it expires or somebody signs out. */
 import { createContext, useContext, useReducer, useEffect, ReactNode, useRef } from "react";
 import React from "react";
 

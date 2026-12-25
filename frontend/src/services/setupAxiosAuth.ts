@@ -1,3 +1,4 @@
+/* setupAxiosAuth.ts: what happens when the API no longer knows the session. */
 import { AxiosError, AxiosInstance, AxiosResponse } from "axios";
 
 type Options = {
@@ -6,10 +7,7 @@ type Options = {
 
 let isInterceptorRegistered = false;
 
-export const setupAuthInterceptor = (
-  api: AxiosInstance,
-  { onUnauthorized }: Options,
-): void => {
+export const setupAuthInterceptor = (api: AxiosInstance, { onUnauthorized }: Options): void => {
   if (isInterceptorRegistered) return;
 
   api.interceptors.response.use(

@@ -1,82 +1,78 @@
-import { useState } from "react";
-import { api } from "../services/api";
+/* RegisterView: a new account. The API checks the same rules again and its answer is shown beside the form. */
+import { FormEvent, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { useAuth } from "../contexts/auth";
-import { useNavigate, Link } from "react-router";
-import { useNotification } from "../contexts/notification";
+import { usePage } from "../hooks/usePage";
+import { api, reasonOf } from "../services/api";
 
 const RegisterView = () => {
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  usePage("New account", "Make an account to keep a watchlist and write reviews in MovieVault.");
+  const [person, setPerson] = useState({ firstName: "", lastName: "", email: "", password: "" });
+  const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
-  const { showNotification } = useNotification();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
+  const send = async (event: FormEvent) => {
+    event.preventDefault();
+    setSending(true);
+    setError("");
     try {
-      const res = await api.post("/auth/register", { firstName, lastName, email, password });
-      login({ email: res.data.user.email, token: res.data.token });
-      showNotification("success", "Account created successfully!");
-      navigate("/", { replace: true });
-    } catch (err: any) {
-      const msg = err.response?.data?.error || "Registration failed.";
-      showNotification("error", msg);
-    } finally {
-      setLoading(false);
+      const answer = await api.post("/auth/register", person);
+      login({ email: answer.data.user.email, token: answer.data.token });
+      navigate("/watchlist", { replace: true });
+    } catch (failure) {
+      setError(reasonOf(failure, "The account was not made. Try again in a moment."));
+      setSending(false);
     }
   };
 
+  const field = (
+    name: keyof typeof person,
+    label: string,
+    type: string,
+    autoComplete: string,
+    more = {},
+  ) => (
+    <div className="field">
+      <label htmlFor={name}>{label}</label>
+      <input
+        id={name}
+        type={type}
+        autoComplete={autoComplete}
+        value={person[name]}
+        onChange={(event) => setPerson({ ...person, [name]: event.target.value })}
+        required
+        {...more}
+      />
+    </div>
+  );
+
   return (
-    <main className="page page-center">
-      <div className="container container-tight py-4">
-        <div className="text-center mb-4">
-          <Link to="/" className="navbar-brand navbar-brand-autodark">
-            <h1 className="mb-0">
-              <i className="ti ti-movie text-primary me-2" />
-              MovieVault
-            </h1>
-          </Link>
+    <div className="wrap page narrow">
+      <h1>New account</h1>
+      <form onSubmit={send} className="form">
+        {field("firstName", "First name", "text", "given-name")}
+        {field("lastName", "Last name", "text", "family-name")}
+        {field("email", "Email address", "email", "email")}
+        {field("password", "Password, at least 8 characters", "password", "new-password", {
+          minLength: 8,
+        })}
+        {error && (
+          <p className="form-error" role="alert">
+            {error}
+          </p>
+        )}
+        <div className="actions">
+          <button type="submit" className="button" disabled={sending}>
+            Make the account
+          </button>
         </div>
-        <div className="card card-md">
-          <div className="card-body">
-            <h2 className="h2 text-center mb-4">Create new account</h2>
-            <form onSubmit={handleSubmit}>
-              <div className="row mb-3">
-                <div className="col">
-                  <label className="form-label" htmlFor="first-name">First name</label>
-                  <input id="first-name" type="text" className="form-control" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
-                </div>
-                <div className="col">
-                  <label className="form-label" htmlFor="last-name">Last name</label>
-                  <input id="last-name" type="text" className="form-control" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
-                </div>
-              </div>
-              <div className="mb-3">
-                <label className="form-label" htmlFor="email">Email address</label>
-                <input id="email" type="email" className="form-control" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
-              </div>
-              <div className="mb-3">
-                <label className="form-label" htmlFor="password">Password</label>
-                <input id="password" type="password" className="form-control" placeholder="Min 8 characters" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
-              </div>
-              <div className="form-footer">
-                <button type="submit" className="btn btn-primary w-100" disabled={loading}>
-                  {loading ? <span className="spinner-border spinner-border-sm me-2" /> : <i className="ti ti-user-plus me-2" />}
-                  Create account
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-        <div className="text-center text-secondary mt-3">
-          Already have an account? <Link to="/login" className="text-decoration-underline">Sign in</Link>
-        </div>
-      </div>
-    </main>
+      </form>
+      <p>
+        Already have one? <Link to="/login">Sign in</Link>
+      </p>
+    </div>
   );
 };
 

@@ -1,40 +1,40 @@
+/* Footer: where the application, its facts and its pictures come from. TMDB asks for its notice wherever its pictures are shown. */
 import { DEMO } from "../demo";
+import Icon from "./Icon";
 
-/* TMDB asks for its notice wherever its pictures are shown. The demo shows none of them. */
+const REPOSITORY = "https://github.com/dawidolko/MovieVault-Project-SpringBoot-React";
+
 const Footer = () => (
-  <footer className="footer p-3 border-top bg-body-surface">
-    <div className="container-xl">
-      <div className="row text-center align-items-center flex-row-reverse">
-        <div className="col-lg-auto ms-lg-auto">
-          <ul className="list-inline list-inline-dots mb-0">
-            <li className="list-inline-item">
-              <a
-                href="https://github.com/dawidolko/MovieVault-Project-SpringBoot-React"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-secondary"
-              >
-                <i className="ti ti-brand-github text-primary fs-2 me-1" aria-hidden="true" /> GitHub
-              </a>
-            </li>
-            <li className="list-inline-item">
-              <a href="https://buycoffee.to/dawidolko" target="_blank" rel="noopener noreferrer" className="link-secondary">
-                Support the author
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div className="col-12 col-lg-auto mt-3 mt-lg-0">
-          <ul className="list-inline list-inline-dots mb-0">
-            <li className="list-inline-item">&copy; 2025 MovieVault by Dawid Olko. All rights reserved.</li>
-            <li className="list-inline-item">
-              {DEMO
-                ? "The reviewers and their reviews are made up. The covers are drawn by the application."
-                : "This product uses the TMDB API but is not endorsed or certified by TMDB."}
-            </li>
-          </ul>
-        </div>
-      </div>
+  <footer className="footer">
+    <div className="wrap footer-row">
+      <p>
+        {DEMO ? (
+          <>
+            The movies are out of copyright in the United States. Facts come from Wikipedia, posters
+            and stills from Wikimedia Commons, each named in the{" "}
+            <a href={`${REPOSITORY}/blob/main/CREDITS.md`}>list of credits</a>. The reviewers, their
+            scores and their reviews are made up.
+          </>
+        ) : (
+          "This product uses the TMDB API but is not endorsed or certified by TMDB."
+        )}
+      </p>
+      <ul>
+        <li>
+          <a href={REPOSITORY}>
+            <Icon name="brand-github" size={18} /> Source code
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/sponsors/dawidolko">Support on GitHub Sponsors</a>
+        </li>
+        <li>
+          <a href="https://buycoffee.to/dawidolko">Buy the author a coffee</a>
+        </li>
+        <li>
+          By <a href="https://dawidolko.pl">Dawid Olko</a>
+        </li>
+      </ul>
     </div>
   </footer>
 );

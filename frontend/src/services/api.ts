@@ -1,4 +1,5 @@
-import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
+/* api.ts: the one way to the API. Every call but signing in carries the token of the account. */
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, isAxiosError } from "axios";
 
 let axiosInstance: AxiosInstance | null = null;
 
@@ -14,10 +15,7 @@ function createAxiosInstance(): AxiosInstance {
     if (!isPublicRoute) {
       const token = localStorage.getItem("token");
       if (token) {
-        config.headers = {
-          ...config.headers,
-          Authorization: `Bearer ${token}`,
-        } as any;
+        config.headers.set("Authorization", `Bearer ${token}`);
       }
     }
     return config;
@@ -31,15 +29,15 @@ export function resetAxiosInstance() {
 }
 
 export const api = {
-  get: (url: string, params?: any, config?: AxiosRequestConfig): Promise<AxiosResponse> => {
+  get: (url: string, params?: object, config?: AxiosRequestConfig): Promise<AxiosResponse> => {
     const instance = createAxiosInstance();
     return instance.get(url, { ...config, params });
   },
-  post: (url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse> => {
+  post: (url: string, data?: unknown, config?: AxiosRequestConfig): Promise<AxiosResponse> => {
     const instance = createAxiosInstance();
     return instance.post(url, data, config);
   },
-  put: (url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse> => {
+  put: (url: string, data?: unknown, config?: AxiosRequestConfig): Promise<AxiosResponse> => {
     const instance = createAxiosInstance();
     return instance.put(url, data, config);
   },
@@ -48,5 +46,9 @@ export const api = {
     return instance.delete(url, config);
   },
 };
+
+/** What the API said about an error, or the sentence of the page when it said nothing. */
+export const reasonOf = (error: unknown, otherwise: string): string =>
+  (isAxiosError(error) && error.response?.data?.error) || otherwise;
 
 export { createAxiosInstance, axiosInstance };

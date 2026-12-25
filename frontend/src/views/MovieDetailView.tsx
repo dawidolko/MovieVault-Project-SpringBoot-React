@@ -1,369 +1,427 @@
-import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router";
-import { api } from "../services/api";
-import { useAuth } from "../contexts/auth";
+/*
+ * MovieDetailView: one movie: its poster beside a picture from it, the facts, the two scores with the spread of all
+ * votes, the cast, the reviews of critics beside those of viewers, and movies that are alike.
+ */
+import { useMemo, useRef, useState } from "react";
+import { Link, useParams } from "react-router";
+import ConfirmDialog from "../components/ConfirmDialog";
+import FilmCard from "../components/FilmCard";
+import Icon from "../components/Icon";
+import Message, { Failed } from "../components/Message";
+import { Poster, Still } from "../components/Picture";
+import ReviewForm from "../components/ReviewForm";
+import { inWords, Mark, Ruler, SpreadChart } from "../components/Scores";
 import { useNotification } from "../contexts/notification";
-import Poster from "../components/Poster";
+import { useUser } from "../contexts/user";
+import { useWatchlist } from "../contexts/watchlist";
 import { DEMO } from "../demo";
+import { useEntry } from "../hooks/useEntry";
+import { useLoad } from "../hooks/useLoad";
+import { usePage } from "../hooks/usePage";
+import { api } from "../services/api";
+import type { Movie, Review, Scores } from "../types";
+import { count, dayOf, fullName, hours, releasedIn, score, yearOf } from "../utils/film";
 import { genreLabel } from "../utils/genreUtils";
 
-interface CastMember {
-  personId: number;
-  firstName: string;
-  lastName: string;
-  photoUrl: string;
-  characterName: string;
-  castOrder: number;
-}
+const about = (movie: Movie) => ({
+  "@context": "https://schema.org",
+  "@type": "Movie",
+  name: movie.title,
+  ...(movie.releaseDate && { dateCreated: yearOf(movie) }),
+  ...(movie.duration && { duration: `PT${movie.duration}M` }),
+  ...(movie.description && { description: movie.description }),
+  ...(movie.posterUrl && {
+    image: new URL(movie.posterUrl, "https://movievault.dawidolko.pl").href,
+  }),
+  genre: movie.genres.map(genreLabel),
+  director: movie.directors.map((person) => ({ "@type": "Person", name: fullName(person) })),
+  actor: movie.cast.map((person) => ({ "@type": "Person", name: fullName(person) })),
+  ...(movie.sourceUrl && { sameAs: movie.sourceUrl }),
+});
 
-interface Director {
-  id: number;
-  firstName: string;
-  lastName: string;
-}
+const ReviewItem = ({ review, onLike }: { review: Review; onLike: (review: Review) => void }) => (
+  <li className="review">
+    <p className="review-head">
+      <strong>{review.rating}</strong>
+      <span>
+        {fullName({ firstName: review.userFirstName, lastName: review.userLastName })}
+        <time dateTime={review.createdAt}>{dayOf(review.createdAt)}</time>
+      </span>
+    </p>
+    <h4>{review.title}</h4>
+    <p>{review.content}</p>
+    <button
+      type="button"
+      className="like"
+      aria-pressed={review.likedByCurrentUser}
+      aria-label={`Like the review by ${review.userFirstName} ${review.userLastName}, ${count(review.likesCount, "like")}`}
+      onClick={() => onLike(review)}
+    >
+      <Icon name="heart" size={18} filled={review.likedByCurrentUser} /> {review.likesCount}
+    </button>
+  </li>
+);
 
-interface Movie {
-  id: number;
-  title: string;
-  originalTitle: string;
-  description: string;
-  releaseDate: string;
-  duration: number;
-  posterUrl: string;
-  trailerUrl: string;
-  country: string;
-  language: string;
-  budget: number;
-  boxOffice: number;
-  averageUserRating: number;
-  averageCriticRating: number;
-  genres: string[];
-  cast: CastMember[];
-  directors: Director[];
-  reviewCount: number;
-}
-
-interface Review {
-  id: number;
-  userId: number;
-  userFirstName: string;
-  userLastName: string;
-  userAvatarUrl: string;
-  rating: number;
-  title: string;
-  content: string;
-  createdAt: string;
-  isCriticReview: boolean;
-  likesCount: number;
-  likedByCurrentUser: boolean;
-}
+const ReviewColumn = ({
+  side,
+  reviews,
+  onLike,
+}: {
+  side: "critics" | "viewers";
+  reviews: Review[];
+  onLike: (review: Review) => void;
+}) => {
+  const written = reviews.filter((review) => review.content);
+  const silent = reviews.length - written.length;
+  return (
+    <div>
+      <h3>
+        <Mark of={side} /> {side === "critics" ? "Critics" : "Viewers"}
+      </h3>
+      {written.length > 0 ? (
+        <ul>
+          {written.map((review) => (
+            <ReviewItem key={review.id} review={review} onLike={onLike} />
+          ))}
+        </ul>
+      ) : (
+        <p className="quiet">Nobody on this side has written about it yet.</p>
+      )}
+      {silent > 0 && (
+        <p className="quiet">
+          {written.length > 0 ? `${silent} more` : silent} gave a score without words.
+        </p>
+      )}
+    </div>
+  );
+};
 
 const MovieDetailView = () => {
   const { id } = useParams();
-  const [movie, setMovie] = useState<Movie | null>(null);
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [inWatchlist, setInWatchlist] = useState(false);
-  const [reviewForm, setReviewForm] = useState({ rating: 8, title: "", content: "" });
-  const [submitting, setSubmitting] = useState(false);
-  const { state } = useAuth();
+  const { data: movie, failure, loading, reload } = useLoad<Movie>(`/movies/${id}`);
+  const {
+    data: reviews,
+    setData: setReviews,
+    reload: reloadReviews,
+  } = useLoad<Review[]>(`/reviews/movie/${id}`);
+  const { data: spread, reload: reloadSpread } = useLoad<Scores>(`/movies/${id}/scores`);
+  const { data: similar } = useLoad<Movie[]>(`/movies/${id}/similar`);
+  const { userId } = useUser();
+  const { has, toggle } = useWatchlist();
   const { showNotification } = useNotification();
+  const enter = useEntry();
+  const [editing, setEditing] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const form = useRef<HTMLDivElement>(null);
 
-  const fetchData = (quietly = false) => {
-    if (!quietly) setLoading(true);
-    Promise.all([
-      api.get(`/movies/${id}`),
-      api.get(`/reviews/movie/${id}`),
-      state.loggedIn ? api.get(`/watchlist/check/${id}`).catch(() => ({ data: { inWatchlist: false } })) : Promise.resolve({ data: { inWatchlist: false } }),
-    ])
-      .then(([movieRes, reviewsRes, watchlistRes]) => {
-        setMovie(movieRes.data);
-        setReviews(reviewsRes.data);
-        setInWatchlist(watchlistRes.data.inWatchlist);
-      })
-      .catch(() => {
-        if (!quietly) setMovie(null);
-      })
-      .finally(() => setLoading(false));
-  };
+  const shown = movie && String(movie.id) === id ? movie : null;
+  const data = useMemo(() => (shown ? about(shown) : null), [shown]);
+  usePage(
+    shown ? `${shown.title} (${yearOf(shown)})` : failure === "missing" ? "Movie not found" : null,
+    shown?.description ?? undefined,
+    data,
+  );
 
-  useEffect(() => {
-    fetchData();
-  }, [id]);
-
-  const toggleWatchlist = async () => {
-    if (!state.loggedIn) {
-      showNotification("warning", "Please login to manage your watchlist.");
-      return;
-    }
-    try {
-      if (inWatchlist) {
-        await api.delete(`/watchlist/${id}`);
-        setInWatchlist(false);
-        showNotification("info", "Removed from watchlist.");
-      } else {
-        await api.post(`/watchlist/${id}`);
-        setInWatchlist(true);
-        showNotification("success", "Added to watchlist!");
-      }
-    } catch {
-      showNotification("error", "Failed to update watchlist.");
-    }
-  };
-
-  const submitReview = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!state.loggedIn) {
-      showNotification("warning", "Please login to submit a review.");
-      return;
-    }
-    setSubmitting(true);
-    try {
-      await api.post("/reviews", { movieId: Number(id), ...reviewForm });
-      showNotification("success", "Review submitted!");
-      setReviewForm({ rating: 8, title: "", content: "" });
-      fetchData(true);
-    } catch (err: any) {
-      showNotification("error", err.response?.data?.error || "Failed to submit review.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const toggleLike = async (reviewId: number) => {
-    if (!state.loggedIn) {
-      showNotification("warning", "Please login to like a review.");
-      return;
-    }
-    try {
-      await api.post(`/reviews/${reviewId}/like`);
-      fetchData(true);
-    } catch {}
-  };
-
-  if (loading) {
+  if (failure === "missing") {
     return (
-      <div className="container-xl py-4 text-center">
-        <div className="spinner-border text-primary" />
+      <div className="wrap page">
+        <Message title="This movie is not in the vault" heading="h1">
+          <p>The address may be old or mistyped.</p>
+          <Link to="/movies" className="button">
+            Browse the movies
+          </Link>
+        </Message>
       </div>
     );
   }
-
-  if (!movie) {
+  if (failure) {
     return (
-      <div className="container-xl py-4">
-        <div className="empty">
-          <h1 className="empty-title">Movie not found</h1>
-          <Link to="/movies" className="btn btn-primary">Back to Movies</Link>
+      <div className="wrap page">
+        <Failed what="The movie" retry={reload} />
+      </div>
+    );
+  }
+  if (!shown || loading) {
+    return (
+      <div className="wrap page" aria-busy="true">
+        <div className="film-show" aria-hidden="true">
+          <div className="skeleton skeleton-poster" />
+          <div className="skeleton still" />
         </div>
+        <p className="sr-only" role="status">
+          Loading the movie
+        </p>
       </div>
     );
   }
+
+  const own = userId ? reviews?.find((review) => review.userId === userId) : undefined;
+  const others = reviews?.filter((review) => review !== own) ?? [];
+  const kept = has(shown.id);
+
+  const saved = (review: Review) => {
+    const first = !own;
+    setReviews((now) => [review, ...(now ?? []).filter((other) => other.id !== review.id)]);
+    setEditing(false);
+    showNotification("success", first ? "Your review is published." : "Your review is changed.");
+    if (!DEMO) {
+      reload();
+      reloadSpread();
+    }
+  };
+
+  const like = async (review: Review) => {
+    if (!(await enter())) return;
+    try {
+      const answer = await api.post(`/reviews/${review.id}/like`);
+      setReviews((now) =>
+        (now ?? []).map((other) =>
+          other.id === review.id
+            ? {
+                ...other,
+                likedByCurrentUser: answer.data.liked,
+                likesCount: Math.max(0, other.likesCount + (answer.data.liked ? 1 : -1)),
+              }
+            : other,
+        ),
+      );
+    } catch {
+      showNotification("error", "The like was not saved. Try again.");
+    }
+  };
+
+  const remove = async () => {
+    setDeleting(false);
+    if (!own) return;
+    try {
+      await api.delete(`/reviews/${own.id}`);
+      setReviews((now) => (now ?? []).filter((review) => review.id !== own.id));
+      showNotification("info", "Your review is deleted.");
+      if (!DEMO) reloadSpread();
+    } catch {
+      showNotification("error", "The review was not deleted. Try again.");
+      reloadReviews();
+    }
+  };
+
+  const facts: [string, React.ReactNode][] = [
+    ["Released", shown.releaseDate && releasedIn(shown.releaseDate)],
+    ["Length", shown.duration && hours(shown.duration)],
+    ["Country", shown.country],
+    ["Sound", shown.language],
+    [
+      "Genre",
+      shown.genres.length > 0 &&
+        shown.genres.map((genre, index) => (
+          <span key={genre}>
+            {index > 0 && ", "}
+            <Link to={`/movies?genre=${genre.toLowerCase()}`}>{genreLabel(genre)}</Link>
+          </span>
+        )),
+    ],
+  ];
+  const wide = Boolean(shown.stillUrl);
 
   return (
-    <div className="container-xl py-4">
-      {/* Movie Header */}
-      <div className="card mb-4">
-        <div className="row g-0">
-          <div className="col-md-3">
-            <Poster
-              title={movie.title}
-              posterUrl={movie.posterUrl}
-              year={movie.releaseDate ? new Date(movie.releaseDate).getFullYear() : ""}
-              className="poster-fill"
-            />
+    <article className="page film">
+      <div className="wrap">
+        {wide && (
+          <div className="film-show">
+            <Poster movie={shown} eager sizes="(max-width: 700px) 34vw, 320px" />
+            <Still movie={shown} eager sizes="(max-width: 1320px) 75vw, 1000px" />
           </div>
-          <div className="col-md-9">
-            <div className="card-body p-4">
-              <div className="d-flex flex-wrap gap-2 justify-content-between align-items-start mb-2">
-                <div>
-                  <h1 className="mb-1">{movie.title}</h1>
-                  {movie.originalTitle && movie.originalTitle !== movie.title && (
-                    <div className="text-secondary mb-1">{movie.originalTitle}</div>
-                  )}
-                </div>
-                <button
-                  className={`btn ${inWatchlist ? "btn-warning" : "btn-outline-warning"}`}
-                  onClick={toggleWatchlist}
-                >
-                  <i className={`ti ${inWatchlist ? "ti-bookmark-filled" : "ti-bookmark"} me-1`} />
-                  {inWatchlist ? "In Watchlist" : "Add to Watchlist"}
-                </button>
-              </div>
+        )}
 
-              <div className="d-flex flex-wrap gap-2 mb-3">
-                {movie.genres?.map((g) => (
-                  <span key={g} className="badge bg-blue-lt">{genreLabel(g)}</span>
-                ))}
-              </div>
-
-              <div className="d-flex flex-wrap gap-4 mb-3 text-secondary">
-                {movie.releaseDate && (
-                  <span><i className="ti ti-calendar me-1" />{new Date(movie.releaseDate).toLocaleDateString()}</span>
-                )}
-                {movie.duration && (
-                  <span><i className="ti ti-clock me-1" />{Math.floor(movie.duration / 60)}h {movie.duration % 60}m</span>
-                )}
-                {movie.country && <span><i className="ti ti-flag me-1" />{movie.country}</span>}
-                {movie.language && <span><i className="ti ti-language me-1" />{movie.language}</span>}
-              </div>
-
-              {/* Ratings */}
-              <div className="row g-3 mb-3">
-                <div className="col-auto">
-                  <div className="card card-sm">
-                    <div className="card-body p-2 px-3 text-center">
-                      <div className="text-secondary small">User Score</div>
-                      <div className="d-flex align-items-center gap-1">
-                        <i className="ti ti-star-filled text-warning fs-1" />
-                        <span className="h2 mb-0">{movie.averageUserRating > 0 ? movie.averageUserRating.toFixed(1) : "N/A"}</span>
-                        <span className="text-secondary">/10</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-auto">
-                  <div className="card card-sm">
-                    <div className="card-body p-2 px-3 text-center">
-                      <div className="text-secondary small">Critic Score</div>
-                      <div className="d-flex align-items-center gap-1">
-                        <i className="ti ti-rosette text-red fs-1" />
-                        <span className="h2 mb-0">{movie.averageCriticRating > 0 ? movie.averageCriticRating.toFixed(1) : "N/A"}</span>
-                        <span className="text-secondary">/10</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-auto">
-                  <div className="card card-sm">
-                    <div className="card-body p-2 px-3 text-center">
-                      <div className="text-secondary small">Reviews</div>
-                      <div className="h2 mb-0">{movie.reviewCount}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {movie.description && <p className="mb-3">{movie.description}</p>}
-
-              {movie.directors && movie.directors.length > 0 && (
-                <div className="mb-2">
-                  <strong>Director{movie.directors.length > 1 ? "s" : ""}:</strong>{" "}
-                  {movie.directors.map((d) => `${d.firstName} ${d.lastName}`).join(", ")}
-                </div>
+        <div className={wide ? "film-top" : "film-top film-top-poster"}>
+          {!wide && <Poster movie={shown} eager sizes="(max-width: 700px) 60vw, 300px" />}
+          <div className="film-text">
+            <h1>{shown.title}</h1>
+            <p className="film-by">
+              {shown.originalTitle && shown.originalTitle !== shown.title && (
+                <span lang="und">{shown.originalTitle}. </span>
               )}
+              {shown.directors.length > 0 && (
+                <>
+                  Directed by{" "}
+                  {shown.directors.map((person, index) => (
+                    <span key={person.id}>
+                      {index > 0 && (index === shown.directors.length - 1 ? " and " : ", ")}
+                      <Link to={`/people/${person.id}`}>{fullName(person)}</Link>
+                    </span>
+                  ))}
+                </>
+              )}
+            </p>
+            {shown.description && <p className="lead">{shown.description}</p>}
+            <div className="actions">
+              <button
+                type="button"
+                className={kept ? "button button-quiet" : "button"}
+                aria-pressed={kept}
+                onClick={() => toggle(shown)}
+              >
+                <Icon name="bookmark" filled={kept} />{" "}
+                {kept ? "On your watchlist" : "Add to the watchlist"}
+              </button>
+              <button
+                type="button"
+                className="button button-quiet"
+                onClick={() => {
+                  form.current?.scrollIntoView({ block: "start" });
+                  form.current
+                    ?.querySelector<HTMLElement>("input, button")
+                    ?.focus({ preventScroll: true });
+                }}
+              >
+                <Icon name="pencil" /> {own ? "Your review" : "Write a review"}
+              </button>
             </div>
           </div>
+
+          <dl className="facts">
+            {facts
+              .filter(([, fact]) => fact)
+              .map(([name, fact]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{fact}</dd>
+                </div>
+              ))}
+            {shown.sourceUrl && (
+              <div>
+                <dt>Facts from</dt>
+                <dd>
+                  <a href={shown.sourceUrl}>Wikipedia</a>
+                </dd>
+              </div>
+            )}
+          </dl>
         </div>
       </div>
 
-      {/* Cast */}
-      {movie.cast && movie.cast.length > 0 && (
-        <div className="card mb-4">
-          <div className="card-header">
-            <h2 className="card-title"><i className="ti ti-users me-2" />Cast</h2>
+      <section className="band" aria-labelledby="scores">
+        <div className="wrap score-grid">
+          <div>
+            <h2 id="scores">{inWords(shown)}</h2>
+            <dl className="big-scores">
+              <div>
+                <dt>
+                  <Mark of="critics" /> Critics
+                </dt>
+                <dd>{score(shown.averageCriticRating)}</dd>
+              </div>
+              <div>
+                <dt>
+                  <Mark of="viewers" /> Viewers
+                </dt>
+                <dd>{score(shown.averageUserRating)}</dd>
+              </div>
+            </dl>
+            <Ruler movie={shown} ends />
+            {DEMO && <p className="small">Sample scores, made up for this demo.</p>}
           </div>
-          <div className="card-body">
-            <div className="row g-3">
-              {movie.cast.map((c) => (
-                <div key={`${c.personId}-${c.castOrder}`} className="col-6 col-md-3 col-lg-2">
-                  <div className="text-center">
-                    <span
-                      className="avatar avatar-xl mb-2"
-                      style={c.photoUrl ? { backgroundImage: `url(${c.photoUrl})` } : {}}
-                    >
-                      {!c.photoUrl && (c.firstName?.[0] || "?")}
-                    </span>
-                    <div className="fw-bold small">{c.firstName} {c.lastName}</div>
-                    <div className="text-secondary small">{c.characterName}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          {spread && <SpreadChart spread={spread} />}
         </div>
+      </section>
+
+      {shown.cast.length > 0 && (
+        <section className="wrap section">
+          <h2>Cast</h2>
+          <ul className="cast">
+            {shown.cast.map((person) => (
+              <li key={`${person.personId}-${person.castOrder}`}>
+                {person.photoUrl && <img src={person.photoUrl} alt="" loading="lazy" />}
+                <span>
+                  <Link to={`/people/${person.personId}`}>{fullName(person)}</Link>
+                  <span>{person.characterName}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
-      {/* Reviews */}
-      <div className="card mb-4">
-        <div className="card-header">
-          <h2 className="card-title"><i className="ti ti-message-circle me-2" />Reviews ({reviews.length})</h2>
+      <section className="wrap section" aria-labelledby="reviews">
+        <div className="section-head">
+          <h2 id="reviews">Reviews</h2>
+          {DEMO && <p>Sample texts by made-up people</p>}
         </div>
-        <div className="card-body">
-          {/* Add review form */}
-          {state.loggedIn && (
-            <form onSubmit={submitReview} className="mb-4 p-3 rounded border">
-              <h3 className="mb-3">Write a Review</h3>
-              {DEMO && <p className="text-secondary">In the demo only you can see your review, and it does not change the scores.</p>}
-              <div className="row g-3 mb-3">
-                <div className="col-md-2">
-                  <label className="form-label" htmlFor="review-rating">Rating</label>
-                  <select id="review-rating" className="form-select" value={reviewForm.rating} onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}>
-                    {[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => (
-                      <option key={n} value={n}>{n}/10</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="col-md-10">
-                  <label className="form-label" htmlFor="review-title">Title</label>
-                  <input id="review-title" maxLength={120} type="text" className="form-control" value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })} required />
+        <div className="reviews">
+          <ReviewColumn
+            side="critics"
+            reviews={others.filter((review) => review.isCriticReview)}
+            onLike={like}
+          />
+          <ReviewColumn
+            side="viewers"
+            reviews={others.filter((review) => !review.isCriticReview)}
+            onLike={like}
+          />
+          <div className="own-review" ref={form}>
+            <h3>{own ? "Your review" : "Have you seen it?"}</h3>
+            {own && !editing ? (
+              <div className="review">
+                <p className="review-head">
+                  <strong>{own.rating}</strong>
+                  <span>
+                    You <time dateTime={own.createdAt}>{dayOf(own.createdAt)}</time>
+                  </span>
+                </p>
+                <h4>{own.title}</h4>
+                <p>{own.content}</p>
+                <div className="actions">
+                  <button
+                    type="button"
+                    className="button button-quiet"
+                    onClick={() => setEditing(true)}
+                  >
+                    <Icon name="pencil" size={18} /> Change
+                  </button>
+                  <button
+                    type="button"
+                    className="button button-quiet"
+                    onClick={() => setDeleting(true)}
+                  >
+                    <Icon name="trash" size={18} /> Delete
+                  </button>
                 </div>
               </div>
-              <div className="mb-3">
-                <label className="form-label" htmlFor="review-content">Your review</label>
-                <textarea id="review-content" maxLength={5000} className="form-control" rows={3} value={reviewForm.content} onChange={(e) => setReviewForm({ ...reviewForm, content: e.target.value })} required />
-              </div>
-              <button type="submit" className="btn btn-primary" disabled={submitting}>
-                {submitting ? <span className="spinner-border spinner-border-sm me-2" /> : <i className="ti ti-send me-2" />}
-                Submit Review
-              </button>
-            </form>
-          )}
+            ) : (
+              <ReviewForm
+                key={`${shown.id}-${own?.id ?? "new"}`}
+                movieId={shown.id}
+                review={own}
+                onSaved={saved}
+                onCancel={own ? () => setEditing(false) : undefined}
+              />
+            )}
+          </div>
+        </div>
+      </section>
 
-          {reviews.length === 0 ? (
-            <div className="text-center text-secondary py-3">No reviews yet. Be the first to review!</div>
-          ) : (
-            <div className="divide-y">
-              {reviews.map((review) => (
-                <div key={review.id} className="py-3">
-                  <div className="d-flex align-items-start gap-3">
-                    <span className="avatar avatar-sm" style={review.userAvatarUrl ? { backgroundImage: `url(${review.userAvatarUrl})` } : {}}>
-                      {!review.userAvatarUrl && (review.userFirstName?.[0] || "?")}
-                    </span>
-                    <div className="flex-grow-1">
-                      <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
-                        <strong>{review.userFirstName} {review.userLastName}</strong>
-                        {review.isCriticReview && <span className="badge bg-red-lt">Critic</span>}
-                        <span className="d-inline-flex align-items-center gap-1 ms-2">
-                          <i className="ti ti-star-filled text-warning" />
-                          <strong>{review.rating}</strong>/10
-                        </span>
-                        <span className="text-secondary small ms-auto">
-                          {new Date(review.createdAt).toLocaleDateString()}
-                        </span>
-                      </div>
-                      {review.title && <div className="fw-bold mb-1">{review.title}</div>}
-                      <p className="text-secondary mb-2">{review.content}</p>
-                      <div className="d-flex gap-2">
-                        <button
-                          className={`btn btn-sm ${review.likedByCurrentUser ? "btn-red" : "btn-ghost-secondary"}`}
-                          onClick={() => toggleLike(review.id)}
-                          aria-pressed={review.likedByCurrentUser}
-                          aria-label={`Like the review of ${review.userFirstName} ${review.userLastName}, ${review.likesCount} likes`}
-                        >
-                          <i className={`ti ${review.likedByCurrentUser ? "ti-heart-filled" : "ti-heart"} me-1`} />
-                          {review.likesCount}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+      {similar && similar.length > 0 && (
+        <section className="wrap section">
+          <div className="section-head">
+            <h2>Movies like this one</h2>
+          </div>
+          <ul className="film-grid film-row">
+            {similar.map((other) => (
+              <FilmCard key={other.id} movie={other} heading="h3" />
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {deleting && (
+        <ConfirmDialog
+          title="Delete your review?"
+          text="It cannot be brought back."
+          action="Delete the review"
+          onConfirm={remove}
+          onClose={() => setDeleting(false)}
+        />
+      )}
+    </article>
   );
 };
 

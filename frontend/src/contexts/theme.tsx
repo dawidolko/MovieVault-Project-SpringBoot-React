@@ -1,4 +1,8 @@
-import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
+/*
+ * theme.tsx: the light and the dark theme. "system" follows the device, "light" and "dark" are kept in the browser.
+ * public/theme.js puts the stored choice on the page before the first paint; this file changes it later.
+ */
+import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
 export type ThemeMode = Theme | "system";
@@ -8,82 +12,43 @@ interface ThemeContextType {
   themeMode: ThemeMode;
   setTheme: (mode: ThemeMode) => void;
   toggleTheme: () => void;
-  isSystemPreferred: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+const DARK = "(prefers-color-scheme: dark)";
 
-export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const getSystemTheme = (): Theme => {
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  };
+const stored = (): ThemeMode => {
+  const mode = localStorage.getItem("themeMode");
+  return mode === "light" || mode === "dark" ? mode : "system";
+};
 
-  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
-    const storedMode = localStorage.getItem("themeMode") as ThemeMode;
-    return storedMode || "system";
-  });
-
-  const [currentTheme, setCurrentTheme] = useState<Theme>(() => {
-    const storedMode = localStorage.getItem("themeMode") as ThemeMode;
-
-    if (storedMode === "light" || storedMode === "dark") {
-      return storedMode;
-    }
-
-    return getSystemTheme();
-  });
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [themeMode, setTheme] = useState<ThemeMode>(stored);
+  const [systemIsDark, setSystemIsDark] = useState(() => matchMedia(DARK).matches);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const handleChange = () => {
-      if (themeMode === "system") {
-        setCurrentTheme(getSystemTheme());
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, [themeMode]);
+    const query = matchMedia(DARK);
+    const change = () => setSystemIsDark(query.matches);
+    query.addEventListener("change", change);
+    return () => query.removeEventListener("change", change);
+  }, []);
 
   useEffect(() => {
     if (themeMode === "system") {
-      setCurrentTheme(getSystemTheme());
+      localStorage.removeItem("themeMode");
+      delete document.documentElement.dataset.theme;
     } else {
-      setCurrentTheme(themeMode);
+      localStorage.setItem("themeMode", themeMode);
+      document.documentElement.dataset.theme = themeMode;
     }
-
-    localStorage.setItem("themeMode", themeMode);
   }, [themeMode]);
 
-  useEffect(() => {
-    document.documentElement.setAttribute("data-bs-theme", currentTheme);
-  }, [currentTheme]);
-
-  const setTheme = (newMode: ThemeMode) => {
-    setThemeMode(newMode);
-  };
-
-  const toggleTheme = () => {
-    if (themeMode === "system") {
-      setThemeMode(currentTheme === "dark" ? "light" : "dark");
-    } else {
-      setThemeMode(themeMode === "dark" ? "light" : "dark");
-    }
-  };
+  const currentTheme: Theme =
+    themeMode === "system" ? (systemIsDark ? "dark" : "light") : themeMode;
+  const toggleTheme = () => setTheme(currentTheme === "dark" ? "light" : "dark");
 
   return (
-    <ThemeContext.Provider
-      value={{
-        currentTheme,
-        themeMode,
-        setTheme,
-        toggleTheme,
-        isSystemPreferred: themeMode === "system",
-      }}
-    >
+    <ThemeContext.Provider value={{ currentTheme, themeMode, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -91,8 +56,6 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
 export const useTheme = () => {
   const context = useContext(ThemeContext);
-  if (context === undefined) {
-    throw new Error("useTheme must be used within a ThemeProvider");
-  }
+  if (!context) throw new Error("useTheme must be used within a ThemeProvider");
   return context;
 };
