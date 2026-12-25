@@ -102,6 +102,7 @@ public class UserController {
         }
 
         user.setEmail(newEmail);
+        user.endSessions();
         userRepository.save(user);
 
         return ResponseEntity.ok(Map.of("token", jwtConfig.generateToken(user), "user", userService.toDTO(user)));

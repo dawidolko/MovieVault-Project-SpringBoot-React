@@ -14,7 +14,8 @@ import java.util.Date;
 
 /**
  * Signs and reads the session tokens. The secret comes from JWT_SECRET; without one a new secret is made at every
- * start, which is safe but signs everybody out, so a public installation sets it.
+ * start, which is safe but signs everybody out, so a public installation sets it. A token names the account by its id:
+ * an address can be given up and taken by somebody else, an id cannot.
  */
 @Configuration
 public class JwtConfig {
@@ -33,7 +34,7 @@ public class JwtConfig {
 
     public String generateToken(User user) {
         return Jwts.builder()
-                .setSubject(user.getEmail())
+                .setSubject(user.getId().toString())
                 .claim(VERSION, user.getTokenVersion())
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + expirationTime))

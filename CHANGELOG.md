@@ -13,7 +13,8 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ### Changed
 - Only an administrator changes movies and people. Before, every signed-in user could add, edit and delete them.
-- A password has at least 8 characters, and a new one ends every other session. A role that is taken away counts at once.
+- A password has at least 8 characters. A new password or address ends every other session and voids a reset link sent before. A role that is taken away counts at once.
+- A session belongs to the account, not to its address, so an address somebody gave up opens nothing for them.
 - The signing key and the mail account come from the environment (`JWT_SECRET`, `MAIL_*`).
 - The critics in the sample data are made-up people, and the summaries of the movies are written for this project.
 - The footer stands under the content instead of covering the end of the page.

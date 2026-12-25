@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -54,6 +55,37 @@ class AccountTest extends ApiTest {
         assertEquals(401, call("GET", "/api/users/me", me.token(), null).status());
         assertEquals(200, call("GET", "/api/users/me", changed.body().get("token").asText(), null).status());
         assertEquals(401, call("POST", "/api/auth/login", null, Map.of("email", "password@example.com", "password", PASSWORD)).status());
+    }
+
+    @Test
+    void aGivenUpAddressOpensNothingForItsOldOwner() throws Exception {
+        Session me = register("moved@example.com");
+        Answer changed = call("PUT", "/api/users/" + me.id() + "/email", me.token(), Map.of("password", PASSWORD, "newEmail", "new-address@example.com"));
+        assertEquals(200, changed.status());
+        Session next = register("moved@example.com");
+
+        assertEquals(401, call("GET", "/api/users/me", me.token(), null).status());
+        assertEquals(me.id(), call("GET", "/api/users/me", changed.body().get("token").asText(), null).body().get("id").asLong());
+        assertEquals(next.id(), call("GET", "/api/users/me", next.token(), null).body().get("id").asLong());
+    }
+
+    @Test
+    void aNewPasswordOrAddressVoidsTheResetLinkSentBefore() throws Exception {
+        Session me = register("reset@example.com");
+        String token = me.token();
+        for (var change : List.of(
+                Map.entry("/password", Map.of("currentPassword", PASSWORD, "newPassword", PASSWORD + "-2")),
+                Map.entry("/email", Map.of("password", PASSWORD + "-2", "newEmail", "reset-2@example.com")))) {
+            var user = users.findById(me.id()).orElseThrow();
+            user.setResetToken("link-of-" + me.id());
+            user.setResetTokenExpiry(LocalDateTime.now().plusHours(1));
+            users.save(user);
+
+            Answer changed = call("PUT", "/api/users/" + me.id() + change.getKey(), token, change.getValue());
+            assertEquals(200, changed.status());
+            token = changed.body().get("token").asText();
+            assertEquals(400, call("POST", "/api/auth/password/reset", null, Map.of("token", "link-of-" + me.id(), "newPassword", "taken-over-1")).status());
+        }
     }
 
     @Test

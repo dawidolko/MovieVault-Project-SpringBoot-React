@@ -44,7 +44,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             try {
                 Claims claims = jwtConfig.validateToken(token);
                 Integer version = claims.get(JwtConfig.VERSION, Integer.class);
-                userRepository.findByEmail(claims.getSubject())
+                userRepository.findById(Long.valueOf(claims.getSubject()))
                         .filter(user -> user.getTokenVersion().equals(version))
                         .ifPresent(user -> {
                             var authority = new SimpleGrantedAuthority("ROLE_" + user.getRole().getName().name());

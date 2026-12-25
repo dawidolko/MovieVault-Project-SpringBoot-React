@@ -102,8 +102,6 @@ public class AuthController {
 
         user.setPassword(passwordHasher.hashPassword(newPassword));
         user.endSessions();
-        user.setResetToken(null);
-        user.setResetTokenExpiry(null);
         userRepository.save(user);
 
         return ResponseEntity.ok(Map.of("message", "Password reset successfully"));
