@@ -12,7 +12,7 @@
 
 **MovieVault** is a full-stack movie review platform inspired by IMDb and Filmweb. Users can browse a catalogue of movies, write and rate reviews, curate a personal watchlist, and explore detailed platform statistics. Critics and ordinary users have separate average scores, so the two can be compared.
 
-The project demonstrates a production-shaped **Spring Boot 3** REST API secured with JWT, a **React 18 + TypeScript** single-page frontend, and a **MariaDB** persistence layer — the whole stack containerized and orchestrated with Docker Compose behind an Nginx reverse proxy.
+The project demonstrates a production-shaped **Spring Boot 3** REST API secured with JWT, a **React 18 + TypeScript** single-page frontend, and a **MariaDB** persistence layer, with the whole stack containerized and orchestrated with Docker Compose behind an Nginx reverse proxy.
 
 ![Java](https://img.shields.io/badge/Java-21-007396?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?logo=springboot&logoColor=white)
@@ -26,30 +26,35 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 
 ## Features
 
-- **Movie Catalogue**: Browse and search 50+ movies with posters from TMDB, paginated and filterable
-- **Filtering & Sorting**: Filter by genre, sort by rating, release date or title
+- **Two Scores**: Critics and viewers have separate averages for every movie, shown side by side with the spread of both
+- **Movie Catalogue**: Search by title, director or actor, filter by genre, decade and length, sort by either score, the gap between them, the date, the length or the title. Every choice stays in the address
+- **Movie Pages**: Poster and still, facts, cast, critics beside viewers, and similar movies
+- **People**: What somebody directed and which parts they played
 - **JWT Authentication**: User registration and login secured with Spring Security and JSON Web Tokens
 - **Reviews & Ratings**: Write reviews and rate movies on a 1-10 scale
 - **Review Likes**: Like and unlike reviews written by other users
-- **Critic Reviews**: Critics and viewers have separate scores for every movie
-- **Personal Watchlist**: Add and remove movies from a private watchlist
+- **Personal Watchlist**: One click on any movie, with the time the whole list takes
 - **User Profiles**: Editable profile with avatar upload (PNG, JPEG or WebP up to 2 MB)
 - **Safe Sessions**: A new password ends the other sessions, a changed role counts at once, and requests are limited per address
-- **Dark / Light Theme**: Theme toggle persisted across sessions
+- **Dark / Light Theme**: Follows the device until one is chosen
 - **Admin Analytics**: Dashboard with ApexCharts-powered charts and platform statistics
 - **Admin User Management**: Change user roles and delete accounts
 
 ## Screenshots
 
-| Home — featured & top rated | Movie catalog |
+| First page | Catalogue |
 |---|---|
-| [<img src="docs/screenshots/home.webp" alt="MovieVault home page showing a featured film with scores and a top rated carousel"/>](docs/screenshots/home.webp) | [<img src="docs/screenshots/movies.webp" alt="Movie catalog with genre filters, sorting and paginated poster grid"/>](docs/screenshots/movies.webp) |
+| [<img src="docs/screenshots/home.webp" alt="First page: the headline Every movie gets two scores beside a large still from A Trip to the Moon with its two scores"/>](docs/screenshots/home.webp) | [<img src="docs/screenshots/movies.webp" alt="Catalogue with search, filters by genre, decade and length, and a grid of film posters with two scores each"/>](docs/screenshots/movies.webp) |
 
-| Admin dashboard — analytics | Sign in |
+| A movie | Watchlist, dark theme |
 |---|---|
-| [<img src="docs/screenshots/admin-dashboard.webp" alt="Admin dashboard with totals, genre distribution donut chart, reviews per month bar chart and most active reviewers"/>](docs/screenshots/admin-dashboard.webp) | [<img src="docs/screenshots/login.webp" alt="Login page with email and password fields"/>](docs/screenshots/login.webp) |
+| [<img src="docs/screenshots/movie.webp" alt="Page of Metropolis: poster and still side by side, facts, and the spread of the scores of critics and viewers"/>](docs/screenshots/movie.webp) | [<img src="docs/screenshots/watchlist.webp" alt="Watchlist in the dark theme with three movies, their lengths and scores"/>](docs/screenshots/watchlist.webp) |
 
-> Captured from the running Docker stack with the bundled seed data (52 movies, 8 users, 243 reviews).
+| Statistics | Phone |
+|---|---|
+| [<img src="docs/screenshots/admin-dashboard.webp" alt="Statistics with totals, scores given each month, movies by genre and the most active reviewers"/>](docs/screenshots/admin-dashboard.webp) | [<img src="docs/screenshots/phone.webp" alt="First page, catalogue and the page of a movie on a phone"/>](docs/screenshots/phone.webp) |
+
+> Taken from the public demo: 34 movies that are out of copyright, with made-up reviewers. Every picture is named in [CREDITS.md](CREDITS.md).
 
 ## Architecture
 
@@ -77,19 +82,18 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 
 ### Frontend
 
-- **React 18** with **TypeScript** — component-based SPA
+- **React 18** with **TypeScript**: component-based SPA
 - **Vite 5**: dev server and production bundler
-- **Tabler UI** (`@tabler/core`) and **React Bootstrap** — UI component layer
-- **ApexCharts** (`react-apexcharts`) — admin analytics charts
+- **Own stylesheet** (`src/styles`) with [Sofia Sans](https://github.com/lettersoup/Sofia-Sans), light and dark through CSS `light-dark()`
+- **ApexCharts** (`react-apexcharts`): admin analytics charts
 - **React Router 7**: client-side routing
 - **Axios**: HTTP client for the REST API
-- **Day.js**: date formatting
 
 ### Backend
 
 - **Java 21** with **Spring Boot 3.4**
-- **Spring Security** + **JJWT** — stateless JWT authentication
-- **Spring Data JPA** / **Hibernate** — persistence layer
+- **Spring Security** + **JJWT**: stateless JWT authentication
+- **Spring Data JPA** / **Hibernate**: persistence layer
 - **Spring Boot Actuator**: health and runtime endpoints
 - **Spring Boot Mail**: outgoing mail support
 - **Lombok**: boilerplate reduction
@@ -98,7 +102,7 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 ### Infrastructure
 
 - **MariaDB 11**: relational database with a Docker healthcheck
-- **Docker** & **Docker Compose** — multi-service orchestration
+- **Docker** & **Docker Compose**: multi-service orchestration
 - **Nginx**: static file serving and API reverse proxy
 - **Multi-stage Docker builds**: slim runtime images for both services
 
@@ -132,7 +136,7 @@ npm install
 
 ### 3. Run
 
-The recommended path is Docker Compose — it starts the database, backend and frontend together:
+The recommended path is Docker Compose: it starts the database, backend and frontend together:
 
 ```bash
 docker compose up --build -d
@@ -143,11 +147,11 @@ The app is then available at **http://localhost** (the backend API is exposed on
 Running locally without Docker:
 
 ```bash
-# Terminal 1 — Backend (http://localhost:8080)
+# Terminal 1: Backend (http://localhost:8080)
 cd backend
 ./mvnw spring-boot:run
 
-# Terminal 2 — Frontend (http://localhost:5173)
+# Terminal 2: Frontend (http://localhost:5173)
 cd frontend
 npm run dev
 ```
@@ -183,7 +187,7 @@ cd backend
 ./mvnw test
 ```
 
-They use a database in memory, so nothing has to run.
+They use a database in memory, so nothing has to run. `npm run lint` and `npm run build` in `frontend/` check the pages.
 
 ### Public Demo
 
@@ -195,8 +199,12 @@ They use a database in memory, so nothing has to run.
 |--------|----------|-------------|
 | POST | `/api/auth/login` | Login |
 | POST | `/api/auth/register` | Register |
-| GET | `/api/movies` | List movies (paginated, filterable) |
+| GET | `/api/movies` | List movies: `search`, `genre`, `decade`, `length` (`short`, `medium`, `long`), `sort`, `page`, `size` (at most 48) |
+| GET | `/api/movies/filters` | The genres, decades and lengths that hold a movie, with their numbers |
 | GET | `/api/movies/{id}` | Movie details |
+| GET | `/api/movies/{id}/scores` | How many critics and viewers gave each score |
+| GET | `/api/movies/{id}/similar` | Up to six similar movies |
+| GET | `/api/persons/{id}` | A person, their movies and their parts |
 | GET | `/api/movies/featured` | Featured movies |
 | GET | `/api/reviews/movie/{id}` | Reviews for a movie |
 | POST | `/api/reviews` | Create review |
@@ -224,14 +232,13 @@ MovieVault-Project-SpringBoot-React/
 │   └── pom.xml                       # Maven build definition
 ├── 📁 frontend/                      # React + TypeScript SPA
 │   └── src/
-│       ├── assets/                   # Images and static assets
 │       ├── components/               # Reusable UI components
 │       ├── contexts/                 # React context providers
 │       ├── hooks/                    # Custom React hooks
-│       ├── layouts/                  # Page layout shells
 │       ├── services/                 # API client layer
+│       ├── styles/                   # Base, shared parts, single pages
 │       ├── utils/                    # Helpers
-│       └── views/                    # Admin / Auth / Public / User pages
+│       └── views/                    # One file per page, administration in Admin/
 ├── 📁 deploy/                        # The public demo: image, compose file, release script
 ├── 📁 docs/diagrams/                 # Architecture diagrams (SVG)
 ├── 📁 .tools/docker/                 # Docker build assets

@@ -41,5 +41,6 @@ The profile `demo` (`backend/src/main/resources/application-demo.properties`, pa
 - One button makes a guest with three movies on the watchlist, at most 20 a day from one address. Registration, signing in with a password, the profile, the avatar and every change of the catalogue are refused by the server, whatever the pages show.
 - Only its author sees the review of a guest, and it does not change the scores.
 - There is no administrator. Guests may read the statistics, but not the list of accounts.
-- Posters and photos of people are left out, because they belong to the studios. The pages draw plain covers.
+- The posters of current movies belong to the studios, so the demo has a collection of its own: 34 movies out of copyright (`backend/src/main/resources/demo/films.json`) with pictures from Wikimedia Commons (`frontend/public/films/`), each named in [CREDITS.md](../CREDITS.md). Their reviewers and scores are made up, and the pages say so.
+- The first bookmark or review makes the guest account by itself.
 - Search engines are kept out until `DEMO_INDEX=true` in `deploy/.env`.
