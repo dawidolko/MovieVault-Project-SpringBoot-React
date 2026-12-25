@@ -5,10 +5,15 @@
 package com.movievault;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.movievault.service.InputRules;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
+import org.springframework.transaction.support.TransactionTemplate;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +23,11 @@ import static org.junit.jupiter.api.Assertions.*;
 @ActiveProfiles(profiles = {"demo", "test"}, inheritProfiles = false)
 @TestPropertySource(properties = "app.limits.guests-per-day=1000")
 class CatalogueTest extends ApiTest {
+
+    @Autowired
+    EntityManager database;
+    @Autowired
+    TransactionTemplate transactions;
 
     private JsonNode get(String path) throws Exception {
         Answer answer = call("GET", path, null, null);
@@ -40,8 +50,28 @@ class CatalogueTest extends ApiTest {
         assertEquals(List.of("Metropolis"), titles("search=metropolis"));
         assertTrue(titles("search=keaton").containsAll(List.of("The General", "Sherlock Jr.")));
         assertTrue(titles("search=Cary Grant").contains("Charade"));
-        assertEquals(List.of(), titles("search=%25"));
+        assertEquals(List.of(), titles("search=%"));
         assertEquals(List.of(), titles("search=nothing-like-this"));
+    }
+
+    @Test
+    void aSearchStaysSmallWhateverIsAsked() throws Exception {
+        assertEquals(List.of("a", "b", "c", "d", "e", "f"), InputRules.searchWords("A b  c a d e f g h"));
+        assertEquals(100, InputRules.searchWords("x".repeat(5000)).getFirst().length());
+        assertEquals(List.of(), InputRules.searchWords("   "));
+        assertEquals(List.of("Metropolis"), titles("search=metropolis" + " metropolis".repeat(200)));
+        assertEquals(List.of(), titles("search=_"));
+        assertEquals(34, get("/api/movies?size=100000").get("totalElements").asInt());
+        assertEquals(48, get("/api/movies?size=100000").get("size").asInt());
+        assertEquals(200, call("GET", "/api/movies?page=2147483647&sort=user.password,desc", null, null).status());
+    }
+
+    @Test
+    void aQueryThatTakesTooLongIsStopped() {
+        long start = System.nanoTime();
+        assertThrows(RuntimeException.class, () -> transactions.execute(status -> database
+                .createNativeQuery("select count(*) from system_range(1, 1000000) a, system_range(1, 1000000) b").getSingleResult()));
+        assertTrue(Duration.ofNanos(System.nanoTime() - start).toSeconds() < 15);
     }
 
     @Test

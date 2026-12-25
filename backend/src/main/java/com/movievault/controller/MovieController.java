@@ -62,7 +62,7 @@ public class MovieController {
         Sort.Direction direction = sortParts.length > 1 && sortParts[1].equals("asc") ? Sort.Direction.ASC : Sort.Direction.DESC;
         boolean widestGap = sortParts[0].equals("gap");
         Sort order = widestGap ? Sort.unsorted() : Sort.by(direction, field).and(Sort.by("id"));
-        Pageable pageable = PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 48), order);
+        Pageable pageable = PageRequest.of(Math.clamp(page, 0, 10_000), Math.clamp(size, 1, 48), order);
 
         var filter = new CatalogueService.Filter(search, genreId, genre, decade, length, widestGap);
         Page<MovieDTO> dtoPage = catalogue.find(filter, pageable).map(movieService::toDTO);

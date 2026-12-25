@@ -21,7 +21,8 @@ public class PersonService {
     }
 
     public List<Person> search(String name) {
-        return personRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
+        if (name.length() > InputRules.SEARCH_LENGTH) return List.of();
+        return personRepository.findTop50ByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
     }
 
     public Person create(Person person) {

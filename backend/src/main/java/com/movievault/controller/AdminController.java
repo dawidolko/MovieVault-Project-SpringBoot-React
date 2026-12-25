@@ -89,7 +89,7 @@ public class AdminController {
     public ResponseEntity<?> getUsers(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
-        Page<User> users = userRepository.findAll(PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 100), Sort.by("createdAt").descending()));
+        Page<User> users = userRepository.findAll(PageRequest.of(Math.clamp(page, 0, 10_000), Math.clamp(size, 1, 100), Sort.by("createdAt").descending()));
         return ResponseEntity.ok(users.map(userService::toDTO));
     }
 

@@ -70,15 +70,13 @@ public class CatalogueService {
         return (movie, query, build) -> {
             List<Predicate> rules = new ArrayList<>();
 
-            if (filter.search() != null && !filter.search().isBlank()) {
-                for (String word : filter.search().strip().toLowerCase(Locale.ROOT).split("\\s+")) {
-                    String pattern = "%" + word.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
-                    rules.add(build.or(
-                            build.like(build.lower(movie.get("title")), pattern, '\\'),
-                            build.like(build.lower(movie.get("originalTitle")), pattern, '\\'),
-                            movie.get("id").in(moviesOf(MovieDirector.class, pattern, query, build)),
-                            movie.get("id").in(moviesOf(MovieCast.class, pattern, query, build))));
-                }
+            for (String word : InputRules.searchWords(filter.search())) {
+                String pattern = "%" + word.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
+                rules.add(build.or(
+                        build.like(build.lower(movie.get("title")), pattern, '\\'),
+                        build.like(build.lower(movie.get("originalTitle")), pattern, '\\'),
+                        movie.get("id").in(moviesOf(MovieDirector.class, pattern, query, build)),
+                        movie.get("id").in(moviesOf(MovieCast.class, pattern, query, build))));
             }
 
             if (filter.genreId() != null) {

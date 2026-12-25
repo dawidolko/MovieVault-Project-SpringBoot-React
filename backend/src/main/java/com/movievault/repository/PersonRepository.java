@@ -8,6 +8,5 @@ import java.util.Optional;
 
 public interface PersonRepository extends JpaRepository<Person, Long> {
     Optional<Person> findFirstByFirstNameAndLastName(String firstName, String lastName);
-    List<Person> findByLastNameContainingIgnoreCase(String lastName);
-    List<Person> findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(String firstName, String lastName);
+    List<Person> findTop50ByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(String firstName, String lastName);
 }

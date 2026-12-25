@@ -487,7 +487,7 @@ public class MovieSeeder {
         String firstName = parts[0];
         String lastName = parts[1];
 
-        List<Person> found = personRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(firstName, lastName);
+        List<Person> found = personRepository.findTop50ByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(firstName, lastName);
         for (Person p : found) {
             if (p.getFirstName().equalsIgnoreCase(firstName) && p.getLastName().equalsIgnoreCase(lastName)) {
                 return p;

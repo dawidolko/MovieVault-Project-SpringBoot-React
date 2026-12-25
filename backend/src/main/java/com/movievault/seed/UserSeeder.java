@@ -65,7 +65,7 @@ public class UserSeeder {
         user.setEmail(email);
         user.setPassword(demo.isEnabled() ? User.NO_PASSWORD : passwordHasher.hashPassword(password));
         user.setRole(roleRepository.findByName(roleName).orElseThrow());
-        user.setCreatedAt(LocalDateTime.now().minusMonths(Math.max(1, 11 - userRepository.count())));
+        user.setCreatedAt(LocalDateTime.now().minusMonths(11 - userRepository.count() % 8));
         userRepository.save(user);
         System.out.println("Seeded user: " + email);
     }

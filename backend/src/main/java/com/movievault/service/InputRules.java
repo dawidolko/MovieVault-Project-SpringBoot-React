@@ -1,11 +1,18 @@
 package com.movievault.service;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /** The checks of what people type. The pages check too, but anybody can call the API without them. */
 public final class InputRules {
 
     private static final Pattern EMAIL = Pattern.compile("[^\\s@<>\"]+@[^\\s@<>\"]+\\.[^\\s@<>\"]+");
+
+    /** Every word of a search becomes a part of the query, so their number has to end somewhere. */
+    static final int SEARCH_LENGTH = 100;
+    static final int SEARCH_WORDS = 6;
 
     private InputRules() {
     }
@@ -20,6 +27,14 @@ public final class InputRules {
             throw new IllegalArgumentException(field + " can have at most " + longest + " characters");
         }
         return text;
+    }
+
+    /** The words to look for, in small letters: the first six different ones from the first 100 characters. */
+    public static List<String> searchWords(String text) {
+        if (text == null) return List.of();
+        String start = text.strip();
+        start = start.substring(0, Math.min(start.length(), SEARCH_LENGTH)).strip().toLowerCase(Locale.ROOT);
+        return start.isEmpty() ? List.of() : Arrays.stream(start.split("\\s+")).distinct().limit(SEARCH_WORDS).toList();
     }
 
     public static String email(Object value) {
