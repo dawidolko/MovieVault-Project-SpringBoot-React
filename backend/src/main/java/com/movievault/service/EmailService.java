@@ -13,6 +13,9 @@ public class EmailService {
     @Value("${mail.from}")
     private String fromEmail;
 
+    @Value("${app.url}")
+    private String appUrl;
+
     public EmailService(JavaMailSender mailSender) {
         this.mailSender = mailSender;
     }
@@ -23,7 +26,7 @@ public class EmailService {
         message.setTo(to);
         message.setSubject("MovieVault - Password Reset");
         message.setText("Click the link to reset your password:\n\n" +
-                "http://localhost/reset-password?token=" + token + "\n\n" +
+                appUrl + "/reset-password?token=" + token + "\n\n" +
                 "This link expires in 1 hour.\n\n" +
                 "If you didn't request this, please ignore this email.");
         mailSender.send(message);

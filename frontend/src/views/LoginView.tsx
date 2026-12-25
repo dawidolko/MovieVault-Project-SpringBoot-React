@@ -3,6 +3,7 @@ import { api } from "../services/api";
 import { useAuth } from "../contexts/auth";
 import { useNavigate, Link } from "react-router";
 import { useNotification } from "../contexts/notification";
+import { DEMO } from "../demo";
 
 const LoginView = () => {
   const [email, setEmail] = useState("");
@@ -16,19 +17,20 @@ const LoginView = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await api.post("/auth/login", { email, password });
+      const res = DEMO ? await api.post("/demo/login") : await api.post("/auth/login", { email, password });
       login({ email: res.data.user.email, token: res.data.token });
-      showNotification("success", "Successfully logged in!");
+      showNotification("success", DEMO ? "Welcome! You are a guest with an account of your own." : "Successfully logged in!");
       navigate("/", { replace: true });
-    } catch {
-      showNotification("error", "Invalid email or password.");
+    } catch (err: any) {
+      const reason = err.response?.status === 401 ? "Invalid email or password." : err.response?.data?.error;
+      showNotification("error", reason || "Signing in did not work. Try again in a moment.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="page page-center">
+    <main className="page page-center">
       <div className="container container-tight py-4">
         <div className="text-center mb-4">
           <Link to="/" className="navbar-brand navbar-brand-autodark">
@@ -40,30 +42,41 @@ const LoginView = () => {
         </div>
         <div className="card card-md">
           <div className="card-body">
-            <h2 className="h2 text-center mb-4">Login to your account</h2>
+            <h2 className="h2 text-center mb-4">{DEMO ? "Look around as a guest" : "Login to your account"}</h2>
             <form onSubmit={handleSubmit}>
-              <div className="mb-3">
-                <label className="form-label">Email address</label>
-                <input
-                  type="email"
-                  className="form-control"
-                  placeholder="your@email.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
-              <div className="mb-3">
-                <label className="form-label">Password</label>
-                <input
-                  type="password"
-                  className="form-control"
-                  placeholder="Your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
-              </div>
+              {DEMO ? (
+                <p className="text-secondary mb-0">
+                  No password is needed. You get an account of your own with three movies on the watchlist, and it is
+                  deleted tonight.
+                </p>
+              ) : (
+                <>
+                  <div className="mb-3">
+                    <label className="form-label" htmlFor="email">Email address</label>
+                    <input
+                      id="email"
+                      type="email"
+                      className="form-control"
+                      placeholder="your@email.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="mb-3">
+                    <label className="form-label" htmlFor="password">Password</label>
+                    <input
+                      id="password"
+                      type="password"
+                      className="form-control"
+                      placeholder="Your password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                    />
+                  </div>
+                </>
+              )}
               <div className="form-footer">
                 <button type="submit" className="btn btn-primary w-100" disabled={loading}>
                   {loading ? (
@@ -71,20 +84,23 @@ const LoginView = () => {
                   ) : (
                     <i className="ti ti-login me-2" />
                   )}
-                  Sign in
+                  {DEMO ? "Enter the demo" : "Sign in"}
                 </button>
               </div>
             </form>
           </div>
         </div>
         <div className="text-center text-secondary mt-3">
-          Don't have an account? <Link to="/register">Sign up</Link>
-        </div>
-        <div className="text-center text-secondary mt-2 small">
-          <strong>Demo accounts:</strong> admin@movievault.com / admin123 | jan@movievault.com / user123
+          {DEMO ? (
+            <Link to="/movies">Browse without an account</Link>
+          ) : (
+            <>
+              Don't have an account? <Link to="/register">Sign up</Link>
+            </>
+          )}
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

@@ -1,0 +1,16 @@
+*
+!backend/pom.xml
+!backend/src/main
+!frontend
+!deploy
+**/.env*
+**/.DS_Store
+backend/src/main/resources/static
+frontend/node_modules
+frontend/dist
+frontend/assets
+frontend/**/*.md
+frontend/public/electron-vite*.svg
+frontend/public/tabler.min.css
+frontend/public/vite.svg
+deploy/*.md

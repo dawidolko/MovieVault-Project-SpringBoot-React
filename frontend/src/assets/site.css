@@ -1,0 +1,89 @@
+/* What the pages add to Tabler: the skip link, the notice of the demo and colours with enough contrast */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1100;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: #fff;
+  color: #182433;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.demo-notice {
+  margin: 0;
+  padding: 8px 16px;
+  background: #ffe39a;
+  color: #1f1a08;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+[data-bs-theme="light"] .badge.bg-blue-lt {
+  color: #0a4f96 !important;
+}
+
+[data-bs-theme="light"] .bg-primary-lt .text-secondary {
+  color: #4b5563 !important;
+}
+
+[data-bs-theme="light"] .bg-primary-lt strong,
+[data-bs-theme="light"] .bg-primary-lt h1 {
+  color: #182433;
+}
+
+[data-bs-theme="light"] .badge.bg-red-lt {
+  color: #a3222b !important;
+}
+
+[data-bs-theme="light"] .btn-outline-warning {
+  --tblr-btn-color: #8a5300;
+  --tblr-btn-border-color: #b87400;
+}
+
+[data-bs-theme="dark"] .badge.bg-blue-lt,
+[data-bs-theme="dark"] .bg-primary-lt h1,
+[data-bs-theme="dark"] .bg-primary-lt strong {
+  color: #9ccbfb !important;
+}
+
+[data-bs-theme="dark"] .bg-primary-lt .text-secondary,
+[data-bs-theme="dark"] .footer,
+[data-bs-theme="dark"] .footer .link-secondary {
+  color: #aab6c8 !important;
+}
+
+[data-bs-theme="dark"] .badge.bg-red-lt {
+  color: #ff9d9d !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary,
+[data-bs-theme="dark"] .btn-ghost-primary {
+  --tblr-btn-color: #7fbcf8;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+  --tblr-btn-border-color: #4a8fd4;
+}
+
+.btn-warning {
+  --tblr-btn-color: #1f1a08;
+  --tblr-btn-hover-color: #1f1a08;
+  --tblr-btn-active-color: #1f1a08;
+}
+
+.navbar .btn-sm {
+  min-height: 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-enter,
+  .notification-exit {
+    animation-duration: 1ms;
+  }
+}

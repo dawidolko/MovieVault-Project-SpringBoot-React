@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
 import { Link } from "react-router";
+import Poster from "../components/Poster";
 import { useNotification } from "../contexts/notification";
 
 interface WatchlistItem {
@@ -50,10 +51,10 @@ const WatchlistView = () => {
   return (
     <div className="container-xl py-4">
       <div className="page-header mb-4">
-        <h2 className="page-title">
+        <h1 className="page-title">
           <i className="ti ti-bookmark me-2" />
           My Watchlist
-        </h2>
+        </h1>
       </div>
 
       {items.length === 0 ? (
@@ -70,23 +71,15 @@ const WatchlistView = () => {
       ) : (
         <div className="row g-3">
           {items.map((item) => (
-            <div key={item.id} className="col-sm-6 col-md-4 col-lg-3 col-xl-2">
+            <div key={item.id} className="col-6 col-md-4 col-lg-3 col-xl-2">
               <div className="card card-sm h-100">
-                <Link to={`/movies/${item.movieId}`} className="d-block">
-                  <div
-                    className="card-img-top"
-                    style={{
-                      backgroundImage: `url(${item.posterUrl || "https://via.placeholder.com/300x450?text=No+Poster"})`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                      height: 320,
-                    }}
-                  />
+                <Link to={`/movies/${item.movieId}`} className="d-block text-decoration-none" tabIndex={-1} aria-hidden="true">
+                  <Poster title={item.movieTitle} posterUrl={item.posterUrl} className="card-img-top" />
                 </Link>
                 <div className="card-body d-flex flex-column">
-                  <h3 className="card-title mb-1" style={{ fontSize: "0.9rem" }}>
+                  <h2 className="card-title mb-1" style={{ fontSize: "0.9rem" }}>
                     <Link to={`/movies/${item.movieId}`} className="text-reset">{item.movieTitle}</Link>
-                  </h3>
+                  </h2>
                   <div className="d-flex align-items-center gap-1 mb-2">
                     <i className="ti ti-star-filled text-warning" />
                     <strong>{item.averageUserRating > 0 ? item.averageUserRating.toFixed(1) : "N/A"}</strong>
@@ -94,7 +87,7 @@ const WatchlistView = () => {
                   <div className="text-secondary small mb-2">
                     Added: {new Date(item.addedAt).toLocaleDateString()}
                   </div>
-                  <button className="btn btn-outline-danger btn-sm mt-auto" onClick={() => removeItem(item.movieId)}>
+                  <button className="btn btn-outline-danger btn-sm mt-auto" aria-label={`Remove ${item.movieTitle}`} onClick={() => removeItem(item.movieId)}>
                     <i className="ti ti-trash me-1" /> Remove
                   </button>
                 </div>

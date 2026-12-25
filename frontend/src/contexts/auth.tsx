@@ -86,7 +86,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     if (token && !isTokenExpired(token)) {
       const payload = JSON.parse(atob(token.split(".")[1]));
-      const email = payload.email;
+      const email = payload.sub;
       dispatch({ type: "LOGIN", payload: { email, token } });
     } else {
       logout();

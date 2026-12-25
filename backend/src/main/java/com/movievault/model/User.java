@@ -13,6 +13,9 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class User {
 
+    /** Not a BCrypt hash, so no password fits it. For accounts nobody signs in to with a password. */
+    public static final String NO_PASSWORD = "!";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -45,9 +48,24 @@ public class User {
     private String resetToken;
     private LocalDateTime resetTokenExpiry;
 
+    /**
+     * Written into every token. A new password raises it, which ends all other sessions. Old rows have no value yet,
+     * because Hibernate adds the column to an existing table.
+     */
+    @Column(columnDefinition = "INT DEFAULT 0")
+    private Integer tokenVersion = 0;
+
+    public Integer getTokenVersion() {
+        return tokenVersion == null ? 0 : tokenVersion;
+    }
+
+    public void endSessions() {
+        tokenVersion = getTokenVersion() + 1;
+    }
+
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
+        if (createdAt == null) createdAt = LocalDateTime.now();
     }
 
     @Transient

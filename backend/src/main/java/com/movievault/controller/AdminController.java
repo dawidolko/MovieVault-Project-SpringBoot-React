@@ -7,11 +7,13 @@ import com.movievault.repository.RoleRepository;
 import com.movievault.repository.UserRepository;
 import com.movievault.service.AnalyticsService;
 import com.movievault.service.MovieService;
+import com.movievault.service.RemovalService;
 import com.movievault.service.UserService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -28,15 +30,17 @@ public class AdminController {
     private final UserRepository userRepository;
     private final UserService userService;
     private final RoleRepository roleRepository;
+    private final RemovalService removals;
 
     public AdminController(AnalyticsService analyticsService, MovieService movieService,
                            UserRepository userRepository, UserService userService,
-                           RoleRepository roleRepository) {
+                           RoleRepository roleRepository, RemovalService removals) {
         this.analyticsService = analyticsService;
         this.movieService = movieService;
         this.userRepository = userRepository;
         this.userService = userService;
         this.roleRepository = roleRepository;
+        this.removals = removals;
     }
 
     @GetMapping("/analytics/overview")
@@ -85,7 +89,7 @@ public class AdminController {
     public ResponseEntity<?> getUsers(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
-        Page<User> users = userRepository.findAll(PageRequest.of(page, size, Sort.by("createdAt").descending()));
+        Page<User> users = userRepository.findAll(PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 100), Sort.by("createdAt").descending()));
         return ResponseEntity.ok(users.map(userService::toDTO));
     }
 
@@ -96,7 +100,7 @@ public class AdminController {
 
         String roleName = body.get("roleName");
         try {
-            RoleName rn = RoleName.valueOf(roleName);
+            RoleName rn = RoleName.valueOf(String.valueOf(roleName));
             roleRepository.findByName(rn).ifPresent(role -> {
                 user.setRole(role);
                 userRepository.save(user);
@@ -109,7 +113,13 @@ public class AdminController {
 
     @DeleteMapping("/users/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
-        userRepository.deleteById(id);
+        String own = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findById(id).orElse(null);
+        if (user == null) return ResponseEntity.notFound().build();
+        if (user.getEmail().equals(own)) {
+            return ResponseEntity.badRequest().body(Map.of("error", "You cannot delete the account you are using"));
+        }
+        removals.user(id);
         return ResponseEntity.ok(Map.of("message", "User deleted"));
     }
 }

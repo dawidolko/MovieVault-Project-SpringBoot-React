@@ -1,26 +1,29 @@
 package com.movievault.controller;
 
 import com.movievault.config.JwtConfig;
+import com.movievault.dto.UserDTO;
 import com.movievault.model.User;
 import com.movievault.repository.UserRepository;
 import com.movievault.security.PasswordHasher;
+import com.movievault.service.InputRules;
 import com.movievault.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Map;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
+
+    private static final Path AVATARS = Path.of("uploads", "avatars");
+    private static final int LARGEST_AVATAR = 2 * 1024 * 1024;
 
     private final UserRepository userRepository;
     private final UserService userService;
@@ -43,10 +46,15 @@ public class UserController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    /** The public card of a reviewer, without the email address, which belongs to nobody but its owner. */
     @GetMapping("/{id}")
     public ResponseEntity<?> getUserById(@PathVariable Long id) {
         return userRepository.findById(id)
-                .map(user -> ResponseEntity.ok(userService.toDTO(user)))
+                .map(user -> {
+                    UserDTO card = userService.toDTO(user);
+                    card.setEmail(null);
+                    return ResponseEntity.ok(card);
+                })
                 .orElse(ResponseEntity.notFound().build());
     }
 
@@ -63,55 +71,61 @@ public class UserController {
 
     @PutMapping("/{id}/password")
     public ResponseEntity<?> changePassword(@PathVariable Long id, @RequestBody Map<String, String> body) {
-        User user = userRepository.findById(id).orElse(null);
-        if (user == null) return ResponseEntity.notFound().build();
+        User user = ownAccount(id);
+        if (user == null) return notYours();
 
         if (!passwordHasher.matchPassword(body.get("currentPassword"), user.getPassword())) {
             return ResponseEntity.badRequest().body(Map.of("error", "Current password is incorrect"));
         }
+        String problem = passwordHasher.problemWith(body.get("newPassword"));
+        if (problem != null) return ResponseEntity.badRequest().body(Map.of("error", problem));
 
         user.setPassword(passwordHasher.hashPassword(body.get("newPassword")));
+        user.endSessions();
         userRepository.save(user);
-        return ResponseEntity.ok(Map.of("message", "Password changed"));
+
+        return ResponseEntity.ok(Map.of("message", "Password changed", "token", jwtConfig.generateToken(user)));
     }
 
     @PutMapping("/{id}/email")
     public ResponseEntity<?> changeEmail(@PathVariable Long id, @RequestBody Map<String, String> body) {
-        User user = userRepository.findById(id).orElse(null);
-        if (user == null) return ResponseEntity.notFound().build();
+        User user = ownAccount(id);
+        if (user == null) return notYours();
 
         if (!passwordHasher.matchPassword(body.get("password"), user.getPassword())) {
             return ResponseEntity.badRequest().body(Map.of("error", "Password is incorrect"));
         }
 
-        String newEmail = body.get("newEmail");
+        String newEmail = InputRules.email(body.get("newEmail"));
         if (userRepository.existsByEmailIgnoreCase(newEmail)) {
             return ResponseEntity.badRequest().body(Map.of("error", "Email already in use"));
         }
 
-        user.setEmail(newEmail.toLowerCase());
+        user.setEmail(newEmail);
         userRepository.save(user);
 
-        String newToken = jwtConfig.generateToken(user.getEmail(), user.getRole().getName().name());
-        return ResponseEntity.ok(Map.of("token", newToken, "user", userService.toDTO(user)));
+        return ResponseEntity.ok(Map.of("token", jwtConfig.generateToken(user), "user", userService.toDTO(user)));
     }
 
+    /**
+     * The file is stored under a name of our own, with an ending that follows from its first bytes: the name and the
+     * type a browser sends can be anything, and a page saved as a picture would run on our address.
+     */
     @PostMapping("/{id}/avatar")
     public ResponseEntity<?> uploadAvatar(@PathVariable Long id, @RequestParam("avatar") MultipartFile file) throws IOException {
-        User user = userRepository.findById(id).orElse(null);
-        if (user == null) return ResponseEntity.notFound().build();
+        User user = ownAccount(id);
+        if (user == null) return notYours();
 
-        String uploadsDir = "uploads/avatars/";
-        Files.createDirectories(Paths.get(uploadsDir));
-
-        if (user.getAvatarFilename() != null) {
-            Files.deleteIfExists(Paths.get(uploadsDir + user.getAvatarFilename()));
+        byte[] picture = file.getBytes();
+        String ending = pictureEnding(picture);
+        if (ending == null || picture.length > LARGEST_AVATAR) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Choose a PNG, JPEG or WebP picture of at most 2 MB"));
         }
 
-        String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
-        Path filePath = Paths.get(uploadsDir + filename);
-        Files.write(filePath, file.getBytes());
-
+        Files.createDirectories(AVATARS);
+        String filename = UUID.randomUUID() + ending;
+        Files.write(AVATARS.resolve(filename), picture);
+        removeAvatarFile(user);
         user.setAvatarFilename(filename);
         userRepository.save(user);
 
@@ -120,14 +134,43 @@ public class UserController {
 
     @DeleteMapping("/{id}/avatar")
     public ResponseEntity<?> deleteAvatar(@PathVariable Long id) throws IOException {
-        User user = userRepository.findById(id).orElse(null);
-        if (user == null) return ResponseEntity.notFound().build();
+        User user = ownAccount(id);
+        if (user == null) return notYours();
 
-        if (user.getAvatarFilename() != null) {
-            Files.deleteIfExists(Paths.get("uploads/avatars/" + user.getAvatarFilename()));
-            user.setAvatarFilename(null);
-            userRepository.save(user);
-        }
+        removeAvatarFile(user);
+        user.setAvatarFilename(null);
+        userRepository.save(user);
+
         return ResponseEntity.ok(Map.of("message", "Avatar deleted"));
+    }
+
+    private User ownAccount(Long id) {
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        return userRepository.findByEmail(email).filter(user -> user.getId().equals(id)).orElse(null);
+    }
+
+    private ResponseEntity<?> notYours() {
+        return ResponseEntity.status(403).body(Map.of("error", "This is not your account"));
+    }
+
+    private void removeAvatarFile(User user) throws IOException {
+        if (user.getAvatarFilename() != null) {
+            Files.deleteIfExists(AVATARS.resolve(Path.of(user.getAvatarFilename()).getFileName()));
+        }
+    }
+
+    private static String pictureEnding(byte[] file) {
+        if (startsWith(file, 0, 0x89, 'P', 'N', 'G')) return ".png";
+        if (startsWith(file, 0, 0xFF, 0xD8, 0xFF)) return ".jpg";
+        if (startsWith(file, 0, 'R', 'I', 'F', 'F') && startsWith(file, 8, 'W', 'E', 'B', 'P')) return ".webp";
+        return null;
+    }
+
+    private static boolean startsWith(byte[] file, int from, int... bytes) {
+        if (file.length < from + bytes.length) return false;
+        for (int i = 0; i < bytes.length; i++) {
+            if ((file[from + i] & 0xFF) != bytes[i]) return false;
+        }
+        return true;
     }
 }

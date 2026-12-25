@@ -1,7 +1,9 @@
 package com.movievault.security;
 
 import com.movievault.config.JwtConfig;
+import com.movievault.repository.UserRepository;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,44 +19,41 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * Turns a token into the signed-in user. The account and its role are read from the database at every request: a token
+ * lives for a day, and a role that was taken away, a deleted account or a changed password must count at once.
+ */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtConfig jwtConfig;
+    private final UserRepository userRepository;
 
-    public JwtAuthenticationFilter(JwtConfig jwtConfig) {
+    public JwtAuthenticationFilter(JwtConfig jwtConfig, UserRepository userRepository) {
         this.jwtConfig = jwtConfig;
+        this.userRepository = userRepository;
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request,
-                                    HttpServletResponse response,
-                                    FilterChain filterChain)
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
 
         String token = extractTokenFromRequest(request);
 
-        if (token != null) {
+        if (token != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             try {
                 Claims claims = jwtConfig.validateToken(token);
-                String email = claims.getSubject();
-                String role = claims.get("role", String.class);
-
-                if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                    String authority = "ROLE_" + (role != null ? role : "USER");
-
-                    UsernamePasswordAuthenticationToken authentication =
-                            new UsernamePasswordAuthenticationToken(
-                                    email,
-                                    null,
-                                    List.of(new SimpleGrantedAuthority(authority))
-                            );
-
-                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                    SecurityContextHolder.getContext().setAuthentication(authentication);
-                }
-            } catch (Exception ex) {
-                System.out.println("JWT validation error: " + ex.getMessage());
+                Integer version = claims.get(JwtConfig.VERSION, Integer.class);
+                userRepository.findByEmail(claims.getSubject())
+                        .filter(user -> user.getTokenVersion().equals(version))
+                        .ifPresent(user -> {
+                            var authority = new SimpleGrantedAuthority("ROLE_" + user.getRole().getName().name());
+                            var authentication = new UsernamePasswordAuthenticationToken(user.getEmail(), null, List.of(authority));
+                            authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                            SecurityContextHolder.getContext().setAuthentication(authentication);
+                        });
+            } catch (JwtException | IllegalArgumentException ex) {
+                logger.debug("Refused a token: " + ex.getMessage());
             }
         }
 

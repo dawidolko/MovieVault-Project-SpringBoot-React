@@ -67,10 +67,6 @@ public class MovieService {
         return movieRepository.save(movie);
     }
 
-    public void delete(Long id) {
-        movieRepository.deleteById(id);
-    }
-
     public void recalculateRatings(Long movieId) {
         Movie movie = findById(movieId);
         Double avgUser = reviewRepository.getAverageUserRatingByMovieId(movieId);

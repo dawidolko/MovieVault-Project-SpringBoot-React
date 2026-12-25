@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { api } from "../../services/api";
 import { Link } from "react-router";
 import ReactApexChart from "react-apexcharts";
+import { DEMO } from "../../demo";
+import { genreLabel } from "../../utils/genreUtils";
 
 const AdminDashboard = () => {
   const [overview, setOverview] = useState<any>({});
@@ -23,8 +25,8 @@ const AdminDashboard = () => {
       <div className="page-header d-print-none">
         <div className="container-xl">
           <div className="d-flex justify-content-between">
-            <h2 className="page-title">Admin Dashboard</h2>
-            <Link to="/admin/users" className="btn btn-primary">Manage Users</Link>
+            <h1 className="page-title">Admin Dashboard</h1>
+            {!DEMO && <Link to="/admin/users" className="btn btn-primary">Manage Users</Link>}
           </div>
         </div>
       </div>
@@ -63,11 +65,11 @@ const AdminDashboard = () => {
           <div className="row row-deck row-cards mb-4">
             <div className="col-lg-6">
               <div className="card">
-                <div className="card-header"><h3 className="card-title">Genre Distribution</h3></div>
+                <div className="card-header"><h2 className="card-title">Genre Distribution</h2></div>
                 <div className="card-body">
                   {Object.keys(genreDist).length > 0 && (
                     <ReactApexChart type="donut" height={300}
-                      options={{ labels: Object.keys(genreDist), legend: { position: "bottom" } }}
+                      options={{ labels: Object.keys(genreDist).map(genreLabel), legend: { position: "bottom" } }}
                       series={Object.values(genreDist) as number[]} />
                   )}
                 </div>
@@ -75,7 +77,7 @@ const AdminDashboard = () => {
             </div>
             <div className="col-lg-6">
               <div className="card">
-                <div className="card-header"><h3 className="card-title">Reviews per Month</h3></div>
+                <div className="card-header"><h2 className="card-title">Reviews per Month</h2></div>
                 <div className="card-body">
                   {Object.keys(reviewsMonth).length > 0 && (
                     <ReactApexChart type="bar" height={300}
@@ -90,7 +92,7 @@ const AdminDashboard = () => {
           <div className="row row-deck row-cards">
             <div className="col-lg-4">
               <div className="card">
-                <div className="card-header"><h3 className="card-title">Critic vs User Ratings</h3></div>
+                <div className="card-header"><h2 className="card-title">Critic vs User Ratings</h2></div>
                 <div className="card-body">
                   <div className="d-flex justify-content-around text-center">
                     <div><div className="h1 text-red">{criticVsUser.critic?.toFixed(1) || "-"}</div><div className="text-secondary">Critic Avg</div></div>
@@ -101,7 +103,7 @@ const AdminDashboard = () => {
             </div>
             <div className="col-lg-8">
               <div className="card">
-                <div className="card-header"><h3 className="card-title">Most Active Reviewers</h3></div>
+                <div className="card-header"><h2 className="card-title">Most Active Reviewers</h2></div>
                 <div className="table-responsive">
                   <table className="table table-vcenter card-table">
                     <thead><tr><th>User</th><th>Reviews</th></tr></thead>

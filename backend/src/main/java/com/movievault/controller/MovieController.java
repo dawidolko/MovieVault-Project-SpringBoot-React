@@ -4,6 +4,7 @@ import com.movievault.dto.MovieDTO;
 import com.movievault.model.*;
 import com.movievault.repository.*;
 import com.movievault.service.MovieService;
+import com.movievault.service.RemovalService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -18,22 +19,28 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/movies")
 public class MovieController {
 
+    /** Any other name of a field in the address would be a way to order the catalogue by columns we do not show. */
+    private static final Set<String> SORTS = Set.of("createdAt", "title", "releaseDate", "averageUserRating", "averageCriticRating");
+
     private final MovieService movieService;
     private final MovieRepository movieRepository;
     private final GenreRepository genreRepository;
     private final PersonRepository personRepository;
     private final MovieCastRepository movieCastRepository;
     private final MovieDirectorRepository movieDirectorRepository;
+    private final RemovalService removals;
 
     public MovieController(MovieService movieService, MovieRepository movieRepository,
                            GenreRepository genreRepository, PersonRepository personRepository,
-                           MovieCastRepository movieCastRepository, MovieDirectorRepository movieDirectorRepository) {
+                           MovieCastRepository movieCastRepository, MovieDirectorRepository movieDirectorRepository,
+                           RemovalService removals) {
         this.movieService = movieService;
         this.movieRepository = movieRepository;
         this.genreRepository = genreRepository;
         this.personRepository = personRepository;
         this.movieCastRepository = movieCastRepository;
         this.movieDirectorRepository = movieDirectorRepository;
+        this.removals = removals;
     }
 
     @GetMapping
@@ -44,10 +51,10 @@ public class MovieController {
             @RequestParam(defaultValue = "12") int size,
             @RequestParam(defaultValue = "createdAt,desc") String sort) {
 
-        String[] sortParts = sort.split(",");
-        Sort sortObj = Sort.by(sortParts.length > 1 && sortParts[1].equals("asc") ?
-                Sort.Direction.ASC : Sort.Direction.DESC, sortParts[0]);
-        Pageable pageable = PageRequest.of(page, size, sortObj);
+        String[] sortParts = sort.split(",", -1);
+        String field = SORTS.contains(sortParts[0]) ? sortParts[0] : "createdAt";
+        Sort.Direction direction = sortParts.length > 1 && sortParts[1].equals("asc") ? Sort.Direction.ASC : Sort.Direction.DESC;
+        Pageable pageable = PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 48), Sort.by(direction, field).and(Sort.by("id")));
 
         Page<Movie> movies = movieService.findAll(search, genreId, pageable);
         Page<MovieDTO> dtoPage = movies.map(movieService::toDTO);
@@ -112,7 +119,8 @@ public class MovieController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteMovie(@PathVariable Long id) {
-        movieRepository.deleteById(id);
+        if (!movieRepository.existsById(id)) return ResponseEntity.notFound().build();
+        removals.movie(id);
         return ResponseEntity.ok(Map.of("message", "Movie deleted"));
     }
 

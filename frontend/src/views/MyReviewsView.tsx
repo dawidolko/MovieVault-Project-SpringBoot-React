@@ -23,7 +23,7 @@ const MyReviewsView = () => {
   const { showNotification } = useNotification();
 
   const fetchReviews = () => {
-    if (userId === null || userId === undefined) return;
+    if (!userId) return;
     setLoading(true);
     api
       .get(`/reviews/user/${userId}`)
@@ -32,7 +32,7 @@ const MyReviewsView = () => {
   };
 
   useEffect(() => {
-    if (userId !== null && userId !== undefined) {
+    if (userId) {
       fetchReviews();
     }
   }, [userId]);
@@ -58,10 +58,10 @@ const MyReviewsView = () => {
   return (
     <div className="container-xl py-4">
       <div className="page-header mb-4">
-        <h2 className="page-title">
+        <h1 className="page-title">
           <i className="ti ti-star me-2" />
           My Reviews ({reviews.length})
-        </h2>
+        </h1>
       </div>
 
       {reviews.length === 0 ? (
@@ -97,7 +97,7 @@ const MyReviewsView = () => {
                       {new Date(review.createdAt).toLocaleDateString()}
                       <span className="ms-2"><i className="ti ti-heart me-1" />{review.likesCount}</span>
                     </span>
-                    <button className="btn btn-ghost-danger btn-sm" onClick={() => deleteReview(review.id)}>
+                    <button className="btn btn-ghost-danger btn-sm" aria-label={`Delete the review of ${review.movieTitle}`} onClick={() => deleteReview(review.id)}>
                       <i className="ti ti-trash me-1" /> Delete
                     </button>
                   </div>

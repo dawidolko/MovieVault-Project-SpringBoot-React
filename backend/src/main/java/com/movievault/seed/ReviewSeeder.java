@@ -6,11 +6,15 @@ import com.movievault.repository.ReviewRepository;
 import com.movievault.repository.UserRepository;
 import org.springframework.stereotype.Component;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Random;
 
 @Component
 public class ReviewSeeder {
+
+    private final Random rng = new Random(42);
 
     private final ReviewRepository reviewRepository;
     private final UserRepository userRepository;
@@ -28,8 +32,8 @@ public class ReviewSeeder {
             return;
         }
 
-        User critic1 = userRepository.findByEmail("roger@movievault.com").orElse(null);
-        User critic2 = userRepository.findByEmail("mark@movievault.com").orElse(null);
+        User critic1 = userRepository.findByEmail("clara@movievault.com").orElse(null);
+        User critic2 = userRepository.findByEmail("oliver@movievault.com").orElse(null);
         User user1 = userRepository.findByEmail("jan@movievault.com").orElse(null);
         User user2 = userRepository.findByEmail("anna@movievault.com").orElse(null);
         User user3 = userRepository.findByEmail("piotr@movievault.com").orElse(null);
@@ -39,7 +43,6 @@ public class ReviewSeeder {
         if (critic1 == null || user1 == null) return;
 
         List<Movie> movies = movieRepository.findAll();
-        Random rng = new Random(42);
 
         String[][] criticTitlesContent = {
             {"A masterpiece of cinema", "This film transcends its genre and delivers a profound experience."},
@@ -126,6 +129,7 @@ public class ReviewSeeder {
         review.setContent(content);
         review.setIsCriticReview(isCritic);
         review.setLikesCount(0);
+        review.setCreatedAt(user.getCreatedAt().plusSeconds((long) (rng.nextDouble() * Duration.between(user.getCreatedAt(), LocalDateTime.now()).toSeconds())));
         reviewRepository.save(review);
     }
 }

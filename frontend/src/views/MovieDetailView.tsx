@@ -3,6 +3,9 @@ import { useParams, Link } from "react-router";
 import { api } from "../services/api";
 import { useAuth } from "../contexts/auth";
 import { useNotification } from "../contexts/notification";
+import Poster from "../components/Poster";
+import { DEMO } from "../demo";
+import { genreLabel } from "../utils/genreUtils";
 
 interface CastMember {
   personId: number;
@@ -66,8 +69,8 @@ const MovieDetailView = () => {
   const { state } = useAuth();
   const { showNotification } = useNotification();
 
-  const fetchData = () => {
-    setLoading(true);
+  const fetchData = (quietly = false) => {
+    if (!quietly) setLoading(true);
     Promise.all([
       api.get(`/movies/${id}`),
       api.get(`/reviews/movie/${id}`),
@@ -77,6 +80,9 @@ const MovieDetailView = () => {
         setMovie(movieRes.data);
         setReviews(reviewsRes.data);
         setInWatchlist(watchlistRes.data.inWatchlist);
+      })
+      .catch(() => {
+        if (!quietly) setMovie(null);
       })
       .finally(() => setLoading(false));
   };
@@ -116,7 +122,7 @@ const MovieDetailView = () => {
       await api.post("/reviews", { movieId: Number(id), ...reviewForm });
       showNotification("success", "Review submitted!");
       setReviewForm({ rating: 8, title: "", content: "" });
-      fetchData();
+      fetchData(true);
     } catch (err: any) {
       showNotification("error", err.response?.data?.error || "Failed to submit review.");
     } finally {
@@ -125,10 +131,13 @@ const MovieDetailView = () => {
   };
 
   const toggleLike = async (reviewId: number) => {
-    if (!state.loggedIn) return;
+    if (!state.loggedIn) {
+      showNotification("warning", "Please login to like a review.");
+      return;
+    }
     try {
       await api.post(`/reviews/${reviewId}/like`);
-      fetchData();
+      fetchData(true);
     } catch {}
   };
 
@@ -144,7 +153,7 @@ const MovieDetailView = () => {
     return (
       <div className="container-xl py-4">
         <div className="empty">
-          <p className="empty-title">Movie not found</p>
+          <h1 className="empty-title">Movie not found</h1>
           <Link to="/movies" className="btn btn-primary">Back to Movies</Link>
         </div>
       </div>
@@ -157,20 +166,16 @@ const MovieDetailView = () => {
       <div className="card mb-4">
         <div className="row g-0">
           <div className="col-md-3">
-            <div
-              className="h-100"
-              style={{
-                backgroundImage: `url(${movie.posterUrl || "https://via.placeholder.com/300x450?text=No+Poster"})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                minHeight: 400,
-                borderRadius: "var(--tblr-card-border-radius) 0 0 var(--tblr-card-border-radius)",
-              }}
+            <Poster
+              title={movie.title}
+              posterUrl={movie.posterUrl}
+              year={movie.releaseDate ? new Date(movie.releaseDate).getFullYear() : ""}
+              className="poster-fill"
             />
           </div>
           <div className="col-md-9">
             <div className="card-body p-4">
-              <div className="d-flex justify-content-between align-items-start mb-2">
+              <div className="d-flex flex-wrap gap-2 justify-content-between align-items-start mb-2">
                 <div>
                   <h1 className="mb-1">{movie.title}</h1>
                   {movie.originalTitle && movie.originalTitle !== movie.title && (
@@ -188,7 +193,7 @@ const MovieDetailView = () => {
 
               <div className="d-flex flex-wrap gap-2 mb-3">
                 {movie.genres?.map((g) => (
-                  <span key={g} className="badge bg-blue-lt">{g}</span>
+                  <span key={g} className="badge bg-blue-lt">{genreLabel(g)}</span>
                 ))}
               </div>
 
@@ -256,7 +261,7 @@ const MovieDetailView = () => {
       {movie.cast && movie.cast.length > 0 && (
         <div className="card mb-4">
           <div className="card-header">
-            <h3 className="card-title"><i className="ti ti-users me-2" />Cast</h3>
+            <h2 className="card-title"><i className="ti ti-users me-2" />Cast</h2>
           </div>
           <div className="card-body">
             <div className="row g-3">
@@ -282,30 +287,31 @@ const MovieDetailView = () => {
       {/* Reviews */}
       <div className="card mb-4">
         <div className="card-header">
-          <h3 className="card-title"><i className="ti ti-message-circle me-2" />Reviews ({reviews.length})</h3>
+          <h2 className="card-title"><i className="ti ti-message-circle me-2" />Reviews ({reviews.length})</h2>
         </div>
         <div className="card-body">
           {/* Add review form */}
           {state.loggedIn && (
             <form onSubmit={submitReview} className="mb-4 p-3 rounded border">
-              <h4 className="mb-3">Write a Review</h4>
+              <h3 className="mb-3">Write a Review</h3>
+              {DEMO && <p className="text-secondary">In the demo only you can see your review, and it does not change the scores.</p>}
               <div className="row g-3 mb-3">
                 <div className="col-md-2">
-                  <label className="form-label">Rating</label>
-                  <select className="form-select" value={reviewForm.rating} onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}>
+                  <label className="form-label" htmlFor="review-rating">Rating</label>
+                  <select id="review-rating" className="form-select" value={reviewForm.rating} onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}>
                     {[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => (
                       <option key={n} value={n}>{n}/10</option>
                     ))}
                   </select>
                 </div>
                 <div className="col-md-10">
-                  <label className="form-label">Title</label>
-                  <input type="text" className="form-control" value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })} required />
+                  <label className="form-label" htmlFor="review-title">Title</label>
+                  <input id="review-title" maxLength={120} type="text" className="form-control" value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })} required />
                 </div>
               </div>
               <div className="mb-3">
-                <label className="form-label">Your review</label>
-                <textarea className="form-control" rows={3} value={reviewForm.content} onChange={(e) => setReviewForm({ ...reviewForm, content: e.target.value })} required />
+                <label className="form-label" htmlFor="review-content">Your review</label>
+                <textarea id="review-content" maxLength={5000} className="form-control" rows={3} value={reviewForm.content} onChange={(e) => setReviewForm({ ...reviewForm, content: e.target.value })} required />
               </div>
               <button type="submit" className="btn btn-primary" disabled={submitting}>
                 {submitting ? <span className="spinner-border spinner-border-sm me-2" /> : <i className="ti ti-send me-2" />}
@@ -325,7 +331,7 @@ const MovieDetailView = () => {
                       {!review.userAvatarUrl && (review.userFirstName?.[0] || "?")}
                     </span>
                     <div className="flex-grow-1">
-                      <div className="d-flex align-items-center gap-2 mb-1">
+                      <div className="d-flex flex-wrap align-items-center gap-2 mb-1">
                         <strong>{review.userFirstName} {review.userLastName}</strong>
                         {review.isCriticReview && <span className="badge bg-red-lt">Critic</span>}
                         <span className="d-inline-flex align-items-center gap-1 ms-2">
@@ -342,6 +348,8 @@ const MovieDetailView = () => {
                         <button
                           className={`btn btn-sm ${review.likedByCurrentUser ? "btn-red" : "btn-ghost-secondary"}`}
                           onClick={() => toggleLike(review.id)}
+                          aria-pressed={review.likedByCurrentUser}
+                          aria-label={`Like the review of ${review.userFirstName} ${review.userLastName}, ${review.likesCount} likes`}
                         >
                           <i className={`ti ${review.likedByCurrentUser ? "ti-heart-filled" : "ti-heart"} me-1`} />
                           {review.likesCount}

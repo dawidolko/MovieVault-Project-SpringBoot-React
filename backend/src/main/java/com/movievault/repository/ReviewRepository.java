@@ -14,14 +14,17 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
     List<Review> findByMovieIdOrderByCreatedAtDesc(Long movieId);
     List<Review> findByUserIdOrderByCreatedAtDesc(Long userId);
     Optional<Review> findByMovieIdAndUserId(Long movieId, Long userId);
-    long countByMovieId(Long movieId);
+    /** Guests of the public demo (DemoMode) are left out here and in the two averages: nobody else sees their reviews. */
+    @Query("SELECT COUNT(r) FROM Review r WHERE r.movie.id = :movieId AND r.user.email NOT LIKE '%@demo.invalid'")
+    long countByMovieId(@Param("movieId") Long movieId);
+
     long countByUserId(Long userId);
     boolean existsByMovieIdAndUserId(Long movieId, Long userId);
 
-    @Query("SELECT AVG(r.rating) FROM Review r WHERE r.movie.id = :movieId AND r.isCriticReview = false")
+    @Query("SELECT AVG(r.rating) FROM Review r WHERE r.movie.id = :movieId AND r.isCriticReview = false AND r.user.email NOT LIKE '%@demo.invalid'")
     Double getAverageUserRatingByMovieId(@Param("movieId") Long movieId);
 
-    @Query("SELECT AVG(r.rating) FROM Review r WHERE r.movie.id = :movieId AND r.isCriticReview = true")
+    @Query("SELECT AVG(r.rating) FROM Review r WHERE r.movie.id = :movieId AND r.isCriticReview = true AND r.user.email NOT LIKE '%@demo.invalid'")
     Double getAverageCriticRatingByMovieId(@Param("movieId") Long movieId);
 
     long countByCreatedAtBetween(LocalDateTime start, LocalDateTime end);

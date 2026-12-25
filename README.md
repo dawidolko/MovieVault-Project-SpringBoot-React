@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://movievault.dawidolko.pl/"><img src="docs/readme/share-banner.jpg" alt="MovieVault: movies with drawn covers and their scores, above a band with the name and movievault.dawidolko.pl" width="100%"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/dawidolko/MovieVault-Project-SpringBoot-React"><img src="docs/readme/banner.webp" alt="MovieVault: fullstack platform. Full-Stack Movie Review Platform - Browse, rate and review movies with a complete admin analytics suite" width="100%"></a>
 </p>
 
@@ -6,7 +10,7 @@
 
 > **Full-Stack Movie Review Platform** - Browse, rate and review movies with a complete admin analytics suite
 
-**MovieVault** is a full-stack movie review platform inspired by IMDb and Filmweb. Users can browse a catalogue of movies, write and rate reviews, curate a personal watchlist, and explore detailed platform statistics. Critic reviews are weighted differently from regular user reviews, giving the rating system an editorial dimension.
+**MovieVault** is a full-stack movie review platform inspired by IMDb and Filmweb. Users can browse a catalogue of movies, write and rate reviews, curate a personal watchlist, and explore detailed platform statistics. Critics and ordinary users have separate average scores, so the two can be compared.
 
 The project demonstrates a production-shaped **Spring Boot 3** REST API secured with JWT, a **React 18 + TypeScript** single-page frontend, and a **MariaDB** persistence layer — the whole stack containerized and orchestrated with Docker Compose behind an Nginx reverse proxy.
 
@@ -22,14 +26,15 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 
 ## Features
 
-- **Movie Catalogue**: Browse and search 50+ movies with real TMDB posters, paginated and filterable
+- **Movie Catalogue**: Browse and search 50+ movies with posters from TMDB, paginated and filterable
 - **Filtering & Sorting**: Filter by genre, sort by rating, release date or title
 - **JWT Authentication**: User registration and login secured with Spring Security and JSON Web Tokens
 - **Reviews & Ratings**: Write reviews and rate movies on a 1-10 scale
 - **Review Likes**: Like and unlike reviews written by other users
-- **Critic Reviews**: Reviews from critic accounts are weighted differently from regular user reviews
+- **Critic Reviews**: Critics and viewers have separate scores for every movie
 - **Personal Watchlist**: Add and remove movies from a private watchlist
-- **User Profiles**: Editable profile with avatar upload
+- **User Profiles**: Editable profile with avatar upload (PNG, JPEG or WebP up to 2 MB)
+- **Safe Sessions**: A new password ends the other sessions, a changed role counts at once, and requests are limited per address
 - **Dark / Light Theme**: Theme toggle persisted across sessions
 - **Admin Analytics**: Dashboard with ApexCharts-powered charts and platform statistics
 - **Admin User Management**: Change user roles and delete accounts
@@ -79,7 +84,6 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 - **React Router 7**: client-side routing
 - **Axios**: HTTP client for the REST API
 - **Day.js**: date formatting
-- **Jest** + **React Testing Library** — component tests
 
 ### Backend
 
@@ -152,15 +156,38 @@ Useful frontend scripts: `npm run build`, `npm run lint`, `npm run preview`, `np
 
 ### Demo Accounts
 
-The backend seeds demo data on first startup (`APP_DB_SEED=true`):
+The backend seeds made-up accounts on first startup (`APP_DB_SEED=true`). Their passwords are public, so use them only on your own computer:
 
 | Role | Email | Password |
 |------|-------|----------|
 | Admin | admin@movievault.com | admin123 |
-| Critic | roger@movievault.com | critic123 |
-| Critic | mark@movievault.com | critic123 |
+| Critic | clara@movievault.com | critic123 |
+| Critic | oliver@movievault.com | critic123 |
 | User | jan@movievault.com | user123 |
 | User | anna@movievault.com | user123 |
+
+### Settings
+
+The backend reads them from the environment. None is needed for a local run.
+
+| Variable | What it does |
+|----------|--------------|
+| `JWT_SECRET` | Signs the sessions, at least 32 characters. Without it every start makes a new one and signs everybody out |
+| `APP_URL` | The public address of the pages, `http://localhost` by default |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM` | The mail server for password reset messages |
+
+### Tests
+
+```bash
+cd backend
+./mvnw test
+```
+
+They use a database in memory, so nothing has to run.
+
+### Public Demo
+
+`deploy/` puts the application on a server as one container with guests instead of accounts, a database in memory and a reset every night. See [deploy/README.md](deploy/README.md).
 
 ## API Endpoints
 
@@ -186,6 +213,7 @@ MovieVault-Project-SpringBoot-React/
 │   ├── src/main/java/com/movievault/
 │   │   ├── config/                   # Application configuration
 │   │   ├── controller/               # REST endpoints
+│   │   ├── demo/                     # What the public demo changes
 │   │   ├── dto/                      # Request/response payloads
 │   │   ├── model/                    # JPA entities
 │   │   ├── repository/               # Spring Data repositories
@@ -204,6 +232,7 @@ MovieVault-Project-SpringBoot-React/
 │       ├── services/                 # API client layer
 │       ├── utils/                    # Helpers
 │       └── views/                    # Admin / Auth / Public / User pages
+├── 📁 deploy/                        # The public demo: image, compose file, release script
 ├── 📁 docs/diagrams/                 # Architecture diagrams (SVG)
 ├── 📁 .tools/docker/                 # Docker build assets
 ├── 🐳 docker-compose.yml             # Service orchestration

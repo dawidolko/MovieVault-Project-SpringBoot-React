@@ -8,10 +8,10 @@ const NotFoundView = () => {
   };
 
   return (
-    <div className="page page-center d-flex justify-content-center align-items-center min-vh-100">
+    <main className="page page-center d-flex justify-content-center align-items-center min-vh-100">
       <div className="container-tight py-4">
         <div className="empty">
-          <p className="empty-title">Page not found</p>
+          <h1 className="empty-title">Page not found</h1>
           <p className="empty-subtitle text-secondary">
             Sorry, the page you are looking for does not exist.
           </p>
@@ -23,7 +23,7 @@ const NotFoundView = () => {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

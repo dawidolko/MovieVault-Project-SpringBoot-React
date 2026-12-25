@@ -1,10 +1,12 @@
 package com.movievault.service;
 
 import com.movievault.dto.ReviewDTO;
+import com.movievault.demo.DemoMode;
 import com.movievault.model.*;
 import com.movievault.repository.ReviewLikeRepository;
 import com.movievault.repository.ReviewRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -13,18 +15,26 @@ public class ReviewService {
 
     private final ReviewRepository reviewRepository;
     private final ReviewLikeRepository reviewLikeRepository;
+    private final DemoMode demo;
 
-    public ReviewService(ReviewRepository reviewRepository, ReviewLikeRepository reviewLikeRepository) {
+    public ReviewService(ReviewRepository reviewRepository, ReviewLikeRepository reviewLikeRepository, DemoMode demo) {
         this.reviewRepository = reviewRepository;
         this.reviewLikeRepository = reviewLikeRepository;
+        this.demo = demo;
     }
 
-    public List<Review> findByMovie(Long movieId) {
-        return reviewRepository.findByMovieIdOrderByCreatedAtDesc(movieId);
+    public List<Review> findByMovie(Long movieId, Long readerId) {
+        return visibleTo(readerId, reviewRepository.findByMovieIdOrderByCreatedAtDesc(movieId));
     }
 
-    public List<Review> findByUser(Long userId) {
-        return reviewRepository.findByUserIdOrderByCreatedAtDesc(userId);
+    public List<Review> findByUser(Long userId, Long readerId) {
+        return visibleTo(readerId, reviewRepository.findByUserIdOrderByCreatedAtDesc(userId));
+    }
+
+    private List<Review> visibleTo(Long readerId, List<Review> reviews) {
+        return reviews.stream()
+                .filter(review -> !demo.isGuest(review.getUser()) || review.getUser().getId().equals(readerId))
+                .toList();
     }
 
     public Review create(Review review, User user, Movie movie) {
@@ -46,10 +56,7 @@ public class ReviewService {
         return reviewRepository.save(review);
     }
 
-    public void delete(Long id) {
-        reviewRepository.deleteById(id);
-    }
-
+    @Transactional
     public boolean toggleLike(Long reviewId, User user) {
         var existing = reviewLikeRepository.findByReviewIdAndUserId(reviewId, user.getId());
         Review review = reviewRepository.findById(reviewId)

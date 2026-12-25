@@ -23,12 +23,12 @@ const UserManagementPage = () => {
       await api.delete(`/admin/users/${id}`);
       showNotification("success", "User deleted.");
       load();
-    } catch { showNotification("error", "Failed to delete user."); }
+    } catch (err: any) { showNotification("error", err.response?.data?.error || "Failed to delete user."); }
   };
 
   return (
     <div className="page-wrapper">
-      <div className="page-header d-print-none"><div className="container-xl"><h2 className="page-title">User Management</h2></div></div>
+      <div className="page-header d-print-none"><div className="container-xl"><h1 className="page-title">User Management</h1></div></div>
       <div className="page-body">
         <div className="container-xl">
           <div className="card">
@@ -41,7 +41,7 @@ const UserManagementPage = () => {
                       <td>{u.firstName} {u.lastName}</td>
                       <td>{u.email}</td>
                       <td>
-                        <select className="form-select form-select-sm" value={u.roleName} onChange={(e) => changeRole(u.id, e.target.value)} style={{ width: 120 }}>
+                        <select className="form-select form-select-sm" aria-label={`Role of ${u.firstName} ${u.lastName}`} value={u.roleName} onChange={(e) => changeRole(u.id, e.target.value)} style={{ width: 120 }}>
                           <option value="USER">USER</option>
                           <option value="CRITIC">CRITIC</option>
                           <option value="ADMIN">ADMIN</option>

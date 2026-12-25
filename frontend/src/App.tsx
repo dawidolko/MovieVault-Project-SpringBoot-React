@@ -1,7 +1,8 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router";
 import { useAuth } from "./contexts/auth";
 import { useUser } from "./contexts/user";
+import { DEMO } from "./demo";
 import DashboardLayout from "./layouts/DashboardLayout";
 import HomeView from "./views/HomeView";
 import MoviesView from "./views/MoviesView";
@@ -12,8 +13,10 @@ import WatchlistView from "./views/WatchlistView";
 import MyReviewsView from "./views/MyReviewsView";
 import SettingsView from "./views/SettingsView";
 import NotFoundView from "./views/NotFoundView";
-import AdminDashboard from "./views/Admin/AdminDashboard";
 import UserManagementPage from "./views/Admin/UserManagementPage";
+
+/* The charts are larger than the rest of the application, so only this page loads them. */
+const AdminDashboard = lazy(() => import("./views/Admin/AdminDashboard"));
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { state } = useAuth();
@@ -21,11 +24,12 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>;
 };
 
-const AdminRoute = ({ children }: { children: React.ReactNode }) => {
+/* In the demo guests may read the statistics ("open"), but not the list of accounts. */
+const AdminRoute = ({ children, open = false }: { children: React.ReactNode; open?: boolean }) => {
   const { state } = useAuth();
   const { userRoleName } = useUser();
   if (!state.loggedIn) return <Navigate to="/login" replace />;
-  if (userRoleName !== "ADMIN") return <Navigate to="/" replace />;
+  if (userRoleName !== "ADMIN" && !(DEMO && open)) return <Navigate to="/" replace />;
   return <>{children}</>;
 };
 
@@ -60,12 +64,12 @@ const App = () => {
         <Route path="/watchlist" element={<ProtectedRoute><WatchlistView /></ProtectedRoute>} />
         <Route path="/my-reviews" element={<ProtectedRoute><MyReviewsView /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute><SettingsView /></ProtectedRoute>} />
-        <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+        <Route path="/admin" element={<AdminRoute open><Suspense fallback={null}><AdminDashboard /></Suspense></AdminRoute>} />
         <Route path="/admin/users" element={<AdminRoute><UserManagementPage /></AdminRoute>} />
       </Route>
 
       <Route path="/login" element={state.loggedIn ? <Navigate to="/" replace /> : <LoginView />} />
-      <Route path="/register" element={state.loggedIn ? <Navigate to="/" replace /> : <RegisterView />} />
+      <Route path="/register" element={state.loggedIn || DEMO ? <Navigate to={state.loggedIn ? "/" : "/login"} replace /> : <RegisterView />} />
 
       <Route path="*" element={<NotFoundView />} />
     </Routes>

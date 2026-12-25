@@ -8,7 +8,9 @@ import com.movievault.model.User;
 import com.movievault.repository.MovieRepository;
 import com.movievault.repository.ReviewRepository;
 import com.movievault.repository.UserRepository;
+import com.movievault.service.InputRules;
 import com.movievault.service.MovieService;
+import com.movievault.service.RemovalService;
 import com.movievault.service.ReviewService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -27,21 +29,23 @@ public class ReviewController {
     private final UserRepository userRepository;
     private final MovieRepository movieRepository;
     private final MovieService movieService;
+    private final RemovalService removals;
 
     public ReviewController(ReviewService reviewService, ReviewRepository reviewRepository,
                             UserRepository userRepository, MovieRepository movieRepository,
-                            MovieService movieService) {
+                            MovieService movieService, RemovalService removals) {
         this.reviewService = reviewService;
         this.reviewRepository = reviewRepository;
         this.userRepository = userRepository;
         this.movieRepository = movieRepository;
         this.movieService = movieService;
+        this.removals = removals;
     }
 
     @GetMapping("/movie/{movieId}")
     public ResponseEntity<?> getMovieReviews(@PathVariable Long movieId) {
         Long currentUserId = getCurrentUserId();
-        List<ReviewDTO> reviews = reviewService.findByMovie(movieId).stream()
+        List<ReviewDTO> reviews = reviewService.findByMovie(movieId, currentUserId).stream()
                 .map(r -> reviewService.toDTO(r, currentUserId))
                 .collect(Collectors.toList());
         return ResponseEntity.ok(reviews);
@@ -50,7 +54,7 @@ public class ReviewController {
     @GetMapping("/user/{userId}")
     public ResponseEntity<?> getUserReviews(@PathVariable Long userId) {
         Long currentUserId = getCurrentUserId();
-        List<ReviewDTO> reviews = reviewService.findByUser(userId).stream()
+        List<ReviewDTO> reviews = reviewService.findByUser(userId, currentUserId).stream()
                 .map(r -> reviewService.toDTO(r, currentUserId))
                 .collect(Collectors.toList());
         return ResponseEntity.ok(reviews);
@@ -61,18 +65,18 @@ public class ReviewController {
         User user = getCurrentUser();
         if (user == null) return ResponseEntity.status(401).build();
 
-        Long movieId = ((Number) body.get("movieId")).longValue();
-        Movie movie = movieRepository.findById(movieId).orElse(null);
+        Movie movie = body.get("movieId") instanceof Number number
+                ? movieRepository.findById(number.longValue()).orElse(null) : null;
         if (movie == null) return ResponseEntity.badRequest().body(Map.of("error", "Movie not found"));
 
         try {
             Review review = new Review();
-            review.setRating((Integer) body.get("rating"));
-            review.setTitle((String) body.get("title"));
-            review.setContent((String) body.get("content"));
+            review.setRating(InputRules.rating(body.get("rating")));
+            review.setTitle(InputRules.required("Title", body.get("title"), 120));
+            review.setContent(InputRules.required("Review", body.get("content"), 5000));
 
             Review saved = reviewService.create(review, user, movie);
-            movieService.recalculateRatings(movieId);
+            movieService.recalculateRatings(movie.getId());
 
             return ResponseEntity.ok(reviewService.toDTO(saved, user.getId()));
         } catch (RuntimeException e) {
@@ -92,9 +96,9 @@ public class ReviewController {
         }
 
         Review updated = reviewService.update(id,
-                body.containsKey("rating") ? (Integer) body.get("rating") : null,
-                (String) body.get("title"),
-                (String) body.get("content"));
+                body.containsKey("rating") ? InputRules.rating(body.get("rating")) : null,
+                body.containsKey("title") ? InputRules.required("Title", body.get("title"), 120) : null,
+                body.containsKey("content") ? InputRules.required("Review", body.get("content"), 5000) : null);
 
         movieService.recalculateRatings(review.getMovie().getId());
         return ResponseEntity.ok(reviewService.toDTO(updated, user.getId()));
@@ -114,9 +118,7 @@ public class ReviewController {
             return ResponseEntity.status(403).body(Map.of("error", "Not authorized"));
         }
 
-        Long movieId = review.getMovie().getId();
-        reviewService.delete(id);
-        movieService.recalculateRatings(movieId);
+        removals.review(review);
 
         return ResponseEntity.ok(Map.of("message", "Review deleted"));
     }
@@ -125,6 +127,8 @@ public class ReviewController {
     public ResponseEntity<?> toggleLike(@PathVariable Long id) {
         User user = getCurrentUser();
         if (user == null) return ResponseEntity.status(401).build();
+
+        if (!reviewRepository.existsById(id)) return ResponseEntity.notFound().build();
 
         boolean liked = reviewService.toggleLike(id, user);
         return ResponseEntity.ok(Map.of("liked", liked));

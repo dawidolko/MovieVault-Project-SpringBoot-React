@@ -4,6 +4,31 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+### Added
+- Public demo in one container (`deploy/`): a guest account at one click, a database in memory, reset every night.
+- A plain cover with the title for a movie without a poster.
+- Limits per address: 240 requests and 10 sign-in attempts a minute.
+- Tests for the accounts, the reviews, the limits and the demo.
+- Shared links show a picture of the application above a band with the logo, the name and the address.
+
+### Changed
+- Only an administrator changes movies and people. Before, every signed-in user could add, edit and delete them.
+- A password has at least 8 characters, and a new one ends every other session. A role that is taken away counts at once.
+- The signing key and the mail account come from the environment (`JWT_SECRET`, `MAIL_*`).
+- The critics in the sample data are made-up people, and the summaries of the movies are written for this project.
+- The footer stands under the content instead of covering the end of the page.
+- The statistics page loads its charts only when it is opened.
+- On a phone the movies stand in two columns, and the menu closes after a choice and shows the name of the account.
+
+### Fixed
+- After signing in the name, the role and "My Reviews" stayed empty until the page was loaded again.
+- A user could change the picture of another account, and any file could be uploaded as a picture.
+- The public profile of a user showed the email address.
+- A review could have a rating outside 1 to 10 or no text, and a review with likes, a movie and an account with reviews could not be deleted.
+- An expired session left the pages with errors instead of opening the sign-in page.
+- The address of a movie that does not exist shows "Movie not found" without an error, and the logo is no longer a white square in the dark theme.
+- Fields, buttons and pages have names for a screen reader, and the colours have enough contrast.
+
 ## 1.1 (2026-12-07)
 
 MovieVault moves to Spring Boot 3.4.13, gets the shared accessibility panel and a README with architecture diagrams.

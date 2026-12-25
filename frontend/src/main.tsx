@@ -12,6 +12,7 @@ import { AuthInterceptor } from "./components/AuthInterceptor.tsx";
 import { NotificationProvider } from "./contexts/notification";
 import { BrowserRouter } from "react-router";
 import "./assets/notifications.css";
+import "./assets/site.css";
 import { ThemeProvider } from "./contexts/theme.tsx";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

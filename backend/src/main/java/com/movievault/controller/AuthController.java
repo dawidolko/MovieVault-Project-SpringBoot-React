@@ -39,14 +39,13 @@ public class AuthController {
         String email = body.get("email");
         String password = body.get("password");
 
-        User user = userRepository.findByEmail(email)
-                .orElse(null);
+        User user = email == null ? null : userRepository.findByEmail(email.strip().toLowerCase()).orElse(null);
 
         if (user == null || !passwordHasher.matchPassword(password, user.getPassword())) {
             return ResponseEntity.status(401).body(Map.of("error", "Invalid credentials"));
         }
 
-        String token = jwtConfig.generateToken(user.getEmail(), user.getRole().getName().name());
+        String token = jwtConfig.generateToken(user);
 
         Map<String, Object> response = new HashMap<>();
         response.put("token", token);
@@ -59,7 +58,7 @@ public class AuthController {
     public ResponseEntity<?> register(@RequestBody RegisterRequestDTO dto) {
         try {
             User user = userService.register(dto);
-            String token = jwtConfig.generateToken(user.getEmail(), user.getRole().getName().name());
+            String token = jwtConfig.generateToken(user);
 
             Map<String, Object> response = new HashMap<>();
             response.put("token", token);
@@ -91,8 +90,10 @@ public class AuthController {
         String token = body.get("token");
         String newPassword = body.get("newPassword");
 
-        User user = userRepository.findByResetToken(token)
-                .orElse(null);
+        String problem = passwordHasher.problemWith(newPassword);
+        if (problem != null) return ResponseEntity.badRequest().body(Map.of("error", problem));
+
+        User user = token == null ? null : userRepository.findByResetToken(token).orElse(null);
 
         if (user == null || user.getResetTokenExpiry() == null ||
                 user.getResetTokenExpiry().isBefore(LocalDateTime.now())) {
@@ -100,6 +101,7 @@ public class AuthController {
         }
 
         user.setPassword(passwordHasher.hashPassword(newPassword));
+        user.endSessions();
         user.setResetToken(null);
         user.setResetTokenExpiry(null);
         userRepository.save(user);

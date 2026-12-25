@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
 import { Link, useSearchParams } from "react-router";
+import Poster from "../components/Poster";
+import { genreLabel } from "../utils/genreUtils";
 
 interface Movie {
   id: number;
@@ -42,6 +44,7 @@ const MoviesView = () => {
   }, []);
 
   useEffect(() => {
+    let current = true;
     setLoading(true);
     const params: any = { page, size: 12, sort };
     if (search) params.search = search;
@@ -50,11 +53,17 @@ const MoviesView = () => {
     api
       .get("/movies", params)
       .then((res) => {
+        if (!current) return;
         const data: PageResponse = res.data;
         setMovies(data.content);
         setTotalPages(data.totalPages);
       })
-      .finally(() => setLoading(false));
+      .finally(() => current && setLoading(false));
+
+    /* An answer for letters typed earlier must not replace the newer one. */
+    return () => {
+      current = false;
+    };
   }, [page, search, genreId, sort]);
 
   const updateParam = (key: string, value: string) => {
@@ -73,10 +82,10 @@ const MoviesView = () => {
       <div className="page-header mb-4">
         <div className="row align-items-center">
           <div className="col-auto">
-            <h2 className="page-title">
+            <h1 className="page-title">
               <i className="ti ti-movie me-2" />
               Movies
-            </h2>
+            </h1>
           </div>
         </div>
       </div>
@@ -92,23 +101,24 @@ const MoviesView = () => {
                   type="text"
                   className="form-control"
                   placeholder="Search movies..."
+                  aria-label="Search movies"
                   value={search}
                   onChange={(e) => updateParam("search", e.target.value)}
                 />
               </div>
             </div>
             <div className="col-md-3">
-              <select className="form-select" value={genreId} onChange={(e) => updateParam("genreId", e.target.value)}>
+              <select className="form-select" aria-label="Genre" value={genreId} onChange={(e) => updateParam("genreId", e.target.value)}>
                 <option value="">All Genres</option>
                 {genres.map((g) => (
                   <option key={g.id} value={g.id}>
-                    {g.name}
+                    {genreLabel(g.name)}
                   </option>
                 ))}
               </select>
             </div>
             <div className="col-md-4">
-              <select className="form-select" value={sort} onChange={(e) => updateParam("sort", e.target.value)}>
+              <select className="form-select" aria-label="Order" value={sort} onChange={(e) => updateParam("sort", e.target.value)}>
                 <option value="createdAt,desc">Newest First</option>
                 <option value="averageUserRating,desc">Highest Rated</option>
                 <option value="title,asc">Title A-Z</option>
@@ -135,30 +145,27 @@ const MoviesView = () => {
         <>
           <div className="row g-3">
             {movies.map((movie) => (
-              <div key={movie.id} className="col-sm-6 col-md-4 col-lg-3 col-xl-2">
+              <div key={movie.id} className="col-6 col-md-4 col-lg-3 col-xl-2">
                 <div className="card card-sm h-100">
-                  <Link to={`/movies/${movie.id}`} className="d-block">
-                    <div
+                  <Link to={`/movies/${movie.id}`} className="d-block text-decoration-none" tabIndex={-1} aria-hidden="true">
+                    <Poster
+                      title={movie.title}
+                      posterUrl={movie.posterUrl}
+                      year={movie.releaseDate ? new Date(movie.releaseDate).getFullYear() : ""}
                       className="card-img-top"
-                      style={{
-                        backgroundImage: `url(${movie.posterUrl || "https://via.placeholder.com/300x450?text=No+Poster"})`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                        height: 320,
-                      }}
                     />
                   </Link>
                   <div className="card-body d-flex flex-column">
-                    <h3 className="card-title mb-1" style={{ fontSize: "0.9rem" }}>
+                    <h2 className="card-title mb-1" style={{ fontSize: "0.9rem" }}>
                       <Link to={`/movies/${movie.id}`} className="text-reset">{movie.title}</Link>
-                    </h3>
+                    </h2>
                     <div className="text-secondary small mb-1">
                       {movie.releaseDate ? new Date(movie.releaseDate).getFullYear() : "N/A"}
                       {movie.duration ? ` · ${movie.duration} min` : ""}
                     </div>
                     <div className="d-flex flex-wrap gap-1 mb-2">
                       {movie.genres?.slice(0, 2).map((g) => (
-                        <span key={g} className="badge bg-blue-lt" style={{ fontSize: "0.7rem" }}>{g}</span>
+                        <span key={g} className="badge bg-blue-lt" style={{ fontSize: "0.7rem" }}>{genreLabel(g)}</span>
                       ))}
                     </div>
                     <div className="mt-auto d-flex align-items-center gap-1">
@@ -179,7 +186,7 @@ const MoviesView = () => {
             <div className="d-flex justify-content-center mt-4">
               <ul className="pagination">
                 <li className={`page-item ${page === 0 ? "disabled" : ""}`}>
-                  <button className="page-link" onClick={() => updateParam("page", String(page - 1))}>
+                  <button className="page-link" aria-label="Previous page" disabled={page === 0} onClick={() => updateParam("page", String(page - 1))}>
                     <i className="ti ti-chevron-left" />
                   </button>
                 </li>
@@ -191,14 +198,19 @@ const MoviesView = () => {
                   }
                   return (
                     <li key={pageNum} className={`page-item ${pageNum === page ? "active" : ""}`}>
-                      <button className="page-link" onClick={() => updateParam("page", String(pageNum))}>
+                      <button
+                        className="page-link"
+                        aria-label={`Page ${pageNum + 1}`}
+                        aria-current={pageNum === page ? "page" : undefined}
+                        onClick={() => updateParam("page", String(pageNum))}
+                      >
                         {pageNum + 1}
                       </button>
                     </li>
                   );
                 })}
                 <li className={`page-item ${page >= totalPages - 1 ? "disabled" : ""}`}>
-                  <button className="page-link" onClick={() => updateParam("page", String(page + 1))}>
+                  <button className="page-link" aria-label="Next page" disabled={page >= totalPages - 1} onClick={() => updateParam("page", String(page + 1))}>
                     <i className="ti ti-chevron-right" />
                   </button>
                 </li>

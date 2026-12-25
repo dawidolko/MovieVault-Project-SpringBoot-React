@@ -31,7 +31,7 @@ const RegisterView = () => {
   };
 
   return (
-    <div className="page page-center">
+    <main className="page page-center">
       <div className="container container-tight py-4">
         <div className="text-center mb-4">
           <Link to="/" className="navbar-brand navbar-brand-autodark">
@@ -47,21 +47,21 @@ const RegisterView = () => {
             <form onSubmit={handleSubmit}>
               <div className="row mb-3">
                 <div className="col">
-                  <label className="form-label">First name</label>
-                  <input type="text" className="form-control" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+                  <label className="form-label" htmlFor="first-name">First name</label>
+                  <input id="first-name" type="text" className="form-control" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
                 </div>
                 <div className="col">
-                  <label className="form-label">Last name</label>
-                  <input type="text" className="form-control" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+                  <label className="form-label" htmlFor="last-name">Last name</label>
+                  <input id="last-name" type="text" className="form-control" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
                 </div>
               </div>
               <div className="mb-3">
-                <label className="form-label">Email address</label>
-                <input type="email" className="form-control" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                <label className="form-label" htmlFor="email">Email address</label>
+                <input id="email" type="email" className="form-control" placeholder="your@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
               </div>
               <div className="mb-3">
-                <label className="form-label">Password</label>
-                <input type="password" className="form-control" placeholder="Min 6 characters" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+                <label className="form-label" htmlFor="password">Password</label>
+                <input id="password" type="password" className="form-control" placeholder="Min 8 characters" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
               </div>
               <div className="form-footer">
                 <button type="submit" className="btn btn-primary w-100" disabled={loading}>
@@ -73,10 +73,10 @@ const RegisterView = () => {
           </div>
         </div>
         <div className="text-center text-secondary mt-3">
-          Already have an account? <Link to="/login">Sign in</Link>
+          Already have an account? <Link to="/login" className="text-decoration-underline">Sign in</Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

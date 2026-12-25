@@ -87,7 +87,6 @@ public class PersonSeeder {
         p.setBirthDate(birthDate);
         p.setBirthPlace(birthPlace);
         p.setBio(bio);
-        p.setPhotoUrl("https://via.placeholder.com/300x400");
         personRepository.save(p);
     }
 }

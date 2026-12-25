@@ -4,9 +4,10 @@ import { useUser } from "../contexts/user";
 import { useAuth } from "../contexts/auth";
 import { useTheme } from "../contexts/theme";
 import { useNotification } from "../contexts/notification";
+import { DEMO } from "../demo";
 
 const SettingsView = () => {
-  const { user, fetchUser, userId } = useUser();
+  const { user, fetchUser, userId, userEmail } = useUser();
   const { login } = useAuth();
   const { themeMode, setTheme } = useTheme();
   const { showNotification } = useNotification();
@@ -36,7 +37,8 @@ const SettingsView = () => {
     e.preventDefault();
     setSaving(true);
     try {
-      await api.put(`/users/${userId}/password`, { currentPassword, newPassword });
+      const res = await api.put(`/users/${userId}/password`, { currentPassword, newPassword });
+      login({ email: userEmail, token: res.data.token });
       setCurrentPassword("");
       setNewPassword("");
       showNotification("success", "Password changed!");
@@ -58,22 +60,30 @@ const SettingsView = () => {
       });
       fetchUser();
       showNotification("success", "Avatar updated!");
-    } catch {
-      showNotification("error", "Failed to upload avatar.");
+    } catch (err: any) {
+      showNotification("error", err.response?.data?.error || "Failed to upload avatar.");
     }
   };
 
   return (
     <div className="container-xl py-4">
       <div className="page-header mb-4">
-        <h2 className="page-title"><i className="ti ti-settings me-2" />Settings</h2>
+        <h1 className="page-title"><i className="ti ti-settings me-2" />Settings</h1>
       </div>
 
-      <div className="row g-4">
+      <div className="row g-3">
+        {DEMO && (
+          <div className="col-12">
+            <p className="text-secondary mb-0">
+              You are a guest, so there is no profile, picture or password to change. The account is deleted tonight.
+            </p>
+          </div>
+        )}
+
         {/* Profile */}
-        <div className="col-md-6">
+        {!DEMO && <div className="col-md-6">
           <div className="card">
-            <div className="card-header"><h3 className="card-title">Profile</h3></div>
+            <div className="card-header"><h2 className="card-title">Profile</h2></div>
             <div className="card-body">
               <div className="mb-3 text-center">
                 <span
@@ -85,24 +95,24 @@ const SettingsView = () => {
                 <div>
                   <label className="btn btn-outline-primary btn-sm">
                     <i className="ti ti-upload me-1" /> Upload Avatar
-                    <input type="file" accept="image/*" className="d-none" onChange={handleAvatarUpload} />
+                    <input type="file" accept="image/png,image/jpeg,image/webp" className="d-none" onChange={handleAvatarUpload} />
                   </label>
                 </div>
               </div>
               <form onSubmit={handleProfile}>
                 <div className="row mb-3">
                   <div className="col">
-                    <label className="form-label">First name</label>
-                    <input type="text" className="form-control" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+                    <label className="form-label" htmlFor="first-name">First name</label>
+                    <input id="first-name" type="text" className="form-control" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
                   </div>
                   <div className="col">
-                    <label className="form-label">Last name</label>
-                    <input type="text" className="form-control" value={lastName} onChange={(e) => setLastName(e.target.value)} />
+                    <label className="form-label" htmlFor="last-name">Last name</label>
+                    <input id="last-name" type="text" className="form-control" value={lastName} onChange={(e) => setLastName(e.target.value)} />
                   </div>
                 </div>
                 <div className="mb-3">
-                  <label className="form-label">Bio</label>
-                  <textarea className="form-control" rows={3} value={bio} onChange={(e) => setBio(e.target.value)} />
+                  <label className="form-label" htmlFor="bio">Bio</label>
+                  <textarea id="bio" maxLength={1000} className="form-control" rows={3} value={bio} onChange={(e) => setBio(e.target.value)} />
                 </div>
                 <button type="submit" className="btn btn-primary" disabled={saving}>
                   <i className="ti ti-device-floppy me-1" /> Save Profile
@@ -110,38 +120,39 @@ const SettingsView = () => {
               </form>
             </div>
           </div>
-        </div>
+        </div>}
 
         {/* Password + Theme */}
         <div className="col-md-6">
-          <div className="card mb-4">
-            <div className="card-header"><h3 className="card-title">Change Password</h3></div>
+          {!DEMO && <div className="card mb-4">
+            <div className="card-header"><h2 className="card-title">Change Password</h2></div>
             <div className="card-body">
               <form onSubmit={handlePassword}>
                 <div className="mb-3">
-                  <label className="form-label">Current password</label>
-                  <input type="password" className="form-control" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} required />
+                  <label className="form-label" htmlFor="current-password">Current password</label>
+                  <input id="current-password" type="password" className="form-control" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} required />
                 </div>
                 <div className="mb-3">
-                  <label className="form-label">New password</label>
-                  <input type="password" className="form-control" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required minLength={6} />
+                  <label className="form-label" htmlFor="new-password">New password</label>
+                  <input id="new-password" type="password" className="form-control" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required minLength={8} />
                 </div>
                 <button type="submit" className="btn btn-primary" disabled={saving}>
                   <i className="ti ti-lock me-1" /> Change Password
                 </button>
               </form>
             </div>
-          </div>
+          </div>}
 
           <div className="card">
-            <div className="card-header"><h3 className="card-title">Appearance</h3></div>
+            <div className="card-header"><h2 className="card-title">Appearance</h2></div>
             <div className="card-body">
               <div className="mb-3">
-                <label className="form-label">Theme</label>
-                <div className="d-flex gap-2">
+                <div className="form-label" id="theme-label">Theme</div>
+                <div className="d-flex flex-wrap gap-2" role="group" aria-labelledby="theme-label">
                   {(["light", "dark", "system"] as const).map((mode) => (
                     <button
                       key={mode}
+                      aria-pressed={themeMode === mode}
                       className={`btn ${themeMode === mode ? "btn-primary" : "btn-outline-secondary"}`}
                       onClick={() => setTheme(mode)}
                     >

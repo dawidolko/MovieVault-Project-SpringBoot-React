@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { api } from "../services/api";
 import { Link } from "react-router";
+import Poster from "../components/Poster";
+import { genreLabel } from "../utils/genreUtils";
 
 interface Movie {
   id: number;
@@ -14,8 +16,9 @@ interface Movie {
   reviewCount: number;
 }
 
+const yearOf = (date: string) => (date ? new Date(date).getFullYear() : "");
+
 const StarRating = ({ rating }: { rating: number }) => {
-  const pct = (rating / 10) * 100;
   return (
     <span className="d-inline-flex align-items-center gap-1">
       <i className="ti ti-star-filled text-warning" />
@@ -26,18 +29,10 @@ const StarRating = ({ rating }: { rating: number }) => {
 };
 
 const MovieCard = ({ movie }: { movie: Movie }) => (
-  <div className="col-sm-6 col-md-4 col-lg-3 col-xl-2">
+  <div className="col-6 col-md-4 col-lg-3 col-xl-2">
     <div className="card card-sm h-100">
-      <Link to={`/movies/${movie.id}`} className="d-block">
-        <div
-          className="card-img-top"
-          style={{
-            backgroundImage: `url(${movie.posterUrl || "https://via.placeholder.com/300x450?text=No+Poster"})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            height: 320,
-          }}
-        />
+      <Link to={`/movies/${movie.id}`} className="d-block text-decoration-none" tabIndex={-1} aria-hidden="true">
+        <Poster title={movie.title} posterUrl={movie.posterUrl} year={yearOf(movie.releaseDate)} className="card-img-top" />
       </Link>
       <div className="card-body d-flex flex-column">
         <h3 className="card-title mb-1" style={{ fontSize: "0.9rem" }}>
@@ -52,7 +47,7 @@ const MovieCard = ({ movie }: { movie: Movie }) => (
         <div className="d-flex flex-wrap gap-1 mb-2">
           {movie.genres?.slice(0, 2).map((g) => (
             <span key={g} className="badge bg-blue-lt" style={{ fontSize: "0.7rem" }}>
-              {g}
+              {genreLabel(g)}
             </span>
           ))}
         </div>
@@ -98,16 +93,7 @@ const HomeView = () => {
         <div className="card mb-4 bg-primary-lt border-0">
           <div className="row g-0">
             <div className="col-md-4">
-              <div
-                className="h-100"
-                style={{
-                  backgroundImage: `url(${hero.posterUrl || "https://via.placeholder.com/300x450"})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  minHeight: 300,
-                  borderRadius: "var(--tblr-card-border-radius) 0 0 var(--tblr-card-border-radius)",
-                }}
-              />
+              <Poster title={hero.title} posterUrl={hero.posterUrl} year={yearOf(hero.releaseDate)} className="poster-fill" />
             </div>
             <div className="col-md-8">
               <div className="card-body d-flex flex-column justify-content-center h-100 p-4">
@@ -144,7 +130,7 @@ const HomeView = () => {
                 <div className="d-flex flex-wrap gap-2 mb-3">
                   {hero.genres?.map((g) => (
                     <span key={g} className="badge bg-blue-lt">
-                      {g}
+                      {genreLabel(g)}
                     </span>
                   ))}
                 </div>

@@ -1,0 +1,34 @@
+# compose.yaml: the public demo of MovieVault as one container, a compose project of its own. It publishes no port: it
+# joins the external network of the server's nginx (DEMO_NETWORK) under the name movievault and listens on port 3000. The
+# database lives in memory and starts over every night, so there is no volume, no password and nothing to back up. The
+# image comes from DEMO_IMAGE in deploy/.env, which deploy/release.sh writes. Java needs more than the other demos: about
+# 270 MB were measured under load, so the limit is 384 MB.
+name: demo-movievault
+
+services:
+  web:
+    image: ${DEMO_IMAGE:?set DEMO_IMAGE in deploy/.env}
+    restart: unless-stopped
+    init: true
+    environment:
+      DEMO_INDEX: ${DEMO_INDEX:-false}
+      TZ: UTC
+    read_only: true
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    cpus: 1.0
+    mem_limit: 384m
+    memswap_limit: 384m
+    networks:
+      edge: {aliases: [movievault]}
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+
+networks:
+  edge:
+    external: true
+    name: ${DEMO_NETWORK:-skribly_edge}

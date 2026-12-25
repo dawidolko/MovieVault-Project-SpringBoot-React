@@ -38,7 +38,14 @@ public class UserService {
     }
 
     public User register(RegisterRequestDTO dto) {
-        if (userRepository.existsByEmailIgnoreCase(dto.getEmail())) {
+        String email = InputRules.email(dto.getEmail());
+        String firstName = InputRules.required("First name", dto.getFirstName(), 60);
+        String lastName = InputRules.required("Last name", dto.getLastName(), 60);
+        String problem = passwordHasher.problemWith(dto.getPassword());
+        if (problem != null) {
+            throw new IllegalArgumentException(problem);
+        }
+        if (userRepository.existsByEmailIgnoreCase(email)) {
             throw new RuntimeException("Email already in use");
         }
 
@@ -46,9 +53,9 @@ public class UserService {
                 .orElseThrow(() -> new RuntimeException("USER role not found"));
 
         User user = new User();
-        user.setFirstName(dto.getFirstName());
-        user.setLastName(dto.getLastName());
-        user.setEmail(dto.getEmail().toLowerCase());
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        user.setEmail(email);
         user.setPassword(passwordHasher.hashPassword(dto.getPassword()));
         user.setRole(userRole);
 
@@ -58,9 +65,9 @@ public class UserService {
     public User updateProfile(Long id, String firstName, String lastName, String bio) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
-        if (firstName != null) user.setFirstName(firstName);
-        if (lastName != null) user.setLastName(lastName);
-        if (bio != null) user.setBio(bio);
+        if (firstName != null) user.setFirstName(InputRules.required("First name", firstName, 60));
+        if (lastName != null) user.setLastName(InputRules.required("Last name", lastName, 60));
+        if (bio != null) user.setBio(bio.isBlank() ? null : InputRules.required("Bio", bio, 1000));
         return userRepository.save(user);
     }
 
