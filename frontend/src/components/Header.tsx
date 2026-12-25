@@ -116,6 +116,7 @@ const Header = () => {
           <Icon name="search" size={18} />
           <input
             type="search"
+            maxLength={100}
             aria-label="Search movies, directors and actors"
             placeholder="Title, director, actor"
             value={words}

@@ -617,6 +617,26 @@ figcaption .mark {
   margin-top: 18px;
 }
 
+.message-page {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 32px clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+
+.message-page figcaption {
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 860px) {
+  .message-page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
 .notices {
   position: fixed;
   right: 16px;

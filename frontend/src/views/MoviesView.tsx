@@ -103,6 +103,7 @@ const MoviesView = () => {
             <input
               id="search"
               type="search"
+              maxLength={100}
               placeholder="Title, director or actor"
               value={words}
               onChange={(event) => setWords(event.target.value)}

@@ -16,7 +16,7 @@ type Numbers = Record<string, number>;
 type Reviewer = { firstName: string; lastName: string; reviewCount: number };
 
 const monthLabel = (month: string) =>
-  new Date(`${month}-01T12:00:00`).toLocaleDateString("en-GB", { month: "short", year: "2-digit" });
+  new Date(`${month}-01T12:00:00`).toLocaleDateString("en-GB", { month: "short" });
 
 const Bars = ({
   name,

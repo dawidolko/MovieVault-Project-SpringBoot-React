@@ -105,14 +105,14 @@ const Hero = ({ movies, total }: { movies: Movie[]; total: number | undefined })
   );
 };
 
-/* Each decade shows a picture from one of its movies, the one most people on both sides liked. */
-const Decade = ({ decade, number }: { decade: string; number: number }) => {
+/* Each decade shows a picture from one of its movies, the one critics liked best, but not the one that opens the page. */
+const Decade = ({ decade, number, not }: { decade: string; number: number; not?: number }) => {
   const { data } = useLoad<Page<Movie>>("/movies", {
     decade,
     sort: "averageCriticRating,desc",
-    size: 1,
+    size: 2,
   });
-  const movie = data?.content[0];
+  const movie = data?.content.find(({ id }) => id !== not) ?? data?.content[0];
   return (
     <li>
       <Link to={`/movies?decade=${decade}`}>
@@ -187,7 +187,7 @@ const HomeView = () => {
         </div>
         <ul className={`decades decades-${Math.min(decades.length, 9)}`}>
           {decades.map(([decade, number]) => (
-            <Decade key={decade} decade={decade} number={number} />
+            <Decade key={decade} decade={decade} number={number} not={apart.data?.content[0]?.id} />
           ))}
         </ul>
       </section>

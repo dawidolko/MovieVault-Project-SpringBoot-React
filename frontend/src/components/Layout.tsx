@@ -28,9 +28,7 @@ const Layout = () => {
       <Header />
       {DEMO && (
         <aside className="demo-line" aria-label="About this demo">
-          <p className="wrap">
-            Demo with sample scores and reviews. Guest accounts are deleted every night.
-          </p>
+          <p className="wrap">Demo with sample reviews, reset every night.</p>
         </aside>
       )}
       <main id="main-content" tabIndex={-1} ref={main}>

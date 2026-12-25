@@ -71,17 +71,20 @@ export const WatchlistProvider = ({ children }: { children: ReactNode }) => {
 
   const add = useCallback(
     async (movie: Pick<Movie, "id" | "title">, guest: boolean) => {
-      try {
-        await api.post(`/watchlist/${movie.id}`);
+      const added = () =>
         showNotification(
           "success",
           guest
             ? `${movie.title} is on your watchlist. You have a guest account until tonight.`
             : `${movie.title} is on your watchlist.`,
         );
+      try {
+        await api.post(`/watchlist/${movie.id}`);
+        added();
       } catch (error) {
         /* The list of a new guest starts with three movies, and the one that was asked for may be among them. */
-        if (!guest)
+        if (guest) added();
+        else
           showNotification(
             "error",
             reasonOf(error, `${movie.title} could not be added. Try again.`),

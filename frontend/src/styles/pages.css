@@ -108,7 +108,9 @@
 }
 
 .hero-more button {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   padding: 0 0 4px;
   border: 0;
   background: none;
@@ -212,6 +214,7 @@
 }
 
 .decades .still {
+  object-position: 50% 25%;
   width: 100%;
   height: 100%;
   aspect-ratio: auto;
@@ -230,6 +233,7 @@
 }
 
 .decade-count {
+  white-space: nowrap;
   font: 600 0.9375rem/1 var(--text);
 }
 
@@ -248,13 +252,24 @@
 }
 
 @media (max-width: 860px) {
-  .decades li[class],
+  .decades li:nth-child(n) {
+    grid-column: span 4;
+  }
+}
+
+@media (max-width: 600px) {
   .decades li:nth-child(n) {
     grid-column: span 6;
   }
 
-  .decades li:nth-child(3n + 1) {
+  .decades li:last-child:nth-child(odd) {
     grid-column: span 12;
+  }
+
+  .decade-name {
+    gap: 7px;
+    padding: 7px 9px 5px;
+    font-size: 1.75rem;
   }
 }
 
@@ -439,6 +454,12 @@
 
   .filter-search {
     grid-column: 1 / -1;
+  }
+
+  .filters select {
+    padding-right: 30px;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
   }
 }
 
@@ -659,7 +680,7 @@
 
 .cast {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 0 32px;
   margin-top: 16px;
 }
@@ -1070,7 +1091,7 @@
 /* Statistics and accounts */
 .totals {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
   gap: 0 32px;
   margin-bottom: 48px;
   border-block: 1px solid var(--line);
@@ -1136,4 +1157,8 @@
   .stats {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.page-head + h2 {
+  margin: 44px 0 20px;
 }

@@ -2,6 +2,7 @@
 import { isAxiosError } from "axios";
 import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router";
+import Message from "../components/Message";
 import { useAuth } from "../contexts/auth";
 import { DEMO } from "../demo";
 import { usePage } from "../hooks/usePage";
@@ -38,62 +39,63 @@ const LoginView = () => {
   };
 
   return (
-    <div className="wrap page narrow">
-      <h1>{DEMO ? "Look around as a guest" : "Sign in"}</h1>
-      {DEMO && (
-        <p className="lead">
-          You get an account of your own with three movies on the watchlist. It needs no name and no
-          password, and it is deleted tonight.
-        </p>
-      )}
-      <form onSubmit={send} className="form">
-        {!DEMO && (
-          <>
-            <div className="field">
-              <label htmlFor="email">Email address</label>
-              <input
-                id="email"
-                type="email"
-                autoComplete="username"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                required
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="password">Password</label>
-              <input
-                id="password"
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                required
-              />
-            </div>
-          </>
-        )}
-        {error && (
-          <p className="form-error" role="alert">
-            {error}
+    <div className={DEMO ? "wrap page" : "wrap page narrow"}>
+      <Message title={DEMO ? "Look around as a guest" : "Sign in"} heading="h1">
+        {DEMO && (
+          <p>
+            You get an account of your own with three movies on the watchlist. It needs no name and
+            no password, and it is deleted tonight.
           </p>
         )}
-        <div className="actions">
-          <button type="submit" className="button" disabled={sending}>
-            {DEMO ? "Make a guest account" : "Sign in"}
-          </button>
-          {DEMO && (
-            <Link to="/movies" className="button button-quiet">
-              Browse without one
-            </Link>
+        <form onSubmit={send} className="form">
+          {!DEMO && (
+            <>
+              <div className="field">
+                <label htmlFor="email">Email address</label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="username"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  required
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="password">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  required
+                />
+              </div>
+            </>
           )}
-        </div>
-      </form>
-      {!DEMO && (
-        <p>
-          No account yet? <Link to="/register">Make one</Link>
-        </p>
-      )}
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
+          <div className="actions">
+            <button type="submit" className="button" disabled={sending}>
+              {DEMO ? "Make a guest account" : "Sign in"}
+            </button>
+            {DEMO && (
+              <Link to="/movies" className="button button-quiet">
+                Browse without one
+              </Link>
+            )}
+          </div>
+        </form>
+        {!DEMO && (
+          <p>
+            No account yet? <Link to="/register">Make one</Link>
+          </p>
+        )}
+      </Message>
     </div>
   );
 };
