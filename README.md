@@ -18,7 +18,7 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Video](https://youtu.be/ooIoa_PGRzk)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
+**[Live demo](https://movievault.dawidolko.pl)** · [Video of version 1](https://youtu.be/ooIoa_PGRzk) · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
 ## Features
 
@@ -71,6 +71,8 @@ The project demonstrates a production-shaped **Spring Boot 3** REST API secured 
 | `movievault-db` | Relational data store with a health-checked startup gate | MariaDB 11 |
 
 ## Demo
+
+The application runs at [movievault.dawidolko.pl](https://movievault.dawidolko.pl): one button makes a guest account, and the data is reset every night. The video shows version 1, before the new look.
 
 [![Watch the demo on YouTube](https://img.youtube.com/vi/ooIoa_PGRzk/hqdefault.jpg)](https://youtu.be/ooIoa_PGRzk)
 
@@ -246,9 +248,13 @@ MovieVault-Project-SpringBoot-React/
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
+## Support
+
+If MovieVault was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
+
 ## License
 
-[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). The MIT licence covers the project's code only. Posters and actor photos belong to their owners, see [CREDITS.md](CREDITS.md).
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). The MIT licence covers the project's code only. The pictures of the public demo come from Wikimedia Commons; the posters and photos that the local sample data links from TMDB belong to their owners, see [CREDITS.md](CREDITS.md).
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 

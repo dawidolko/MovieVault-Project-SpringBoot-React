@@ -2,7 +2,9 @@
 
 What changed for the people who use the project. Versions follow [SemVer](https://semver.org).
 
-## Unreleased
+## 2.0.0 (2026-12-26)
+
+New pages around the two scores of every movie, stricter accounts, and a public demo.
 
 ### Added
 - New pages around the two scores of a movie: critics and viewers side by side, the spread of both, and a list of the movies they disagree on most.
@@ -36,6 +38,10 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - An expired session left the pages with errors instead of opening the sign-in page.
 - The address of a movie that does not exist shows "Movie not found" without an error, and the logo is no longer a white square in the dark theme.
 - Fields, buttons and pages have names for a screen reader, and the colours have enough contrast.
+
+**Live demo:** https://movievault.dawidolko.pl
+
+**Full changelog:** https://github.com/dawidolko/MovieVault-Project-SpringBoot-React/compare/ver1.1...v2.0.0
 
 ## 1.1 (2026-12-07)
 
