@@ -1,6 +1,7 @@
 /*
  * Picture: the poster of a movie and the still from it. The pictures of the demo (public/films) come in two sizes; the
  * addresses of an ordinary installation lead to one. A movie without a poster gets a plain cover with its title.
+ * silent: Beside the title of the movie the poster says nothing new, so it is silent for a screen reader.
  */
 import type { Movie } from "../types";
 import { yearOf } from "../utils/film";
@@ -11,7 +12,6 @@ const small = (url: string): string | undefined =>
 type PosterProps = {
   movie: Pick<Movie, "title" | "posterUrl" | "releaseDate">;
   sizes: string;
-  /* Beside the title of the movie the poster says nothing new, so it is silent for a screen reader. */
   silent?: boolean;
   eager?: boolean;
   className?: string;

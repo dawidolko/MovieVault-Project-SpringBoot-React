@@ -20,13 +20,14 @@ import java.util.UUID;
 /**
  * The one-click sign-in of the public demo. Every click makes a guest of its own with three movies on the watchlist,
  * so visitors never see each other. The account has no password, and the whole database is gone after the night.
+ * MOST_ACCOUNTS: Far above a busy day; it keeps the database, which lives in memory, from growing without an
+ * end.
  */
 @RestController
 @RequestMapping("/api/demo")
 @ConditionalOnProperty("app.demo.enabled")
 public class DemoController {
 
-    /** Far above a busy day; it keeps the database, which lives in memory, from growing without an end. */
     private static final int MOST_ACCOUNTS = 3000;
 
     private final UserRepository users;

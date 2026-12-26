@@ -20,7 +20,6 @@ import java.util.Map;
 @Component
 public class UserSeeder {
 
-    /** Enough made-up reviewers for the spread of the scores to have a shape. */
     private static final Map<String, RoleName> MORE_FOR_THE_DEMO = new LinkedHashMap<>();
 
     static {

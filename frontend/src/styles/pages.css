@@ -1,4 +1,6 @@
-/* pages.css: what belongs to one page only: the opening, the catalogue, a movie, a person, the lists, the statistics. */
+/* pages.css: what belongs to one page only: the opening, the catalogue, a movie, a person, the lists, the statistics.
+   .decades-7 li:nth-child(3): Seven to nine decades: two long rows with one wide picture in each, so the wall
+   is not a chessboard. */
 
 .page-head,
 .section-head {
@@ -25,7 +27,6 @@
   color: var(--soft);
 }
 
-/* The first page */
 .hero {
   padding-top: clamp(24px, 3.4vw, 44px);
 }
@@ -178,12 +179,10 @@
   grid-column: span 4;
 }
 
-/* Five decades: three and two. */
 .decades-5 li:nth-child(n + 4) {
   grid-column: span 6;
 }
 
-/* Seven to nine decades: two long rows with one wide picture in each, so the wall is not a chessboard. */
 .decades-7 li:nth-child(3),
 .decades-7 li:nth-child(4),
 .decades-8 li:nth-child(3),
@@ -383,7 +382,6 @@
   }
 }
 
-/* The catalogue */
 .filters {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr));
@@ -470,7 +468,6 @@
   }
 }
 
-/* A movie */
 .film-show {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -889,7 +886,6 @@
   }
 }
 
-/* A person */
 .person-head {
   justify-content: start;
 }
@@ -934,7 +930,6 @@
   color: var(--soft);
 }
 
-/* The watchlist and the reviews of an account */
 .rows {
   margin-top: 16px;
 }
@@ -1028,7 +1023,6 @@
   }
 }
 
-/* Settings */
 .settings {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
@@ -1088,7 +1082,6 @@
   font: 800 2.5rem/1 var(--title);
 }
 
-/* Statistics and accounts */
 .totals {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));

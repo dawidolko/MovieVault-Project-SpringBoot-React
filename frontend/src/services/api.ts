@@ -1,4 +1,5 @@
-/* api.ts: the one way to the API. Every call but signing in carries the token of the account. */
+/* api.ts: the one way to the API. Every call but signing in carries the token of the account.
+   reasonOf: What the API said about an error, or the sentence of the page when it said nothing. */
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse, isAxiosError } from "axios";
 
 let axiosInstance: AxiosInstance | null = null;
@@ -47,7 +48,6 @@ export const api = {
   },
 };
 
-/** What the API said about an error, or the sentence of the page when it said nothing. */
 export const reasonOf = (error: unknown, otherwise: string): string =>
   (isAxiosError(error) && error.response?.data?.error) || otherwise;
 

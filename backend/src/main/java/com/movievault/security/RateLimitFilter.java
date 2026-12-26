@@ -18,12 +18,12 @@ import java.util.regex.Pattern;
  * Counts requests per address, not per account, so a new account brings no new quota. The counters live in memory and
  * start again with every minute or day; behind a proxy the address comes from X-Forwarded-For, which Tomcat believes
  * only from a private network (server.forward-headers-strategy=native).
+ * Window: Requests of every address in the current minute or day.
  */
 @Component
 @Order(-300)
 public class RateLimitFilter extends OncePerRequestFilter {
 
-    /** The routes where somebody could guess a password or a code. */
     private static final Pattern SIGN_IN = Pattern.compile("(POST /api/auth/.*|PUT /api/users/\\d+/(password|email))");
     private static final String GUEST = "POST /api/demo/login";
     private static final int MOST_ADDRESSES = 20_000;
@@ -61,7 +61,6 @@ public class RateLimitFilter extends OncePerRequestFilter {
         }
     }
 
-    /** Requests of every address in the current minute or day. */
     private static final class Window {
 
         private final int limit;

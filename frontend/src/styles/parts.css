@@ -1,6 +1,7 @@
-/* parts.css: what several pages share: the bar at the top, buttons and fields, posters, scores, messages, the footer. */
+/* parts.css: what several pages share: the bar at the top, buttons and fields, posters, scores, messages, the footer.
+   @supports (appearance: base-select): The list of choices in the look of the page. Browsers without it keep
+   their own list. */
 
-/* The bar at the top */
 .header {
   position: sticky;
   top: 0;
@@ -218,7 +219,6 @@
   }
 }
 
-/* Buttons and fields */
 .button {
   display: inline-flex;
   align-items: center;
@@ -340,7 +340,6 @@ select {
   cursor: pointer;
 }
 
-/* The list of choices in the look of the page. Browsers without it keep their own list. */
 @supports (appearance: base-select) {
   select,
   ::picker(select) {
@@ -409,7 +408,6 @@ select {
   font-weight: 600;
 }
 
-/* Posters and stills */
 .poster,
 .still {
   width: 100%;
@@ -525,7 +523,6 @@ select {
   }
 }
 
-/* The two scores */
 .mark {
   display: inline-block;
   width: 0.75em;
@@ -607,7 +604,6 @@ figcaption .mark {
   font-size: 0.9375rem;
 }
 
-/* Messages */
 .message {
   max-width: 640px;
   padding-block: 24px 40px;
@@ -738,7 +734,6 @@ figcaption .mark {
   }
 }
 
-/* The footer */
 .footer {
   border-top: 1px solid var(--line);
   color: var(--soft);

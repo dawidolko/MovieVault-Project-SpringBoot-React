@@ -1,3 +1,8 @@
+/* NO_PASSWORD: Not a BCrypt hash, so no password fits it. For accounts nobody signs in to with a password.
+   tokenVersion: Written into every token. A new password or address raises it, which ends all other sessions.
+   Old rows have no value yet, because Hibernate adds the column to an existing table.
+   endSessions: Ends every session and voids a reset link sent before, so nothing issued under the old
+   password or address works. */
 package com.movievault.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -13,7 +18,6 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class User {
 
-    /** Not a BCrypt hash, so no password fits it. For accounts nobody signs in to with a password. */
     public static final String NO_PASSWORD = "!";
 
     @Id
@@ -48,10 +52,6 @@ public class User {
     private String resetToken;
     private LocalDateTime resetTokenExpiry;
 
-    /**
-     * Written into every token. A new password or address raises it, which ends all other sessions. Old rows have no
-     * value yet, because Hibernate adds the column to an existing table.
-     */
     @Column(columnDefinition = "INT DEFAULT 0")
     private Integer tokenVersion = 0;
 
@@ -59,7 +59,6 @@ public class User {
         return tokenVersion == null ? 0 : tokenVersion;
     }
 
-    /** Ends every session and voids a reset link sent before, so nothing issued under the old password or address works. */
     public void endSessions() {
         tokenVersion = getTokenVersion() + 1;
         resetToken = null;

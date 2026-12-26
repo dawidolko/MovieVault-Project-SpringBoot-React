@@ -1,6 +1,8 @@
 /*
  * HomeView: the first page. It opens with the movies on which critics and viewers are furthest apart, with a picture
  * from the movie, and leads on by decade, by the time somebody has and by the favourites of either side.
+ * Decade: Each decade shows a picture from one of its movies, the one critics liked best, but not the one
+ * that opens the page.
  */
 import { useState } from "react";
 import { Link } from "react-router";
@@ -105,7 +107,6 @@ const Hero = ({ movies, total }: { movies: Movie[]; total: number | undefined })
   );
 };
 
-/* Each decade shows a picture from one of its movies, the one critics liked best, but not the one that opens the page. */
 const Decade = ({ decade, number, not }: { decade: string; number: number; not?: number }) => {
   const { data } = useLoad<Page<Movie>>("/movies", {
     decade,

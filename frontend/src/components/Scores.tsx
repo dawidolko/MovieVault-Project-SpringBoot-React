@@ -1,6 +1,7 @@
 /*
  * Scores: the two scores of a movie, which are the idea of the whole application. The critics are always the filled
  * mark, the viewers the open one: in the two numbers, on the ruler from 1 to 10 and in the spread of all scores.
+ * SpreadChart: Critics grow up from the line, viewers down, so the two shapes can be compared score by score.
  */
 import type { Movie, Scores as Spread } from "../types";
 import { count, score } from "../utils/film";
@@ -78,7 +79,6 @@ export const Ruler = ({ movie, ends = false }: { movie: Rated; ends?: boolean })
   );
 };
 
-/* Critics grow up from the line, viewers down, so the two shapes can be compared score by score. */
 export const SpreadChart = ({ spread }: { spread: Spread }) => {
   const most = Math.max(1, ...spread.critics, ...spread.viewers);
   const total = (numbers: number[]) => numbers.reduce((sum, number) => sum + number, 0);

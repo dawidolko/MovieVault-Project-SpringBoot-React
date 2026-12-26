@@ -2,6 +2,12 @@
  * CatalogueService: how visitors look through the movies. It turns the filters of the catalogue into one query, counts
  * what each filter would find, picks movies that are alike and counts how many people gave each score. Guests of the
  * public demo are left out of the counts, as they are from the averages (ReviewRepository).
+ * Length: The lengths a visitor can ask for, in minutes: from (included) and to (not included).
+ * filters: Only the genres, decades and lengths that hold a movie, each with its number, so no filter leads
+ * to an empty page.
+ * similar: The same director counts most, then shared genres and actors, then the time. A rare genre says
+ * more than a common one: two science fiction movies are closer than two dramas. Nothing in common but the
+ * time is not alike.
  */
 package com.movievault.service;
 
@@ -22,7 +28,6 @@ import java.util.stream.Collectors;
 @Transactional(readOnly = true)
 public class CatalogueService {
 
-    /** The lengths a visitor can ask for, in minutes: from (included) and to (not included). */
     public enum Length {
         SHORT(0, 60), MEDIUM(60, 100), LONG(100, 10_000);
 
@@ -105,7 +110,6 @@ public class CatalogueService {
         };
     }
 
-    /** The ids of the movies in which somebody with this name directed or played. */
     private static Subquery<Long> moviesOf(Class<?> link, String pattern, CriteriaQuery<?> query, CriteriaBuilder build) {
         Subquery<Long> ids = query.subquery(Long.class);
         Root<?> credit = ids.from(link);
@@ -114,7 +118,6 @@ public class CatalogueService {
                 build.like(build.lower(credit.get("person").get("lastName")), pattern, '\\')));
     }
 
-    /** Only the genres, decades and lengths that hold a movie, each with its number, so no filter leads to an empty page. */
     public Map<String, Object> filters() {
         List<Movie> all = movies.findAll();
 
@@ -131,10 +134,6 @@ public class CatalogueService {
         return Map.of("total", all.size(), "genres", genres, "decades", decades, "lengths", lengths);
     }
 
-    /**
-     * The same director counts most, then shared genres and actors, then the time. A rare genre says more than a common
-     * one: two science fiction movies are closer than two dramas. Nothing in common but the time is not alike.
-     */
     public List<Movie> similar(Long id, int most) {
         Movie movie = movies.findById(id).orElse(null);
         if (movie == null) return List.of();
@@ -161,7 +160,6 @@ public class CatalogueService {
                 .limit(most).map(Alike::movie).toList();
     }
 
-    /** How many critics and how many viewers gave each score, from 1 to 10. */
     public Map<String, int[]> scores(Long id) {
         int[] critics = new int[10];
         int[] viewers = new int[10];

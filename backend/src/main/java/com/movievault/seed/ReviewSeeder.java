@@ -81,17 +81,15 @@ public class ReviewSeeder {
         int reviewCount = 0;
 
         for (Movie movie : movies) {
-            // Each critic reviews most movies
             for (User critic : critics) {
                 if (rng.nextDouble() < 0.75) {
                     int idx = rng.nextInt(criticTitlesContent.length);
-                    int rating = 6 + rng.nextInt(5); // 6-10
+                    int rating = 6 + rng.nextInt(5);
                     createReview(movie, critic, rating, criticTitlesContent[idx][0], criticTitlesContent[idx][1], true);
                     reviewCount++;
                 }
             }
 
-            // 2-4 regular users review each movie
             int numUserReviews = 2 + rng.nextInt(3);
             List<Integer> userIndices = new java.util.ArrayList<>();
             for (int i = 0; i < users.length; i++) userIndices.add(i);
@@ -100,13 +98,12 @@ public class ReviewSeeder {
             for (int i = 0; i < Math.min(numUserReviews, users.length); i++) {
                 User user = users[userIndices.get(i)];
                 int idx = rng.nextInt(userTitlesContent.length);
-                int rating = 5 + rng.nextInt(6); // 5-10
+                int rating = 5 + rng.nextInt(6);
                 createReview(movie, user, rating, userTitlesContent[idx][0], userTitlesContent[idx][1], false);
                 reviewCount++;
             }
         }
 
-        // Recalculate all movie ratings
         for (Movie movie : movies) {
             Double avgUser = reviewRepository.getAverageUserRatingByMovieId(movie.getId());
             Double avgCritic = reviewRepository.getAverageCriticRatingByMovieId(movie.getId());

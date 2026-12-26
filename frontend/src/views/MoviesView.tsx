@@ -1,6 +1,7 @@
 /*
  * MoviesView: the catalogue. Search, genre, decade, length, order and page all live in the address, so a view can be
  * sent to somebody, and the back button undoes one filter at a time. Only filters that hold a movie are offered.
+ * inAddress: The field answers at once, the address and the API follow when the typing stops.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
@@ -65,7 +66,6 @@ const MoviesView = () => {
     [setParams],
   );
 
-  /* The field answers at once, the address and the API follow when the typing stops. */
   const inAddress = value("search");
   const [words, setWords] = useState(inAddress);
   useEffect(() => setWords(inAddress), [inAddress]);

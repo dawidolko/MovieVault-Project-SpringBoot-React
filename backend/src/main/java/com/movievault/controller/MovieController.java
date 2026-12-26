@@ -1,3 +1,5 @@
+/* SORTS: Any other name of a field in the address would be a way to order the catalogue by columns we do not
+   show. */
 package com.movievault.controller;
 
 import com.movievault.dto.MovieDTO;
@@ -20,7 +22,6 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/movies")
 public class MovieController {
 
-    /** Any other name of a field in the address would be a way to order the catalogue by columns we do not show. */
     private static final Set<String> SORTS = Set.of("createdAt", "title", "releaseDate", "duration", "averageUserRating", "averageCriticRating");
 
     private final MovieService movieService;

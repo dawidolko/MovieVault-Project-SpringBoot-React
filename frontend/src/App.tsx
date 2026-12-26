@@ -1,4 +1,5 @@
-/* App: which page stands at which address. The page of somebody else's account opens only after signing in. */
+/* App: which page stands at which address. The page of somebody else's account opens only after signing in.
+   AdminDashboard: The charts are larger than the rest of the application, so only this page loads them. */
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router";
 import Layout from "./components/Layout";
@@ -16,7 +17,6 @@ import RegisterView from "./views/RegisterView";
 import SettingsView from "./views/SettingsView";
 import WatchlistView from "./views/WatchlistView";
 
-/* The charts are larger than the rest of the application, so only this page loads them. */
 const AdminDashboard = lazy(() => import("./views/Admin/AdminDashboard"));
 const UserManagementPage = lazy(() => import("./views/Admin/UserManagementPage"));
 

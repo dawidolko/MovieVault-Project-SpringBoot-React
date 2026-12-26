@@ -3,6 +3,8 @@
  * resources/demo/films.json, where the facts come from the Wikipedia article named beside each film, and the pictures
  * lie in frontend/public/films (CREDITS.md). The scores and the reviews in that file are made up for the demo: a few are
  * written out, the rest are scores without words, spread around the two averages the file asks for.
+ * Words: A written sample review. "by" is the part of the reviewer's address before the @.
+ * score: Critics stay close to each other, viewers spread wider.
  */
 package com.movievault.seed;
 
@@ -37,7 +39,6 @@ public class DemoFilmSeeder {
     public record Part(String first, String last, String character) {
     }
 
-    /** A written sample review. "by" is the part of the reviewer's address before the @. */
     public record Words(String by, int score, String title, String text) {
     }
 
@@ -153,7 +154,6 @@ public class DemoFilmSeeder {
         }
     }
 
-    /** Critics stay close to each other, viewers spread wider. */
     private int score(double around, boolean critic) {
         return Math.clamp(Math.round(around + chance.nextGaussian() * (critic ? 0.7 : 1.4)), 1, 10);
     }

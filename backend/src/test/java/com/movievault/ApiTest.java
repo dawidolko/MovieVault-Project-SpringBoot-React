@@ -39,7 +39,6 @@ abstract class ApiTest {
         return new Answer(response.getStatus(), text.startsWith("{") || text.startsWith("[") ? json.readTree(text) : null, response);
     }
 
-    /** A new account: its token and its id. */
     Session register(String email) throws Exception {
         Answer answer = call("POST", "/api/auth/register", null,
                 Map.of("firstName", "Test", "lastName", "Person", "email", email, "password", PASSWORD));

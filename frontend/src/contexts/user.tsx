@@ -1,4 +1,6 @@
-/* user.tsx: the account that is signed in, read again whenever the token changes. */
+/* user.tsx: the account that is signed in, read again whenever the token changes.
+   token: The account belongs to the token, so it is read again whenever somebody signs in or out. Until it is
+   here the pages of the account wait: they would ask for the reviews of nobody. */
 import React, { createContext, useState, useEffect, useContext, ReactNode } from "react";
 import { api } from "../services/api";
 import { useAuth } from "./auth";
@@ -72,10 +74,6 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const userRoleName = user?.roleName ?? "USER";
   const userAvatarUrl = user?.avatarUrl ?? "";
 
-  /*
-   * The account belongs to the token, so it is read again whenever somebody signs in or out. Until it is here the pages
-   * of the account wait: they would ask for the reviews of nobody.
-   */
   const token = state.user?.token;
   useEffect(() => {
     if (token) {

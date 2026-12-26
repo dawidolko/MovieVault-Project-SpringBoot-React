@@ -1,3 +1,7 @@
+/* getUserById: The public card of a reviewer, without the email address, which belongs to nobody but its owner.
+   uploadAvatar: The file is stored under a name of our own, with an ending that follows from its first bytes:
+   the name and the type a browser sends can be anything, and a page saved as a picture would run on our
+   address. */
 package com.movievault.controller;
 
 import com.movievault.config.JwtConfig;
@@ -46,7 +50,6 @@ public class UserController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    /** The public card of a reviewer, without the email address, which belongs to nobody but its owner. */
     @GetMapping("/{id}")
     public ResponseEntity<?> getUserById(@PathVariable Long id) {
         return userRepository.findById(id)
@@ -108,10 +111,6 @@ public class UserController {
         return ResponseEntity.ok(Map.of("token", jwtConfig.generateToken(user), "user", userService.toDTO(user)));
     }
 
-    /**
-     * The file is stored under a name of our own, with an ending that follows from its first bytes: the name and the
-     * type a browser sends can be anything, and a page saved as a picture would run on our address.
-     */
     @PostMapping("/{id}/avatar")
     public ResponseEntity<?> uploadAvatar(@PathVariable Long id, @RequestParam("avatar") MultipartFile file) throws IOException {
         User user = ownAccount(id);

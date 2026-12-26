@@ -1,6 +1,7 @@
 /*
  * watchlist.tsx: which movies the account keeps for later, read once and shared by every bookmark on the pages. Without
  * an account the first bookmark makes one (useEntry). A movie that was taken off can be put back from the message.
+ * The list of a new guest starts with three movies, and the one that was asked for may be among them.
  */
 import {
   createContext,
@@ -82,7 +83,6 @@ export const WatchlistProvider = ({ children }: { children: ReactNode }) => {
         await api.post(`/watchlist/${movie.id}`);
         added();
       } catch (error) {
-        /* The list of a new guest starts with three movies, and the one that was asked for may be among them. */
         if (guest) added();
         else
           showNotification(

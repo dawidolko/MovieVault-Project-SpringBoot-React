@@ -14,7 +14,6 @@ export const useEntry = () => {
   const { showNotification } = useNotification();
   const navigate = useNavigate();
 
-  /* Answers whether there is an account now. */
   return useCallback(async (): Promise<boolean> => {
     if (state.loggedIn) return true;
     if (!DEMO) {

@@ -1,4 +1,5 @@
-/* film.ts: how the pages write the facts of a movie. */
+/* film.ts: how the pages write the facts of a movie.
+   releasedIn: The day of an old premiere is not always known, so only the month and the year are shown. */
 import type { Movie } from "../types";
 
 export const yearOf = (movie: Pick<Movie, "releaseDate">): string =>
@@ -9,7 +10,6 @@ export const fullName = (person: { firstName: string; lastName: string }): strin
 
 export const directorsOf = (movie: Movie): string => movie.directors.map(fullName).join(", ");
 
-/* The day of an old premiere is not always known, so only the month and the year are shown. */
 export const releasedIn = (date: string): string =>
   new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 

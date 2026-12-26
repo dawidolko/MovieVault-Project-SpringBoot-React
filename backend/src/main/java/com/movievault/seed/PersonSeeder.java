@@ -19,7 +19,6 @@ public class PersonSeeder {
     public void seed() {
         List<Person> all = personRepository.findAll();
 
-        // Directors
         create(all, "Frank", "Darabont", LocalDate.of(1959, 1, 28), "Montbeliard, France", "Hungarian-American film director and screenwriter.");
         create(all, "Francis", "Ford Coppola", LocalDate.of(1939, 4, 7), "Detroit, Michigan, USA", "Legendary filmmaker behind The Godfather trilogy.");
         create(all, "Christopher", "Nolan", LocalDate.of(1970, 7, 30), "London, England", "British-American filmmaker known for complex narratives.");
@@ -41,7 +40,6 @@ public class PersonSeeder {
         create(all, "Damien", "Chazelle", LocalDate.of(1985, 1, 19), "Providence, Rhode Island, USA", "Youngest Best Director Oscar winner for La La Land.");
         create(all, "George", "Lucas", LocalDate.of(1944, 5, 14), "Modesto, California, USA", "Creator of Star Wars and Indiana Jones.");
 
-        // Actors
         create(all, "Tim", "Robbins", LocalDate.of(1958, 10, 16), "West Covina, California, USA", "American actor and filmmaker known for Shawshank.");
         create(all, "Morgan", "Freeman", LocalDate.of(1937, 6, 1), "Memphis, Tennessee, USA", "Iconic American actor with distinctive voice.");
         create(all, "Marlon", "Brando", LocalDate.of(1924, 4, 3), "Omaha, Nebraska, USA", "Revolutionary actor who transformed modern cinema.");

@@ -1,3 +1,6 @@
+/* PERSON_PHOTO_URLS: The addresses of posters and photos lead to TMDB, and the pictures belong to their owners.
+   They are for a run on your own computer. The public demo has a collection of its own (DemoFilmSeeder) and
+   never runs this seeder. */
 package com.movievault.seed;
 
 import com.movievault.model.*;
@@ -16,14 +19,9 @@ public class MovieSeeder {
     private final MovieCastRepository movieCastRepository;
     private final MovieDirectorRepository movieDirectorRepository;
 
-    /*
-     * The addresses of posters and photos lead to TMDB, and the pictures belong to their owners. They are for a run on
-     * your own computer. The public demo has a collection of its own (DemoFilmSeeder) and never runs this seeder.
-     */
     private static final Map<String, String> PERSON_PHOTO_URLS = new HashMap<>();
 
     static {
-        // Actors
         PERSON_PHOTO_URLS.put("Tim Robbins",          "https://image.tmdb.org/t/p/w500/3FfJMIVwXgsIXbAT8ECBSZJAncR.jpg");
         PERSON_PHOTO_URLS.put("Morgan Freeman",       "https://image.tmdb.org/t/p/w500/jPsLqiYGSofU4s6BjrxnefMfabb.jpg");
         PERSON_PHOTO_URLS.put("Marlon Brando",        "https://image.tmdb.org/t/p/w500/iyO183LVAJ0I4ZkNibINPjfAjCP.jpg");
@@ -77,7 +75,6 @@ public class MovieSeeder {
         PERSON_PHOTO_URLS.put("Cillian Murphy",       "https://image.tmdb.org/t/p/w500/llkbyWKwpfowZ6C8peBjIV9jj99.jpg");
         PERSON_PHOTO_URLS.put("Jesse Eisenberg",      "https://image.tmdb.org/t/p/w500/kiOEHbPoTuGYEOFdpJJMFAHmPXI.jpg");
 
-        // Directors
         PERSON_PHOTO_URLS.put("Frank Darabont",       "https://image.tmdb.org/t/p/w500/5MaugmbFQrjJYS7R1gzQMFRkn9h.jpg");
         PERSON_PHOTO_URLS.put("Francis Ford Coppola", "https://image.tmdb.org/t/p/w500/IwGgkmW6IoJ9vuNF0T9CU3FYUX.jpg");
         PERSON_PHOTO_URLS.put("Christopher Nolan",    "https://image.tmdb.org/t/p/w500/xuAIuYSmsUzKlUMBFGVZaWsY3DZ.jpg");
